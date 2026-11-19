@@ -1,6 +1,6 @@
 # AGENTS.md — GameHub Codex operating contract
 
-Scope: repository root. If nested AGENTS files later exist, obey their scope without contradicting this file. User's explicit instructions and professor's source requirements take precedence over planning suggestions. **This is a plan-only starter; working app code has not been created yet.**
+Scope: repository root. If nested AGENTS files later exist, obey their scope without contradicting this file. User's explicit instructions and professor's source requirements take precedence over planning suggestions. **The original package was a plan-only starter; TASK-002 adds only a minimal app skeleton.**
 
 ## 0. Single source of truth / status
 
