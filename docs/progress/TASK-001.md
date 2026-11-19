@@ -3,7 +3,7 @@
 - **Durum:** BLOCKED; statik inceleme tamamlandı, gerçek MySQL doğrulaması bekliyor.
 - **Uygulayan / tarih:** Codex (YunusEmre113 oturumu), 2026-11-19
 - **İlgili plan ve karar:** `docs/plans/01-foundation.md`; D-01, D-08; OPEN-01, OPEN-04
-- **Branch / commit / PR:** `feature/TASK-001-schema-audit`; commit/PR henüz yok.
+- **Branch / commit / PR:** `feature/TASK-001-schema-audit`; `06a784c`; [taslak PR #1](https://github.com/YunusEmre113/gamehub-bil372/pull/1).
 
 ## Yapılan işler
 
