@@ -3,7 +3,7 @@
 - **Durum:** IN_PROGRESS; öneri hazır, kesin API/DTO onayı bekleniyor.
 - **Uygulayan / tarih:** Codex (YunusEmre113 oturumu), 2026-11-19
 - **İlgili plan ve karar:** `docs/plans/01-foundation.md`; D-02–D-06, D-11; OPEN-01/02/03/06/09
-- **Branch / commit / PR:** `feature/TASK-003-contract-proposal`; commit/PR oluşturulunca eklenecek.
+- **Branch / commit / PR:** `feature/TASK-003-contract-proposal`; `87fc3c8`; [taslak PR #3](https://github.com/YunusEmre113/gamehub-bil372/pull/3).
 
 ## Yapılan işler
 
