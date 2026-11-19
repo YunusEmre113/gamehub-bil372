@@ -1,9 +1,9 @@
 # TASK-002 — Minimum çalışan iskelet
 
-- **Durum:** IN_PROGRESS; frontend/backend build ve smoke testleri çalıştı, PR bekliyor.
+- **Durum:** DONE; frontend/backend build ve smoke testleri çalıştı, PR açıldı. Merge bekliyor.
 - **Uygulayan / tarih:** Codex (YunusEmre113 oturumu), 2026-11-19
 - **İlgili plan ve karar:** `docs/plans/01-foundation.md`; D-02, D-07, D-10, D-11
-- **Branch / commit / PR:** `feature/TASK-002-foundation`; commit/PR henüz yok.
+- **Branch / commit / PR:** `feature/TASK-002-foundation`; `decebf6`; [PR #2](https://github.com/YunusEmre113/gamehub-bil372/pull/2) açık.
 
 ## Yapılan işler
 
@@ -28,7 +28,7 @@
 - [x] Sır içermeyen yapılandırma örneği.
 - [x] Frontend build ve smoke testi çalıştı.
 - [x] Backend Maven testi ve build doğrulandı.
-- [ ] PR açıldı.
+- [x] PR açıldı.
 
 ## Test/kanıt
 

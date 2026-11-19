@@ -51,6 +51,6 @@ Ekip: iki üye. Kimin hangi görevleri üstleneceği henüz **atanmadı**; hoca 
 - Henüz API, kimlik doğrulama akışı veya işlev kodu yoktur. Frontend ekranı yalnız ortam smoke kontrolüdür.
 
 
-Bu arşivde henüz `backend/` veya `frontend/` uygulama kodu bulunmaz. `database/schema.sql` orijinal olarak `gamehub` veritabanını oluşturur ve `USE gamehub` içerir; **test veritabanında doğrudan çalıştırma, yanlış DB'yi değiştirebilir.** Geliştirme/test ortamı netleştirilmeden veya kullanıcı onayı olmadan mevcut DB'ye şema yüklenmemelidir. `docs/plans/01-foundation.md` güvenli başlangıç sırasını tarif eder.
+Başlangıç arşivinde uygulama kodu yoktu; `TASK-002` ile minimum `backend/` ve `frontend/` iskeleti eklendi. `database/schema.sql` orijinal olarak `gamehub` veritabanını oluşturur ve `USE gamehub` içerir; **test veritabanında doğrudan çalıştırma, yanlış DB'yi değiştirebilir.** Geliştirme/test ortamı netleştirilmeden veya kullanıcı onayı olmadan mevcut DB'ye şema yüklenmemelidir. `docs/plans/01-foundation.md` güvenli başlangıç sırasını tarif eder.
 
 Hiçbir benchmark süresi, test sonucu ya da işin tamamlandığı iddia edilmez. Progress ve görev durumları gerçek geliştirme sırasında güncellenir.
