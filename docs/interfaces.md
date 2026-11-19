@@ -1,95 +1,99 @@
-# GameHub sözleşmeleri — TASLAK v0 (onay bekliyor)
+# GameHub ortak sözleşmeler — APPROVED v1
 
-**Önemli:** Kullanıcı REST/JSON/DTO yöntemini onayladı, **aşağıdaki tek tek endpoint path'lerini ve JSON alanlarını henüz onaylamadı**. Bu belge entegrasyon önerisidir. `TASK-003` ile kimlik/HTTP/DTO/para/oturum kuralları kararlaştırılıp durum `APPROVED v1` olmadan paralel modüller bunu değişmez kontrat saymamalı.
+**Onay:** Yunus, 2026-11-19; TASK-003 PR #3 incelemesi sonrası. Bu belge HTTP/DTO ve modüller arası davranışın yürürlükteki v1 sözleşmesidir. Değişiklikler docs/decisions.md süreciyle onaylanır.
 
-## 1. Genel HTTP kuralları (onaylı ilkeler)
+## 1. İş kuralları
 
-- Kök yol `/api` (öneri); React yalnız REST JSON üzerinden erişir.
-- Authentication oturumu HttpOnly session cookie, CSRF korunur; browser `credentials` ve kesin CORS/origin davranışı kurulumda doğrulanır.
-- Server kimliği session'dan çıkarır; client'den userId gelirse bile yetki için kullanmaz.
-- DTO ile yanıtı sınırla; `password_hash` hiçbir response'a girmez.
-- Liste uçlarında `page`, `size`, filtre/sort (öneri) + toplam veya `hasNext`; server-side maksimum size tanımlanacak.
-- Hata status: `400` invalid input, `401` unauthenticated, `403` forbidden, `404` absent, `409` conflict, uygun `5xx` server fault. `402` gibi rastgele durum kodu kullanma.
-- Para transferi için `BigDecimal` ve hassas JSON temsili; varsayılan öneri `"100.00"` string. Kesin sözleşme `TASK-003` onayı.
-- Zaman alanları ISO-8601; timezone ve MySQL `DATETIME(6)` dönüşüm standardı `TASK-003` onayı.
+| Konu | Önerilen kesin kural | Gerekçe / sınır |
+|---|---|---|
+| OPEN-01 açık oyun oturumu | Kullanıcı genelinde en fazla **bir** açık oturum. Başlatma işlemi `users` satırını `FOR UPDATE` ile kilitler, açık oturumları tekrar sorgular, sonra ekler. | Ara raporla uyumlu. Mevcut `open_purchase_id` UNIQUE yalnız satın alma bazında ikinci açık oturumu engeller; şema değişmez. |
+| OPEN-02 para | `BigDecimal`; fiyat, tahsilat, komisyon ve pay iki ondalık ve negatif değil; ledger `amountDelta` işaretli olabilir. Oran `DECIMAL(5,2)` yüzde olarak 0–100. `commission = round(price × rate / 100, 2, HALF_UP)`; `payout = price − commission`. | İki pay fiyatı tam toplar. Örnek: 19.99 × %30 → komisyon 6.00, pay 13.99. Oyun oranı satın alma anında, pazar oranı ilan açılırken snapshot olur. Client komisyon/pay göndermez. |
+| OPEN-03 kilit sırası | Oyun alımı: oyun satırı, sonra etkilenen cüzdanlar `wallet_id` artan sırada. Pazar ilan açma/iptal/alma: önce `inventory_items` satırı, sonra mevcutsa `market_listings` satırı, en son cüzdanlar `wallet_id` artan sırada. İlanı bulmak için ilk kilitsiz okuma yapılabilir; kilitler alındıktan sonra durum/sahiplik tekrar doğrulanır. | Aynı kaynaklara dokunan akışların sırası ortak olur. Wallet kilitleri ayrı tekil PK sorgularıyla artan sırada alınır; sorgu sırasının otomatik kilit sırası olduğu varsayılmaz. Deadlock olursa tüm transaction rollback; yalnız güvenli/idempotent akışta sınırlı tekrar. Gerçek eşzamanlı test TASK-018'de. |
+| Zaman | DB bağlantılarında session time zone `+00:00`. `DATETIME(6)` UTC kabul edilir; API UTC ISO-8601 `Z` döner. | `DATETIME` zaman dilimini kendi içinde saklamaz. |
+| Oturum kurtarma | Açık oturum 8 saati aştığında normal oynama devam etmez; sunucu oturumu en fazla 8 saatlik süreyle kapatır. | Ara rapordaki 8 saat sınırı; tam recovery tetikleme anı ve yönetim ekranı TASK-009'da testle netleştirilecek. |
 
-## 2. Öneri endpoint envanteri — DRAFT
+## 2. HTTP, güvenlik ve veri biçimi
 
-| Alan | Method | Endpoint önerisi | Yetki | Yan etki / kural |
-|---|---|---|---|---|
-| auth | POST | `/api/auth/register` | public | users + wallets transaction |
-| auth | POST | `/api/auth/login` | public | Spring Security session |
-| auth | POST | `/api/auth/logout` | signed-in | session invalidate + CSRF |
-| auth | GET | `/api/auth/me` | signed-in | user summary + roles |
-| catalog | GET | `/api/games` | public/signed-in kararlaştırılacak | pagination/filter |
-| catalog | GET | `/api/games/{gameId}` | public/signed-in kararlaştırılacak | detail |
-| library | POST | `/api/games/{gameId}/purchase` | player | atomic wallet/ledger/license |
-| library | GET | `/api/library` | player | owned games, playtime |
-| sessions | POST | `/api/games/{gameId}/sessions` | player | open session rule |
-| sessions | POST | `/api/sessions/{sessionId}/stop` | owner | stop and duration |
-| inventory | GET | `/api/inventory` | player | own item copies |
-| market | GET | `/api/market/listings` | signed-in/public kararlaştırılacak | active listing pagination |
-| market | POST | `/api/market/listings` | item owner | create listing + lock rate |
-| market | POST | `/api/market/listings/{listingId}/purchase` | player except seller | atomic trade |
-| market | POST | `/api/market/listings/{listingId}/cancel` | seller | cancel active listing |
-| wallet | GET | `/api/wallet` | owner | current balance |
-| wallet | GET | `/api/wallet/entries` | owner | paged ledger |
-| publisher | GET/POST/PATCH | `/api/publishers/...` | publisher owner | scoped games/stats |
-| admin | GET/PATCH | `/api/admin/users/...` | admin | account enabled flag |
-| admin | POST | `/api/admin/topups` | admin | demo topup + ledger |
-| admin | GET/PATCH | `/api/admin/commissions/...` | admin | 2 independent rates |
+- REST/JSON kökü `/api`; React geliştirmede Vite proxy ile aynı origin üzerinden çağırır. Üretimde de aynı origin veya eşdeğer güvenli reverse proxy önerilir. Wildcard CORS + credential yok.
+- Spring Security sunucu oturumu; session cookie `HttpOnly`, HTTPS'de `Secure`, `SameSite=Lax`. `SYSTEM` giriş yapamaz. Kimlik client'ın gönderdiği ID'den değil session'dan gelir.
+- `GET /api/auth/csrf` herkese açık; `{ "headerName": "X-CSRF-TOKEN", "token": "..." }`. Değiştiren tüm istekler bu header'ı gönderir. Giriş ve çıkıştan sonra yeni token alınır. CSRF token session'a bağlıdır; session cookie JavaScript'e açılmaz.
+- JSON'da tüm MySQL `BIGINT` kimlikleri ondalık **string** (`"42"`), URL path kimlikleri de ondalık metindir. Böylece JavaScript sayı sınırında hassasiyet kaybı olmaz.
+- Para ve oranlar iki ondalıklı **string** (`"19.99"`, `"30.00"`); JSON number/float kabul edilmez. Sunucu formatı ve aralığı doğrular. Timestamps UTC ISO-8601 `Z`, en fazla 6 kesir hanesi.
+- Liste parametreleri `page` (0 tabanlı, varsayılan 0) ve `size` (varsayılan 20, en fazla 100). Liste yanıtı `{ "items": [...], "page": 0, "size": 20, "totalItems": 123 }`. v1'de serbest `sort` parametresi yoktur; oyunlar `game_id ASC`, ilanlar `created_at DESC, listing_id DESC`, kütüphane `purchased_at DESC, purchase_id DESC`, hareketler `created_at DESC, entry_id DESC`, diğer sayfalı uçlar birincil anahtar artan sıralanır.
+- Hata gövdesi `{ "code": "INSUFFICIENT_FUNDS", "message": "...", "details": null }`; `details` yalnız alan doğrulama hatalarında alan→mesaj nesnesi olur. Hatalar: 400 doğrulama, 401 giriş yok, 403 yetki yok, 404 görünür olmayan/yok kaynak, 409 çakışma, 500 beklenmeyen hata. İç SQL/hata/stack bilgisi client'a verilmez.
+- Paylaşılan hata kodları ilk sürüm: `VALIDATION_ERROR`, `UNAUTHENTICATED`, `INVALID_CREDENTIALS` (yanlış parola, kapalı hesap veya SYSTEM için aynı 401), `INVALID_CSRF` (403), `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `INSUFFICIENT_FUNDS`, `ALREADY_OWNED`, `SESSION_ALREADY_OPEN`, `LISTING_NOT_ACTIVE`, `INTERNAL_ERROR`.
+- Temel input sınırları: `username` 3–60 karakter; `email` geçerli adres ve en fazla 254 karakter; `password` 8–72 UTF-8 byte; arama `q` en fazla 100 karakter. Oyun fiyatı 0.00–9999999999.99; ilan fiyatı ve topup 0.01–9999999999.99; oran 0.00–100.00. Para stringlerinde tam iki ondalık ve nokta ayırıcı zorunlu. DB sütun aralığını aşan değerler 400 döner. Miktar sıfırsa purchase yine tekil lisans ve üç ledger hareketi oluşturur; hareketler sıfır olabilir.
 
-Not all route variants have been designed, e.g. genre CRUD, publisher onboarding, session recovery, error paths; add them only if feature needs them and get contract approval if shared/important.
+## 3. DTO sözlüğü
 
-## 3. Öneri DTO örnekleri — DRAFT, ürün verisi değil
+`?` alanı nullable; diğer alanlar zorunlu. Tüm `Id` alanları string, `Amount`/`Price`/`Rate` alanları iki ondalıklı string, `At` alanları UTC ISO-8601 string.
 
-```json
-{
-  "gameId": 42,
-  "title": "Sample Game",
-  "price": "100.00",
-  "publisherName": "Example Publisher",
-  "status": "ACTIVE"
-}
-```
+| DTO | Alanlar |
+|---|---|
+| `UserSummary` | `userId`, `username`, `isAdmin` (boolean), `publisherIds` (string[]) |
+| `GameSummary` | `gameId`, `title`, `price`, `publisherName`, `coverUrl?`, `status` (`ACTIVE`/`INACTIVE`) |
+| `GameDetail` | `GameSummary` + `description?`, `genres` (`{genreId,name}[]`) |
+| `PurchaseReceipt` | `purchaseId`, `gameId`, `pricePaid`, `commissionRate`, `commissionAmount`, `publisherPayout`, `purchasedAt` |
+| `LibraryGame` | `gameId`, `title`, `purchaseId`, `purchasedAt`, `totalPlaySeconds` (nonnegative integer) |
+| `PlaySession` | `sessionId`, `gameId`, `startedAt`, `endedAt?`, `durationSeconds?` |
+| `InventoryItem` | `inventoryItemId`, `itemTypeId`, `gameId`, `name`, `rarity?`, `acquiredAt` |
+| `MarketListing` | `listingId`, `inventoryItemId`, `itemTypeName`, `gameId`, `sellerId`, `price`, `commissionRateLocked`, `status`, `createdAt`, `closedAt?` |
+| `TradeReceipt` | `tradeId`, `listingId`, `inventoryItemId`, `pricePaid`, `commissionRate`, `commissionAmount`, `sellerPayout`, `tradedAt` |
+| `WalletView` | `balance` |
+| `WalletEntry` | `entryId`, `entryType`, `amountDelta` (signed), `marketTradeId?`, `gamePurchaseId?`, `createdAt` |
+| `PublisherSummary` | `publisherId`, `name`, `status` |
+| `PublisherStats` | `publisherId`, `salesCount`, `grossRevenue`, `netRevenue` |
+| `AdminUser` | `userId`, `username`, `email`, `loginEnabled`, `isAdmin`, `createdAt` |
+| `CommissionSettings` | `gameRate`, `marketRate` |
 
-```json
-{
-  "code": "INSUFFICIENT_FUNDS",
-  "message": "Not enough demo balance",
-  "details": null
-}
-```
+Yanıtlarda `password_hash` yoktur. İstemcinin gönderdiği tutar/kimlik yalnız ilgili işlem girdisi olabilir; aktör kimliği ve mali snapshot sunucuda bulunur. `WalletPosting` çağıranın transaction'ına katılır, ayrı commit açmaz.
 
-```json
-{
-  "items": [],
-  "page": 0,
-  "size": 20,
-  "totalItems": 0
-}
-```
+`PATCH` isteğinde alanın hiç gönderilmemesi mevcut değeri korur. Nullable `description`/`coverUrl` alanlarında açık `null` değeri alanı temizler; diğer alanlarda `null` doğrulama hatasıdır. Oyuncu kimliği işlem gövdesinde gönderilmez.
 
-Son sözleşmede id numara aralığı, alanların nullability'si, hata kodları, timezone, CSRF token alma yöntemi, input validation ve JSON decimal türü tek tek tanımlansın. Backend ve frontend ortak contract testleri kullanmalı.
+### Modüller arası servis sınırları
 
-## 4. Servis sözleşmeleri (davranış, henüz Java imzaları değil)
+| Servis | Tek sorumluluk / davranış |
+|---|---|
+| `CurrentActor` | Session'dan aktif kullanıcı kimliğini ve admin/yayıncı sahipliğini üretir. `login_enabled=false` ve SYSTEM reddedilir; istemci `userId` alanı aktör belirlemez. |
+| `PublisherOwnership` | `publisher_id` için `owner_user_id` eşitliğini sunucuda denetler; başka yayıncının oyununu/panelini yazdırmaz. |
+| `CommissionSnapshot` | Oyun için satın alma anındaki, pazar için ilan açılışında kilitlenen oranı kullanır; yukarıdaki yuvarlama ile komisyon ve kalan payı hesaplar. |
+| `WalletPosting` | Çağıranın `@Transactional` sınırında kalır. `lockWallets(walletIds)` her wallet satırını artan ID sırasıyla tekil PK sorgusuyla kilitler ve bakiyeleri döner. Kaynak satış/purchase kaydı yazıldıktan sonra `postLocked(source, legs)` önceden kilitli cüzdanlarda signed delta'ları doğrular, bakiye ve ledger kayıtlarını aynı transaction'da yazar. `source`: `GAME_PURCHASE(purchaseId)`, `MARKET_TRADE(tradeId)` veya `DEMO_TOPUP(actorUserId)`; `legs`: `{walletId, amountDelta}` listesi. Oyun/pazar alımında üç taraflı hareketin toplamı 0; admin topup'ta tek pozitif hareket. Yetersiz bakiye/negatif sonuç reddedilir. `REQUIRES_NEW` ve başka modülden keyfi wallet SQL'i yoktur. |
+| `GamePurchase` / `MarketTrade` | Kaynağı kilitleyip durumu tekrar doğrular, `WalletPosting` çağırır, lisans veya mülkiyet ve satış kaydını aynı transaction'da tamamlar; kısmi commit yoktur. |
 
-| Sözleşme | Sorumlu modül | Girdi/çıktı davranışı | Doğrulama |
-|---|---|---|---|
-| CurrentActor | identity | authenticated principal → userId / isAdmin / active status | login_enabled false ise reddet |
-| PublisherOwnership | identity/publisher | actor, publisher → sahiplik boolean veya hata | owner_user_id eşleşmesi |
-| WalletPosting | wallet | owner wallets, signed deltas, source reference → atomic balance & entries | lock, sufficient balance, entry checks |
-| CommissionSnapshot | wallet | action and effective setting → rate, amount, payout | purchase vs listing anı; rounding open |
-| GamePurchase | library | actor, game → purchase/license and ledger | UNIQUE user-game, balance, publisher, lock |
-| MarketTrade | market | actor, listing → SOLD, ownership, ledger | active listing, not seller, ownership, one sale |
-| PlaySession | library | actor, owned game → start/stop | open-session policy open; bounded recovery |
-| SeedInventory | data pipeline | user+item_type → owned unique item copies | valid FKs; never invent actual loot |
+Java metot imzaları bu davranış sınırları içinde uygulama sırasında belirlenecek; frontend yalnız HTTP sözleşmesini bilir.
 
-**Kritik:** `WalletPosting` ayrı bir transaction açıp `REQUIRES_NEW` ile commit etmez; çağıran işlemin transaction sınırında çalışır. Başka feature'lar `wallets.balance` veya `wallet_entries`'yi keyfi SQL ile değiştiremez.
+## 4. Endpoint sözleşmesi
 
-## 5. Sözleşme dondurma prosedürü (`TASK-003`)
+`Page<T>` yukarıdaki liste gövdesidir. Başarılı oluşturma 201; başarılı güncelleme 200; boş yanıt 204. İlan/satın alma gibi işlem uçlarında aynı isteğin tekrarında çift işlem yapılmaz, `409` döner.
 
-1. İş paketlerini karşılaştır, her endpoint ve request/response için minimum gerekli alanları seç.
-2. Para temsil/rounding, session/CSRF, zaman dilimi ve açık oturum politikasındaki belirsizlikleri kullanıcıya kısa gerekçeyle sun.
-3. Kullanıcı onayından sonra bu belgenin üst bilgisi `APPROVED v1` yapılır; hata kodları ve API tablosu somutlaştırılır.
-4. Frontend/backend görevlendirmeleri ve testleri bu sürümü referans alır. Önemli sözleşme değişikliği: önce etki analizi ve onay.
+| Yetki | Method + path | İstek → başarılı yanıt |
+|---|---|---|
+| Herkes | `GET /api/auth/csrf` | — → `{headerName,token}` |
+| Herkes | `POST /api/auth/register` | `{username,email,password}` → `{userId,username}` (201); kayıt giriş yapmaz, user+wallet atomik oluşur |
+| Herkes | `POST /api/auth/login` | `{username,password}` → `UserSummary`; server session oluşturur |
+| Giriş | `POST /api/auth/logout` | — → 204; session sonlanır |
+| Giriş | `GET /api/auth/me` | — → `UserSummary` |
+| Herkes | `GET /api/genres` | — → `{items:[{genreId,name}]}` |
+| Herkes | `GET /api/games` | `page,size,q?,genreId?` → `Page<GameSummary>`; yalnız ACTIVE |
+| Herkes | `GET /api/games/{gameId}` | — → `GameDetail`; yalnız ACTIVE |
+| Oyuncu | `POST /api/games/{gameId}/purchase` | boş gövde → `PurchaseReceipt` (201); fiyat sunucudan |
+| Oyuncu | `GET /api/library` | `page,size` → `Page<LibraryGame>` |
+| Oyuncu | `POST /api/games/{gameId}/sessions` | boş gövde → `PlaySession` (201) |
+| Oturum sahibi | `POST /api/sessions/{sessionId}/stop` | boş gövde → `PlaySession` |
+| Oyuncu | `GET /api/inventory` | `page,size` → `Page<InventoryItem>`; yalnız kendi eşyaları |
+| Herkes | `GET /api/market/listings` | `page,size,gameId?` → `Page<MarketListing>`; yalnız ACTIVE |
+| Eşya sahibi | `POST /api/market/listings` | `{inventoryItemId,price}` → `MarketListing` (201); oran sunucuda kilitlenir |
+| Satıcı | `POST /api/market/listings/{listingId}/cancel` | boş gövde → 204 |
+| Oyuncu (satıcı hariç) | `POST /api/market/listings/{listingId}/purchase` | boş gövde → `TradeReceipt` (201) |
+| Giriş | `GET /api/wallet` | — → `WalletView`; yalnız kendi kullanıcı cüzdanı |
+| Giriş | `GET /api/wallet/entries` | `page,size` → `Page<WalletEntry>`; yalnız kendi hareketleri |
+| Yayıncı sahibi | `GET /api/publishers/mine` | — → `{items:PublisherSummary[]}` |
+| Yayıncı sahibi | `GET /api/publishers/{publisherId}/games` | `page,size` → `Page<GameSummary>`; INACTIVE dahil |
+| Yayıncı sahibi | `POST /api/publishers/{publisherId}/games` | `{title,description?,price,coverUrl?,genreIds:string[]}` → `GameDetail` (201), varsayılan ACTIVE |
+| Yayıncı sahibi | `PATCH /api/publishers/{publisherId}/games/{gameId}` | izin verilen alanlardan en az biri: `title,description,price,coverUrl,status,genreIds` → `GameDetail` |
+| Yayıncı sahibi | `GET /api/publishers/{publisherId}/stats` | — → `PublisherStats` |
+| Admin | `GET /api/admin/users` | `page,size,q?` → `Page<AdminUser>` |
+| Admin | `PATCH /api/admin/users/{userId}` | `{loginEnabled:boolean}` → `AdminUser`; SYSTEM, kişinin kendi admin hesabı ve son etkin admin kapatılamaz |
+| Admin | `POST /api/admin/topups` | `{targetUserId,amount}` → `{entryId,targetUserId,amount,balance}` (201); yalnız pozitif demo bakiye |
+| Admin | `GET /api/admin/commissions` | — → `CommissionSettings` |
+| Admin | `PATCH /api/admin/commissions/{kind}` | `kind=GAME|MARKET`, `{rate}` → `CommissionSettings`; eski snapshot'lar değişmez |

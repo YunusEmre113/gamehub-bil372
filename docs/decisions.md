@@ -1,6 +1,6 @@
 # Onaylı teknik kararlar ve karar durumu
 
-**Yetki:** Kullanıcı, aşağıdaki 13 üst düzey yaklaşımı sırayla onayladı; bu onaylar varsayımsal endpoint isimleri, dosya yapısının tüm ayrıntıları veya gerçek uygulama/tasarım değişiklikleri için genel onay sayılmaz.
+**Yetki:** Kullanıcı D-01–D-13 üst düzey yaklaşımlarını, TASK-003 kapsamında da v1 sözleşmesinin teknik inceleme sonrası kabulünü onayladı. Bu onay gelecekteki sözleşme, şema veya uygulama değişiklikleri için genel yetki değildir.
 
 | ID | Onaylanan karar | Çıktı / sınır |
 |---|---|---|
@@ -20,12 +20,22 @@
 
 **D-14 (ilave iş kuralı, ONAYLI):** Oyuncuların ilk tekil envanter eşyaları **seed/demo verisiyle** oluşturulur; oyundan loot/drop/ödül kazanma sistemi kapsam dışıdır. Pazaryerinde eşyanın el değiştirmesi uygulama transaction'ıyla gerçekleşir.
 
-## Onaylanmamış ayrıntıları yanlış okumama
+## TASK-003 kararları — 2026-11-19, ONAYLI
 
-- Oyun oturumunda kullanıcı genelinde tek açık oturum mu, satın alma başına tek açık oturum mu? Kaynaklar farklı; `docs/risks-and-open-questions.md` içinde açık.
-- Satış fiyatı/komisyon yuvarlama (`BigDecimal` scale/rounding), hesap kilidi ve tam API DTO/endpoint sözleşmeleri **henüz kesinleştirilmedi**. `TASK-003` sonrası ilgili önemli kararlar onaylanmalı.
-- Görev sahipleri ve GitHub repository URL'si bilinmiyor; uydurma.
-- Test, benchmark, uygulama ve rapor **henüz hazır değil**. Önceden hazırlanmış SQL/ara rapor tamamlanmış çalışan yazılım değildir.
+**Onay kapsamı:** Yunus, TASK-003 PR #3'ü Codex'in teknik incelemesinden sonra kabul edip birleştirmeyi yetkilendirdi. Kesin alanlar ve davranışlar `docs/interfaces.md` APPROVED v1'de yer alır. Bunlar yalnız sözleşme kararlarıdır; uygulama kodu veya mevcut DB üzerinde DDL onayı değildir.
+
+| ID | Karar ve gerekçe | Değerlendirilen alternatif | Etki |
+|---|---|---|---|
+| D-15 | Kullanıcı genelinde tek açık oyun oturumu; başlangıçta kullanıcı satırını kilitle. Ara rapordaki kuralı uygular ve yarışta ikinci oturumu engeller. | Satın alma başına tek açık oturum: mevcut UNIQUE bunu korur ama kullanıcı birden çok oyunda aynı anda açık kalabilir. | TASK-009; `docs/interfaces.md` §1 |
+| D-16 | Para `BigDecimal`/iki ondalık; komisyon `HALF_UP`, kalan pay `price−commission`; fiyat ve oran snapshot'ları. Hesap ve ledger tutarlılığını belirler. | `HALF_EVEN` veya payı ayrı yuvarlama: farklı kuruş sonuçları doğurur. | TASK-006/008/011/012; §1–3 |
+| D-17 | Oyun alımında oyun→artan wallet ID; pazarda inventory item→listing→artan wallet ID kilidi, kilitten sonra durum tekrar kontrolü. Sabit sıra çakışmaları azaltır. | Listing veya wallet ile başlama: akışlar arasında ters kilit sırası riski. | TASK-006/008/010/011/018; §1, §3 |
+| D-18 | REST/DTO, güvenlik, CSRF, hata, para/ID JSON biçimi, UTC zaman ve sayfalama `docs/interfaces.md` APPROVED v1. İstemci ve sunucuya tek sınır verir. | Taslak endpoint ve örtük alanlar: paralel geliştirmede uyumsuzluk yaratır. | TASK-004–012; §2–4 |
+| D-19 | İlk görev liderleri Yunus: 004, 007, 008, 009, 012, 013, 016; Murat: 005, 006, 010, 011, 014, 015, 017; 003, 018–020 ortak. Eşit katkı için başlangıç dağılımıdır. | Sahipsiz işler: teslim ve servis çakışması riski. Gerçek katkı ayrıca izlenir. | `docs/tasks.md`; PR/progress kayıtları |
+
+## Hâlâ doğrulanması gerekenler
+
+- Bu sözleşmenin uygulaması, gerçek eşzamanlılık, performans, tam rapor ve seed işleri sonraki görevlerdedir; TASK-003 bunların başarı kanıtı değildir.
+- Murat'ın özel repoya erişimi henüz yok; daveti kabul ettiğinde PR ve görevleri görebilir. Gerçek iş yükü iki kişinin katkısına göre yeniden değerlendirilebilir.
 
 ## Belgelerde değişiklik yönetimi
 

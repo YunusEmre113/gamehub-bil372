@@ -1,18 +1,18 @@
 # Açık konular, risk kaydı ve onay noktaları
 
-Her madde uygulamaya başlamadan önce gerçekte gerekli olup olmadığına göre değerlendirilir. Bunlar **karar verilmiş varsayımlar değildir**.
+Her madde uygulamaya başlamadan önce gerçekte gerekli olup olmadığına göre değerlendirilir. `RESOLVED` maddelerin sonucu `docs/decisions.md` ve `docs/interfaces.md` içindedir.
 
 | ID | Risk / açık soru | Etki | Öneri / çözüleceği iş | Durum |
 |---|---|---|---|---|
-| OPEN-01 | Ara raporda kullanıcı başına 1 açık oturum, SQL'de satın alma başına 1 | Oyna/Durdur API ve testleri | TASK-003'te kullanıcıya net tercihi sor; schema'yı onaysız değiştirme | OPEN |
-| OPEN-02 | Parasal tutarlarda yuvarlama (iki ondalık) ve komisyon hesap formülü | Yanlış pay, CHECK başarısız | `BigDecimal` ile deterministik politika öner; TASK-003 kullanıcı onayı | OPEN |
-| OPEN-03 | Wallet/listing/item lock sırası ve deadlock stratejisi | Çift satış/yarış, deadlock | TASK-003 ortak lock order; TASK-018 gerçek eşzamanlı test | OPEN |
-| OPEN-04 | MySQL test hedefi; DDL `gamehub` ismine hardcoded | Geliştirme verisi zarar görebilir | İsim/bağlantı doğrulama; TASK-001; izinsiz import yok | OPEN |
+| OPEN-01 | Ara raporda kullanıcı başına 1 açık oturum, SQL'de satın alma başına 1 | Oyna/Durdur API ve testleri | Kullanıcı başına tek açık oturum; users satırı kilidi, D-15. Şema değişmez. | RESOLVED 2026-11-19 |
+| OPEN-02 | Parasal tutarlarda yuvarlama (iki ondalık) ve komisyon hesap formülü | Yanlış pay, CHECK başarısız | `BigDecimal`, `HALF_UP`, kalan pay; D-16. | RESOLVED 2026-11-19 |
+| OPEN-03 | Wallet/listing/item lock sırası ve deadlock stratejisi | Çift satış/yarış, deadlock | Sabit kilit sırası D-17; gerçek yarış testi TASK-018'de. | RESOLVED 2026-11-19 |
+| OPEN-04 | MySQL test hedefi; DDL `gamehub` ismine hardcoded | Geliştirme verisi zarar görebilir | TASK-001 izole `gamehub_test` üzerinde 7 PASS/rollback=0 kanıtı; mevcut DB'ye DDL izni yok. | RESOLVED 2026-11-19 |
 | OPEN-05 | 250k gereksinimi her ana işlem tablosunda mı toplamda mı? | Değerlendirme riski | TASK-015: birden çok ana işlem tablosunda yüksek hacim; uygunsa hocaya sor | OPEN |
-| OPEN-06 | Kesin endpoint/DTO alanları, timezone, CSRF token taşıma | Frontend/backend çakışması | TASK-003 ile `docs/interfaces.md` v1 onayı | OPEN |
+| OPEN-06 | Kesin endpoint/DTO alanları, timezone, CSRF token taşıma | Frontend/backend çakışması | D-18, `docs/interfaces.md` APPROVED v1. | RESOLVED 2026-11-19 |
 | OPEN-07 | `SYSTEM` teknik hesabının güvenli başlangıç yöntemi | Komisyon işlemleri çalışmaz | TASK-005: disabled SYSTEM user+wallet; duplicate-safe seed | OPEN |
 | OPEN-08 | Seed/bulk yüklemede finansal ledger eşitliği ve synthetic ownership | Sahte fakat tutarsız demo verisi | TASK-015: invariant query/check ve yükleme sonrası audit | OPEN |
-| OPEN-09 | Repo URL, ekip görevlendirmesi, gerçek laptop altyapısı | Codex ilk Git/test işi bloklanabilir | TASK-002/003: gerçek mevcut durumu tespit et, uydurma | OPEN |
+| OPEN-09 | Repo URL, ekip görevlendirmesi, gerçek laptop altyapısı | Codex ilk Git/test işi bloklanabilir | Repo kuruldu, TASK-002 build kanıtı var, başlangıç liderleri D-19; Murat'ın repo daveti henüz kabul edilmedi. | RESOLVED (erişim takibi açık) 2026-11-19 |
 | OPEN-10 | Öğretim elemanının demo günü ayrı belirtilmemiş | Planlama / teslim | TASK-020 ile teyit et | OPEN |
 | OPEN-11 | Raporun 1NF–BCNF analizi, views, GRANT/REVOKE ve performans kanıtı yok | Dersten eksik teslim | TASK-013..019 akademik iş akışını erkenden sürdür | OPEN |
 
