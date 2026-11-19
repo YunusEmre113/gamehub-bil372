@@ -1,43 +1,48 @@
 # TASK-003 — Ortak sözleşme ve kararlar
 
-- **Durum:** IN_PROGRESS; öneri hazır, kesin API/DTO onayı bekleniyor.
+- **Durum:** DONE — onaylı v1 sözleşmesi ve karar kaydı hazır; uygulama işleri sonraki görevlerde.
 - **Uygulayan / tarih:** Codex (YunusEmre113 oturumu), 2026-11-19
-- **İlgili plan ve karar:** `docs/plans/01-foundation.md`; D-02–D-06, D-11; OPEN-01/02/03/06/09
-- **Branch / commit / PR:** `feature/TASK-003-contract-proposal`; `87fc3c8`; [taslak PR #3](https://github.com/YunusEmre113/gamehub-bil372/pull/3).
+- **İlgili plan ve karar:** `docs/plans/01-foundation.md`; D-02–D-06, D-11, D-15–D-19
+- **Branch / PR:** `feature/TASK-003-contract-proposal`; [PR #3](https://github.com/YunusEmre113/gamehub-bil372/pull/3). Birleşme durumu GitHub'daki gerçek sonuçla teyit edilir.
 
 ## Yapılan işler
 
-- `docs/interfaces.md`, görev planı, mimari, riskler, gereksinimler ve hocanın iki kişilik katkı şartı incelendi.
-- `docs/proposals/TASK-003-v1.md` içinde oturum, para, kilit, zaman, güvenlik, API/DTO ve başlangıç görev sahipliği önerileri somutlaştırıldı. Tüm maddeler `PROPOSED` durumunda; uygulama kodu yazılmadı.
+- Şema ve mevcut taslak arayüzler incelendi; para, komisyon, wallet hareketleri, kilit sırası, oyun oturumu ve güvenlik kuralları kesinleştirildi.
+- `docs/interfaces.md` APPROVED v1 olarak HTTP, DTO, hata, CSRF ve servis davranışlarını tek kaynakta topladı.
+- D-15–D-19 karara bağlandı; OPEN-01/02/03/04/06/09 durumları güncellendi. Başlangıç görev liderliği `docs/tasks.md` içine işlendi.
+- Kullanıcı, teknik inceleme sonrası v1'i kabul etme ve PR'ı birleştirme yetkisi verdi. Murat'ın özel repo daveti henüz kabul edilmediği için karşı üye incelemesi bu PR'da mümkün değildi; uygulama PR'larında katkı ve inceleme izlenecek.
 
-## Dokunulan dosyalar ve başlıca semboller
+## Dokunulan dosyalar
 
-| Yol | Neden değişti? |
+| Yol | Değişiklik |
 |---|---|
-| `docs/proposals/TASK-003-v1.md` | İncelenebilir sözleşme ve iş kuralı önerisi |
-| `docs/tasks.md` | Gerçek ilerleme durumu ve öneri bağlantısı |
-| `docs/progress/TASK-003.md` | Karar ve test durumu kanıtı |
+| `docs/interfaces.md` | Onaylı v1 API/DTO ve modüller arası davranış |
+| `docs/decisions.md` | D-15–D-19 karar, alternatif ve gerekçeleri |
+| `docs/risks-and-open-questions.md` | Çözülen açık konular ve kalan riskler |
+| `docs/tasks.md` | TASK-003 durumu, ilk görev liderleri |
+| `docs/proposals/TASK-003-v1.md` | Tek kaynak için öneri dosyası kaldırıldı; kabul edilen içerik `docs/interfaces.md` içine taşındı |
 
 ## Kabul kriterleri
 
-- [x] API/DTO, auth/CSRF, para, zaman, kilit ve açık oturum önerileri hazırlandı.
-- [x] Ekip görev sahipliği için dengeli başlangıç önerisi yazıldı.
-- [ ] Kullanıcı önemli kararları ve kesin v1 API/DTO sözleşmesini onayladı.
-- [ ] Onaylanan kararlar `docs/decisions.md`, `docs/interfaces.md` ve açık konulara işlendi.
-- [ ] PR tamamlandı ve iş akışı doğrulandı.
+- [x] API/DTO, auth/CSRF, para, zaman, kilit ve açık oturum kararları onaylandı.
+- [x] Ekip görev liderleri başlangıç planı belirlendi; gerçek katkı ayrıca ölçülecek.
+- [x] Kararlar, v1 arayüzleri ve açık konular tutarlı biçimde kaydedildi.
+- [x] PR diff, kapsam ve veri/şema etkisi incelendi; GitHub sonucu ayrıca kaydedilecek.
 
 ## Test/kanıt
 
 | Komut veya gözlem | Durum | Sonuç |
 |---|---|---|
-| `git diff --check` | PASSED | Boşluk/hunk hatası bulunmadı |
-| Uygulama testleri | NOT_RUN | Bu aşamada yalnız PROPOSED belge değişikliği var; uygulama kodu yok |
+| `git diff --check` | PASSED | Son belge diff'inde whitespace hatası yok |
+| `git diff main...HEAD` ve çalışma ağacı incelemesi | PASSED | Belge kapsamı, şema/kod değişikliği yok |
+| Uygulama testleri | NOT_RUN | Yalnız sözleşme ve karar belgeleri değişti; çalışan kod etkilenmedi |
+| Eşzamanlılık / performans | NOT_RUN | Uygulama TASK-006/008/011/018'de geliştirilecek |
 
 ## Veri/şema ve güvenlik etkisi
 
-Veritabanı, SQL, çalışan kod ve mevcut güvenlik ayarları değişmedi. Güvenlik ve finans kuralları yalnız öneri olarak yazıldı.
+Veritabanı, SQL, çalışan kod ve mevcut güvenlik ayarları değişmedi. Güvenlik ve finans kuralları sonraki uygulama görevleri için onaylı davranış sınırıdır. Gerçek MySQL eşzamanlılık ve para testleri henüz yapılmadı.
 
 ## Bilinen sorunlar ve devam adımı
 
-- Kullanıcı onayı gelmeden `docs/interfaces.md` APPROVED v1 yapılmaz ve önemli sözleşmeler uygulanmaz.
-- Murat'ın gerçek katkısı ve iş yükü PR'lerle izlenecek; başlangıç ataması fiili eşit katkı kanıtı değildir.
+- Murat'ın özel repoya erişimi daveti kabul edene kadar yok; görev liderliği fiili katkı kanıtı sayılmaz.
+- TASK-004/005 uygulamasında v1 kuralları test edilmeli; önemli değişiklikler yeniden onaylanmalı.
