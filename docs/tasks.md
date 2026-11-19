@@ -14,7 +14,7 @@
 
 | ID | İş paketi (sorumlu TBD) | Bağımlılık | Kabul/kanıt (özet) | Durum |
 |---|---|---|---|---|
-| TASK-001 | Kaynak+14 tablo baseline denetimi / gerçek ortam doğrulama | — | 14 tablo/constraint envanteri, DB bağlantı hedefi, riskleri ve çalıştırılabilen izole testleri raporla; onaysız DDL yok | IN_PROGRESS ([ilerleme](progress/TASK-001.md); [PR #1](https://github.com/YunusEmre113/gamehub-bil372/pull/1) taslak) |
+| TASK-001 | Kaynak+14 tablo baseline denetimi / gerçek ortam doğrulama | — | 14 tablo/constraint envanteri, DB bağlantı hedefi, riskleri ve çalıştırılabilen izole testleri raporla; onaysız DDL yok | DONE ([ilerleme](progress/TASK-001.md); [PR #1](https://github.com/YunusEmre113/gamehub-bil372/pull/1)) |
 | TASK-002 | Repo, minimal Spring Boot/Vite iskeleti, test altyapısı | — | Tek repo, backend+frontend build/smoke ve yapılandırma örnekleri; gerçek sonuçlar progress'te; PR | DONE ([ilerleme](progress/TASK-002.md); [PR #2](https://github.com/YunusEmre113/gamehub-bil372/pull/2) açık) |
 | TASK-003 | Ortak sözleşmeleri ve açık finans/oturum kararlarını kesinleştirme; ekip görev sahipliği | TASK-001, TASK-002 | API/DTO, auth/CSRF, money rounding, lock order ve OPEN-01 **onaylı** v1; görev sahipleri belirli | TODO |
 | TASK-004 | Spring Security, auth, izin kontrolleri | TASK-002, TASK-003 | register/login/logout/me, BCrypt, session/CSRF, disabled user/SYSTEM tests | TODO |
