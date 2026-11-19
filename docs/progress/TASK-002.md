@@ -47,4 +47,4 @@ SQL dosyaları değiştirilmedi, DDL çalıştırılmadı. Security yalnız bağ
 ## Bilinen sorunlar ve devam adımı
 
 - Maven sisteme kurulmadı; yalnız Git dışında tutulan `.tools/` içine alındı. Başka geliştiriciler sistem Maven kullanabilir.
-- GitHub repository/remote erişimi açılınca branch push ve PR oluşturulmalı.
+- Feature branch GitHub'a push edildi ve PR #2 açıldı; merge sonrası `main` üzerinden devam edilmeli.

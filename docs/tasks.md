@@ -1,4 +1,4 @@
-# GameHub görev kayıtları — sürüm 0 (plan; uygulama yok)
+# GameHub görev kayıtları
 
 **Başlangıç durumu:** Plan paketindeki tüm görevler `TODO` idi. Gerçek durum aşağıdaki tabloda ve `docs/progress/` kayıtlarında tutulur. Gerçek MySQL kurulumu/testi henüz yapılmadı. Görev sahipleri **TBD**, eşit katkı + her iki üyenin tüm aşamalara katılımı gerekliliği korunacak. Orijinal kaynak dosyalar değiştirilmedi.
 
