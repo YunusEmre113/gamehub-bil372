@@ -1,0 +1,40 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+*.pem
+*.key
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+target/
+.gradle/
+.mvn/wrapper/maven-wrapper.jar
+coverage/
+
+# IDE, OS, and temporary files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Database exports and generated data
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+database/dumps/
+database/generated/
+
+# Original planning archive remains local
+GameHub-Development-Plan.zip
