@@ -43,6 +43,14 @@ Ekip: iki üye. Kimin hangi görevleri üstleneceği henüz **atanmadı**; hoca 
 
 ## Yerel geliştirme başlangıcı
 
+### TASK-002 iskelet komutları
+
+- Java 21 ve Maven 3.9+: `cd backend` ardından `mvn test` veya `mvn spring-boot:run`.
+- Node 24 ve npm 11: `cd frontend`, `npm ci`, `npm test`, `npm run build`, `npm run dev`.
+- Backend çalıştırmadan önce `.env.example` içindeki **yer tutucu** değerleri gerçek izole geliştirme veritabanına göre ortam değişkeni olarak tanımlayın. Dosyayı olduğu gibi kullanmayın; kaynak şemasını otomatik yükleme kapalıdır.
+- Henüz API, kimlik doğrulama akışı veya işlev kodu yoktur. Frontend ekranı yalnız ortam smoke kontrolüdür.
+
+
 Bu arşivde henüz `backend/` veya `frontend/` uygulama kodu bulunmaz. `database/schema.sql` orijinal olarak `gamehub` veritabanını oluşturur ve `USE gamehub` içerir; **test veritabanında doğrudan çalıştırma, yanlış DB'yi değiştirebilir.** Geliştirme/test ortamı netleştirilmeden veya kullanıcı onayı olmadan mevcut DB'ye şema yüklenmemelidir. `docs/plans/01-foundation.md` güvenli başlangıç sırasını tarif eder.
 
 Hiçbir benchmark süresi, test sonucu ya da işin tamamlandığı iddia edilmez. Progress ve görev durumları gerçek geliştirme sırasında güncellenir.

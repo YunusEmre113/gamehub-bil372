@@ -15,7 +15,7 @@
 | ID | İş paketi (sorumlu TBD) | Bağımlılık | Kabul/kanıt (özet) | Durum |
 |---|---|---|---|---|
 | TASK-001 | Kaynak+14 tablo baseline denetimi / gerçek ortam doğrulama | — | 14 tablo/constraint envanteri, DB bağlantı hedefi, riskleri ve çalıştırılabilen izole testleri raporla; onaysız DDL yok | TODO |
-| TASK-002 | Repo, minimal Spring Boot/Vite iskeleti, test altyapısı | — | Tek repo, backend+frontend build/smoke ve yapılandırma örnekleri; gerçek sonuçlar progress'te; PR | TODO |
+| TASK-002 | Repo, minimal Spring Boot/Vite iskeleti, test altyapısı | — | Tek repo, backend+frontend build/smoke ve yapılandırma örnekleri; gerçek sonuçlar progress'te; PR | IN_PROGRESS ([ilerleme](progress/TASK-002.md): PR bekliyor) |
 | TASK-003 | Ortak sözleşmeleri ve açık finans/oturum kararlarını kesinleştirme; ekip görev sahipliği | TASK-001, TASK-002 | API/DTO, auth/CSRF, money rounding, lock order ve OPEN-01 **onaylı** v1; görev sahipleri belirli | TODO |
 | TASK-004 | Spring Security, auth, izin kontrolleri | TASK-002, TASK-003 | register/login/logout/me, BCrypt, session/CSRF, disabled user/SYSTEM tests | TODO |
 | TASK-005 | Güvenli demo başlangıç seed'leri ve wallet/bootstrap | TASK-001, TASK-002, TASK-003 | demo users/admin/SYSTEM, publisher wallet, başlangıç envanter kopyaları; tekrar çalıştırma stratejisi testli | TODO |
