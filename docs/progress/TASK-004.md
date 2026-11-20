@@ -1,6 +1,6 @@
 # TASK-004 — Spring Security, oturum ve auth API
 
-- **Durum:** IN_PROGRESS — uygulama ve mock tabanlı kontroller hazır; izole MySQL kayıt/rollback testleri bekliyor.
+- **Durum:** IN_PROGRESS — izole MySQL kayıt/rollback testleri geçti; TASK-005 seed'iyle auth uçtan uca smoke bekliyor.
 - **Uygulayan / tarih:** Codex (Yunus liderliği), 2026-11-20
 - **İlgili plan ve karar:** `docs/plans/02-core-features.md`; D-04, D-18; `docs/interfaces.md` v1
 - **Branch / commit / PR:** `feature/TASK-004-auth-session`; `adb8946`; [taslak PR #5](https://github.com/YunusEmre113/gamehub-bil372/pull/5).
@@ -28,7 +28,7 @@
 
 - [x] Register/login/logout/me, BCrypt, session, CSRF ve standart hata gövdeleri uygulandı.
 - [x] Disabled/SYSTEM, yanlış parola, CSRF, session yenileme, admin ve publisher scope negatif testleri yazıldı ve mock ortamda çalıştı.
-- [ ] İzole MySQL'de register'ın user+wallet atomikliği ve wallet hatasında rollback gözlendi.
+- [x] İzole MySQL'de register'ın user+wallet atomikliği ve wallet hatasında rollback gözlendi.
 - [ ] Gerçek DB ile auth uçtan uca smoke ve seed entegrasyonu kontrol edildi (TASK-005 tamamlanınca tekrar).
 
 ## Test/kanıt
@@ -40,15 +40,15 @@
 | `.tools/apache-maven-3.9.11/bin/mvn.cmd package -DskipTests=false` | PASSED | JAR üretildi; aynı test sonucu. |
 | `npm run build` ve `npm test` (`frontend/`) | PASSED | Vite build başarılı; 1 smoke test geçti. |
 | MySQL CLI: `SELECT DATABASE()` on izole hedef, parolasız | FAILED | `ERROR 1045` erişim reddi; şema veya veri değişmedi. İlk deneme URL'si örnek `gamehub_test_isolated` adını taşıyordu; gerçek kurulu test şeması `gamehub_task001_test` olarak düzeltildi. |
-| `AuthMySqlIntegrationTest` | NOT_RUN | `GAMEHUB_DB_URL`/kullanıcı/parola ortam değişkenleri yok; iki test güvenle atlandı. |
+| `..\.tools\apache-maven-3.9.11\bin\mvn.cmd "-Dtest=AuthMySqlIntegrationTest" test` (`backend/`, kullanıcı PowerShell çıktısı, 2026-11-20 11:02 ve 11:03) | PASSED | `gamehub_task001_test` bağlantısı kuruldu; iki ayrı çalıştırmada da 2 test, 0 failure/error/skip, `BUILD SUCCESS`. Kayıt user+wallet ve wallet hatasında rollback test edildi. |
 | DBeaver `database/tests/TASK-004-dbeaver-isolated-check.sql` (Alt+X, `localhost`, 2026-11-20 10:52) | PASSED | `isolated_table_count=14`; `before_rollback`: users=1, wallets=1; `after_rollback`: users=0, wallets=0. |
 
 ## Veri/şema ve güvenlik etkisi
 
-`database/schema.sql` değiştirilmedi; `gamehub_task001_test` üzerinde geçici kullanıcı ve cüzdan kayıtları oluşturulup `ROLLBACK` ile geri alındı. `gamehub` üzerinde DDL/DML çalıştırılmadı. Auth, session ve CSRF kodu onaylı v1 sözleşmesini uygular; dış servise veri gönderilmedi. Parola veya token repo'ya eklenmedi. Entegrasyon testi yalnız URL'si `gamehub_task001_test` olan DB'de başlar ve önce `SELECT DATABASE()` ile hedefi doğrular; test transaction'ları rollback olur.
+`database/schema.sql` değiştirilmedi; `gamehub_task001_test` üzerinde geçici kullanıcı ve cüzdan kayıtları oluşturulup `ROLLBACK` ile geri alındı. Java testi de aynı izole DB'ye bağlandı; test transaction'ları rollback oldu. `gamehub` üzerinde DDL/DML çalıştırılmadı. Auth, session ve CSRF kodu onaylı v1 sözleşmesini uygular; dış servise veri gönderilmedi. Parola veya token repo'ya eklenmedi. Kullanıcı yerel, yalnız test şemasına yetkili MySQL test hesabını kullandı. Entegrasyon testi yalnız URL'si `gamehub_task001_test` olan DB'de başlar ve önce `SELECT DATABASE()` ile hedefi doğrular.
 
 ## Bilinen sorunlar ve devam adımı
 
-- Gerçek DB bağlantısı sağlanmadan transaction atomikliği ve `JdbcTemplate` SQL'i çalıştırılmış sayılmaz; TASK-004 DONE yapılmaz.
-- DBeaver kontrolü başarılı olsa bile Java `AuthMySqlIntegrationTest` hâlâ ayrı doğrulama gerektirir; bu iki kanıt birbirinin yerine geçmez.
+- TASK-005 seed'i henüz hazır olmadığı için seed'li auth uçtan uca smoke çalıştırılmadı; TASK-004 DONE yapılmaz.
+- DBeaver SQL kontrolü ile Java `AuthMySqlIntegrationTest` ayrı ayrı geçti; testler yalnız kayıt ve geri almayı gerçek MySQL'de doğrular, tüm auth HTTP akışının gerçek DB smoke'u değildir.
 - Frontend henüz auth ekranı içermez; TASK-004 API'yi hazırlar, ürün ekranları sonraki görevlerde gelir.
