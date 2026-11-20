@@ -3,7 +3,7 @@
 - **Durum:** IN_PROGRESS — uygulama ve mock tabanlı kontroller hazır; izole MySQL kayıt/rollback testleri bekliyor.
 - **Uygulayan / tarih:** Codex (Yunus liderliği), 2026-11-20
 - **İlgili plan ve karar:** `docs/plans/02-core-features.md`; D-04, D-18; `docs/interfaces.md` v1
-- **Branch / commit / PR:** `feature/TASK-004-auth-session`; gerçek commit/PR bağlantısı açılınca eklenecek.
+- **Branch / commit / PR:** `feature/TASK-004-auth-session`; `adb8946`; [taslak PR #5](https://github.com/YunusEmre113/gamehub-bil372/pull/5).
 
 ## Yapılan işler
 
