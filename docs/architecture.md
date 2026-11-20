@@ -34,15 +34,15 @@ Backend feature paketlerine örnek: `identity/`, `catalog/`, `library/`, `market
 - Oyun alımı: kullanıcı debiti, yayıncı şirket kredisi, SYSTEM kredisi, `game_purchases` kaydı, **üç** `wallet_entries` kaydı, tek transaction. Fiyat/komisyon satın alma anındaki snapshot'tır.
 - Pazar alımı: aktif ilan ve güncel eşya sahibi doğrula, kendi ilanını alma engeli, alıcı debiti, satıcı kredisi, SYSTEM kredisi, `market_trades`, eşyanın yeni sahibi, ilan SOLD, üç ledger kaydı; hepsi tek transaction.
 - Demo topup: yalnız admin; pozitif tutar + bakiye değişimi + ledger, tek transaction.
-- `@Transactional` Service sınırında, `JdbcTemplate` ile SQL; kritik satırlarda `SELECT ... FOR UPDATE`. İlan/ownership ve cüzdan kilitlerinin **tek, belgelenmiş düzeni** `TASK-003` kapsamında kararlaştırılacak; aynı sırayı kullanan implementation ve gerçek paralel test gerekli.
-- `BigDecimal`/DECIMAL kullan; kesin cent yuvarlama politikasını, komisyon oranı semantiğini (`DECIMAL(5,2)` yüzde) ve eşzamanlı aynı kullanıcı işlem sırasını **TASK-003** ile netleştir.
+- `@Transactional` Service sınırında, `JdbcTemplate` ile SQL; kritik satırlarda `SELECT ... FOR UPDATE`. İlan/ownership ve cüzdan kilit sırası `docs/interfaces.md` v1'de onaylandı; aynı sırayı kullanan uygulama ve gerçek paralel test gerekli.
+- `BigDecimal`/DECIMAL, onaylı iki ondalık `HALF_UP` komisyon ve kalan pay kuralı kullanılır (`docs/interfaces.md` v1).
 - DB constraints son savunma, service iş kuralları ilk savunma; client gönderdiği mali tutarlar güvenilmez.
 
 ## 4. SQL şemasıyla ilişki
 
 Mevcut şema `database/schema.sql` / `sources/372ProjeGamehub (1).sql` içinde tam 14 tablo içerir. `CREATE DATABASE IF NOT EXISTS gamehub; USE gamehub;` satırları vardır. Orijinal SQL'i değiştirmeden sakla. Mevcut DB'ye herhangi bir DDL/migration yürütmeden önce onay al. `docs/database-review.md` statik inceleme risklerini içerir.
 
-**Oturum davranışı:** DB `game_sessions.open_purchase_id` UNIQUE, yalnız aynı `purchase_id` için ikinci açık oturumu engeller. Ara rapordaki "kullanıcı başına tek açık oturum" cümlesi daha kısıtlayıcıdır; nihai iş kuralı **karara bağlanmamış**, API/hata testlerinde konu açılmalıdır. Oyuncuların farklı oyunları aynı anda başlatması mümkün kılınabilir; bunu tamamlanmış karar gibi kodlama.
+**Oturum davranışı:** DB `game_sessions.open_purchase_id` UNIQUE, yalnız aynı `purchase_id` için ikinci açık oturumu engeller. D-15 kullanıcı başına tek açık oturumu onayladı; uygulama kullanıcı satırını kilitleyip tüm açık oturumlarını tekrar denetler. Şema değişmez.
 
 **Envanter başlangıcı:** Eşya sahipliği başlangıçta sentetik seed kayıtlarıyla kurulur; loot/drop özelliği yok. Pazaryerindeki alımda gerçek sahibi değişir.
 
