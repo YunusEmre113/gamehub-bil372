@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
 @EnabledIfEnvironmentVariable(named = "GAMEHUB_DB_URL",
-        matches = "jdbc:mysql://[^/]+/gamehub_test_isolated([?].*)?")
+        matches = "jdbc:mysql://[^/]+/gamehub_task001_test([?].*)?")
 class AuthMySqlIntegrationTest {
     @Autowired AuthService service;
     @Autowired JdbcTemplate jdbc;
@@ -30,7 +30,7 @@ class AuthMySqlIntegrationTest {
 
     @BeforeEach
     void assertIsolatedDatabase() {
-        assertEquals("gamehub_test_isolated", jdbc.queryForObject("SELECT DATABASE()", String.class));
+        assertEquals("gamehub_task001_test", jdbc.queryForObject("SELECT DATABASE()", String.class));
     }
 
     @Test

@@ -36,15 +36,16 @@
 | Komut veya gözlem | Durum | Sonuç/kanıt |
 |---|---|---|
 | `.tools/apache-maven-3.9.11/bin/mvn.cmd test` (`backend/`) | PASSED | 13 toplam, 11 geçti, 2 MySQL testi hedef/kimlik bilgisi yokluğunda SKIPPED. |
+| `..\.tools\apache-maven-3.9.11\bin\mvn.cmd test` (`backend/`, şema adı düzeltmesinden sonra) | NOT_RUN | `testCompile` 5 dosyayı derledi; Surefire `GameHubApplicationTest` başlangıcından sonra çıktı vermeden takıldığı için komut kesildi. Önceki PASS bu yeniden denemenin sonucu değildir. |
 | `.tools/apache-maven-3.9.11/bin/mvn.cmd package -DskipTests=false` | PASSED | JAR üretildi; aynı test sonucu. |
 | `npm run build` ve `npm test` (`frontend/`) | PASSED | Vite build başarılı; 1 smoke test geçti. |
-| MySQL CLI: `SELECT DATABASE()` on `gamehub_test_isolated`, parolasız | FAILED | `ERROR 1045` erişim reddi; şema veya veri değişmedi. |
+| MySQL CLI: `SELECT DATABASE()` on izole hedef, parolasız | FAILED | `ERROR 1045` erişim reddi; şema veya veri değişmedi. İlk deneme URL'si örnek `gamehub_test_isolated` adını taşıyordu; gerçek kurulu test şeması `gamehub_task001_test` olarak düzeltildi. |
 | `AuthMySqlIntegrationTest` | NOT_RUN | `GAMEHUB_DB_URL`/kullanıcı/parola ortam değişkenleri yok; iki test güvenle atlandı. |
-| DBeaver izole SQL smoke scripti | NOT_RUN | Kullanıcı kayıtlı DBeaver bağlantısında çalıştıracak; iki sonuç satırı bekleniyor. |
+| DBeaver `database/tests/TASK-004-dbeaver-isolated-check.sql` (Alt+X, `localhost`, 2026-11-20 10:52) | PASSED | `isolated_table_count=14`; `before_rollback`: users=1, wallets=1; `after_rollback`: users=0, wallets=0. |
 
 ## Veri/şema ve güvenlik etkisi
 
-`database/schema.sql` değiştirilmedi, mevcut veritabanında DDL/DML çalıştırılmadı. Auth, session ve CSRF kodu onaylı v1 sözleşmesini uygular; dış servise veri gönderilmedi. Parola veya token repo'ya eklenmedi. Entegrasyon testi yalnız URL'si `gamehub_test_isolated` olan DB'de başlar ve önce `SELECT DATABASE()` ile hedefi doğrular; test transaction'ları rollback olur.
+`database/schema.sql` değiştirilmedi; `gamehub_task001_test` üzerinde geçici kullanıcı ve cüzdan kayıtları oluşturulup `ROLLBACK` ile geri alındı. `gamehub` üzerinde DDL/DML çalıştırılmadı. Auth, session ve CSRF kodu onaylı v1 sözleşmesini uygular; dış servise veri gönderilmedi. Parola veya token repo'ya eklenmedi. Entegrasyon testi yalnız URL'si `gamehub_task001_test` olan DB'de başlar ve önce `SELECT DATABASE()` ile hedefi doğrular; test transaction'ları rollback olur.
 
 ## Bilinen sorunlar ve devam adımı
 
