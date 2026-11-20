@@ -5,8 +5,8 @@ Asıl kaynak: `sources/Proje_Tanımı (1).docx` (4 sayfalık BİL372 Proje Rehbe
 | R-ID | Resmi gereksinim / kaynak bölümü | Planlanan kanıt/çıktı | Task | Durum |
 |---|---|---|---|---|
 | R-01 | Miniworld tanımı, gereksinim analizi (1) | GameHub alan tanımı, rol/senaryo listesi | TASK-019 | Ara raporda var; son rapora işlenecek |
-| R-02 | Kavramsal EER, varlık/öznitelik/ilişki/kısıtlar (2) | EER görseli + açıklama | TASK-013 | NOT_VERIFIED |
-| R-03 | Mantıksal şema, 1NF/2NF/3NF/BCNF (3) | İlişkisel şema + tablo bazlı normalizasyon analizi | TASK-013 | NOT_VERIFIED |
+| R-02 | Kavramsal EER, varlık/öznitelik/ilişki/kısıtlar (2) | [Dijital EER + açıklama](academic/TASK-013-eer.md) | TASK-013 | DESIGN_READY; son rapor yerleşimi TASK-019 |
+| R-03 | Mantıksal şema, 1NF/2NF/3NF/BCNF (3) | [İlişkisel şema](academic/TASK-013-eer.md) + [14 tablo normalizasyonu](academic/TASK-013-normalization.md) | TASK-013 | DESIGN_READY; son rapor yerleşimi TASK-019 |
 | R-04 | Tablolar, PK/FK/UNIQUE/CHECK, referans eylemleri (4) | `database/schema.sql`, DB doğrulama çıktıları | TASK-001 | DDL var, uygulama doğrulanmadı |
 | R-05 | İndeksler (4/son rapor) | İndeks envanteri ve performans analizleri | TASK-017 | DDL indeksleri var, ölçüm yok |
 | R-06 | MySQL DB rol/yetkisi GRANT/REVOKE (4) | Yetki SQL ve negatif/pozitif erişim kanıtı | TASK-014 | NOT_VERIFIED |

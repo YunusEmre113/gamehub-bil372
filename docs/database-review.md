@@ -20,7 +20,7 @@
 | Özellik | Şema desteği | Uygulama sorumluluğu |
 |---|---|---|
 | Aynı kullanıcı aynı oyunu bir kez alır | UNIQUE(user_id,game_id) | yarış durumu 409, rollback |
-| Aynı satın almaya tek açık oyun oturumu | generated UNIQUE(open_purchase_id) | kullanıcı genelindeki kural **belirsiz** |
+| Aynı satın almaya tek açık oyun oturumu | generated UNIQUE(open_purchase_id) | kullanıcı genelinde tek açık oturum D-15 ile onaylı; uygulama satır kilidiyle korur |
 | Tek eşyanın aynı anda tek aktif ilanı | generated UNIQUE(active_item_id) | ilan anında satıcı gerçekten sahip mi? |
 | Bir ilandan en fazla bir trade | UNIQUE(listing_id) | satış sırayla lock, status SOLD ve mülkiyet transferi |
 | Cüzdanda negatif bakiye yok | CHECK(balance>=0) | yeterli bakiye, atomik bakiye/ledger senkronu |
@@ -34,13 +34,13 @@
 - Satın alma ve trade servislerinde wallet rows / ilgili listing/item rows kilitlenmeli; invariant'lar **kilit alındıktan sonra** tekrar denetlenmeli.
 - `market_listings` tablosu `seller_id` ile `inventory_items.owner_user_id` eşitliğini FK/CHECK ile tek başına sağlamıyor.
 - Trade sonrası history tutulmalı; `inventory_items.owner_user_id` yeni kullanıcıya geçer, geçmiş listing satıcısı eski sahibi olarak kalır.
-- Aynı oyun lisansı açık kalabilir, login sonrası 8 saat sınırı ara raporda planlandı; buna ilişkin politika netleştirilip test edilmeli.
+- Aynı oyun lisansı açık kalabilir; onaylı v1'de 8 saatlik oturum sınırı vardır, gerçek kurtarma davranışı TASK-009'da test edilecek.
 - `wallet_entries` kaydı mevcut olsa da **bakiye = hareketler toplamı** SQL tarafından otomatik garanti edilmez. Başlangıç bakiyesi, topup/seed ve tutarlı ledger toplamları için doğrulama gerekir.
 - Mevcut DDL'de wallet `balance` yalnız kullanıcının veya publisher'ın; platform için ayrı tablo eklemeye gerek yok, ama SYSTEM kaydı seed edilmeden platform transferi çalışmaz.
 
 ### Teknik ve belgesel uyumsuzluk
 
-Ara rapor servis kuralı: "kullanıcı başına tek açık oyun oturumu". SQL UNIQUE ise **satın alma başına** tek açık session korur. Bu kesin düzeltilmiş karar değildir: `OPEN-01` konusu netleşmeden farklı kullanıcı-kuralı yazma veya şema değiştirme.
+Ara rapor servis kuralı: "kullanıcı başına tek açık oyun oturumu". SQL UNIQUE ise **satın alma başına** tek açık session korur. D-15, daha sıkı kullanıcı genelindeki kuralı uygulama transaction'ında kilitleyerek gerçekleştirmeyi onayladı; şema değişikliği yapılmadı.
 
 ## 3. Schema management planı
 

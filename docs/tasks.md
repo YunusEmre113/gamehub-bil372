@@ -26,7 +26,7 @@
 | TASK-010 | Envanter ve sabit fiyatlı ilan oluşturma/iptal (Murat) | TASK-004, TASK-005, TASK-003 | seed item görünür, owner/status, tek ACTIVE listing, UI/API testleri | TODO |
 | TASK-011 | Pazaryeri satın alma (Murat) | TASK-006, TASK-010 | atomic trade, SOLD, owner transfer, 3 ledger, yarış/rollback testleri | TODO |
 | TASK-012 | Publisher/admin işlevleri ve komisyon ayarları (Yunus) | TASK-004, TASK-006, TASK-007 | publisher scope, admin account/topup/settings, uygun testli temel ekranlar | TODO |
-| TASK-013 | EER, mantıksal şema, 1NF→BCNF analizleri (Yunus) | TASK-001 | EER şekli, ilişki/kısıtlar, tablo bazlı FD ve normal form gerekçesi; ara raporla tutarlı | TODO |
+| TASK-013 | EER, mantıksal şema, 1NF→BCNF analizleri (Yunus) | TASK-001 | EER şekli, ilişki/kısıtlar, tablo bazlı FD ve normal form gerekçesi; ara raporla tutarlı | DONE ([EER ve ilişkisel model](academic/TASK-013-eer.md), [normalizasyon](academic/TASK-013-normalization.md), [ilerleme](progress/TASK-013.md); [PR #4](https://github.com/YunusEmre113/gamehub-bil372/pull/4)) |
 | TASK-014 | MySQL view + GRANT/REVOKE ve yetki kanıtları (Murat) | TASK-001, TASK-002 | en az anlamlı view(lar), role/privileges, güvenli positive/negative test, rapor örneği | TODO |
 | TASK-015 | Python reproducible batch data generator + integrity audit (Murat) | TASK-001, TASK-005 | seed, 350k sessions hedefi, 250k+ ana işlem verisi, gerçek sayım, FK/ledger audit, batch kanıtı | TODO |
 | TASK-016 | 5 gelişmiş analitik SQL + doğrulama (Yunus) | TASK-001, TASK-015 | Q01–Q05, 3+ JOIN ve gelişmiş SQL özellik matrisi, gerçek sonuçların doğrulaması | TODO |
