@@ -1,6 +1,6 @@
 # Uygulama planı P-02 — Auth, katalog, satın alma ve kütüphane
 
-**Task'lar:** TASK-004, TASK-006, TASK-007, TASK-008, TASK-009; TASK-005 tamamlanmış olmalı. **Hedef:** 21–27 Kasım (esnek).
+**Task'lar:** TASK-004, TASK-006, TASK-007, TASK-008, TASK-009. TASK-004, TASK-002/003 üzerine bağımsız başlayabilir; testleri izole fixture kullanır. TASK-005 seed'i TASK-006 ve katalog/pazar entegrasyonu için tamamlanmış olmalı. **Hedef:** 21–27 Kasım (esnek).
 
 ## 1. Kimlik ve ortak API (TASK-004)
 
