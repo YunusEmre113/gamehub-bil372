@@ -11,6 +11,7 @@
 - Kayıtta kullanıcı ve kullanıcı cüzdanı `@Transactional` aynı işlemde yazılır. Şifre hash'i saklanır; `SYSTEM` ve devre dışı kullanıcı girişi reddedilir.
 - `CurrentActor`, `PublisherOwnership` ve admin rota yetkisi güncel DB durumunu denetler. Devre dışı bırakılmış kullanıcının mevcut session'ı geçersiz kılınır.
 - Vite `/api` proxy, `HttpOnly`/`SameSite=Lax` cookie ve HTTPS için `GAMEHUB_COOKIE_SECURE` ayarı eklendi. Plan TASK-004'ün TASK-005'ten bağımsız başlayabileceğini açıkça belirtiyor.
+- DBeaver'ın kayıtlı bağlantısıyla şifreyi paylaşmadan çalıştırılabilen `database/tests/TASK-004-dbeaver-isolated-check.sql` hazırlandı. Bu yalnız MySQL transaction/şema kontrolüdür; Java servisinin gerçek JDBC işleminin kanıtı değildir.
 
 ## Dokunulan dosyalar ve başlıca semboller
 
@@ -20,6 +21,7 @@
 | `backend/src/test/java/edu/bil372/gamehub/identity/` | `AuthHttpTest`, `AuthServiceTest`, `AuthorizationTest`, `AuthMySqlIntegrationTest` | Pozitif/negatif ve izole DB testleri |
 | `backend/src/main/resources/application.properties`, `.env.example` | Session cookie ve bağlantı ayarları | Güvenli dev/HTTPS kurulumu |
 | `frontend/vite.config.js` | `/api` proxy | Aynı origin geliştirme akışı |
+| `database/tests/TASK-004-dbeaver-isolated-check.sql` | Tam nitelikli test DB tablo adları, `START TRANSACTION`/`ROLLBACK` | DBeaver ile güvenli DB smoke kontrolü |
 | `docs/plans/02-core-features.md`, `README.md`, `docs/tasks.md` | Bağımlılık/gerçek durum | Plan ile görev kaydını hizalama |
 
 ## Kabul kriterleri
@@ -38,6 +40,7 @@
 | `npm run build` ve `npm test` (`frontend/`) | PASSED | Vite build başarılı; 1 smoke test geçti. |
 | MySQL CLI: `SELECT DATABASE()` on `gamehub_test_isolated`, parolasız | FAILED | `ERROR 1045` erişim reddi; şema veya veri değişmedi. |
 | `AuthMySqlIntegrationTest` | NOT_RUN | `GAMEHUB_DB_URL`/kullanıcı/parola ortam değişkenleri yok; iki test güvenle atlandı. |
+| DBeaver izole SQL smoke scripti | NOT_RUN | Kullanıcı kayıtlı DBeaver bağlantısında çalıştıracak; iki sonuç satırı bekleniyor. |
 
 ## Veri/şema ve güvenlik etkisi
 
@@ -46,4 +49,5 @@
 ## Bilinen sorunlar ve devam adımı
 
 - Gerçek DB bağlantısı sağlanmadan transaction atomikliği ve `JdbcTemplate` SQL'i çalıştırılmış sayılmaz; TASK-004 DONE yapılmaz.
+- DBeaver kontrolü başarılı olsa bile Java `AuthMySqlIntegrationTest` hâlâ ayrı doğrulama gerektirir; bu iki kanıt birbirinin yerine geçmez.
 - Frontend henüz auth ekranı içermez; TASK-004 API'yi hazırlar, ürün ekranları sonraki görevlerde gelir.
