@@ -1,0 +1,49 @@
+# TASK-004 — Spring Security, oturum ve auth API
+
+- **Durum:** IN_PROGRESS — uygulama ve mock tabanlı kontroller hazır; izole MySQL kayıt/rollback testleri bekliyor.
+- **Uygulayan / tarih:** Codex (Yunus liderliği), 2026-11-20
+- **İlgili plan ve karar:** `docs/plans/02-core-features.md`; D-04, D-18; `docs/interfaces.md` v1
+- **Branch / commit / PR:** `feature/TASK-004-auth-session`; gerçek commit/PR bağlantısı açılınca eklenecek.
+
+## Yapılan işler
+
+- Spring Security session ve BCrypt ile JSON `register/login/logout/me/csrf` uçları eklendi. Kimlik session'dan alınır; login session ID ve CSRF token yeniler, logout oturumu kapatır.
+- Kayıtta kullanıcı ve kullanıcı cüzdanı `@Transactional` aynı işlemde yazılır. Şifre hash'i saklanır; `SYSTEM` ve devre dışı kullanıcı girişi reddedilir.
+- `CurrentActor`, `PublisherOwnership` ve admin rota yetkisi güncel DB durumunu denetler. Devre dışı bırakılmış kullanıcının mevcut session'ı geçersiz kılınır.
+- Vite `/api` proxy, `HttpOnly`/`SameSite=Lax` cookie ve HTTPS için `GAMEHUB_COOKIE_SECURE` ayarı eklendi. Plan TASK-004'ün TASK-005'ten bağımsız başlayabileceğini açıkça belirtiyor.
+
+## Dokunulan dosyalar ve başlıca semboller
+
+| Yol | Sınıf/fonksiyon/ayar | Neden değişti? |
+|---|---|---|
+| `backend/src/main/java/edu/bil372/gamehub/identity/` | `AuthController`, `AuthService`, `AuthRepository`, `SecurityConfig`, `CurrentActor`, `PublisherOwnership`, `AccountStatusFilter`, hata sınıfları | Auth ve yetki davranışı |
+| `backend/src/test/java/edu/bil372/gamehub/identity/` | `AuthHttpTest`, `AuthServiceTest`, `AuthorizationTest`, `AuthMySqlIntegrationTest` | Pozitif/negatif ve izole DB testleri |
+| `backend/src/main/resources/application.properties`, `.env.example` | Session cookie ve bağlantı ayarları | Güvenli dev/HTTPS kurulumu |
+| `frontend/vite.config.js` | `/api` proxy | Aynı origin geliştirme akışı |
+| `docs/plans/02-core-features.md`, `README.md`, `docs/tasks.md` | Bağımlılık/gerçek durum | Plan ile görev kaydını hizalama |
+
+## Kabul kriterleri
+
+- [x] Register/login/logout/me, BCrypt, session, CSRF ve standart hata gövdeleri uygulandı.
+- [x] Disabled/SYSTEM, yanlış parola, CSRF, session yenileme, admin ve publisher scope negatif testleri yazıldı ve mock ortamda çalıştı.
+- [ ] İzole MySQL'de register'ın user+wallet atomikliği ve wallet hatasında rollback gözlendi.
+- [ ] Gerçek DB ile auth uçtan uca smoke ve seed entegrasyonu kontrol edildi (TASK-005 tamamlanınca tekrar).
+
+## Test/kanıt
+
+| Komut veya gözlem | Durum | Sonuç/kanıt |
+|---|---|---|
+| `.tools/apache-maven-3.9.11/bin/mvn.cmd test` (`backend/`) | PASSED | 13 toplam, 11 geçti, 2 MySQL testi hedef/kimlik bilgisi yokluğunda SKIPPED. |
+| `.tools/apache-maven-3.9.11/bin/mvn.cmd package -DskipTests=false` | PASSED | JAR üretildi; aynı test sonucu. |
+| `npm run build` ve `npm test` (`frontend/`) | PASSED | Vite build başarılı; 1 smoke test geçti. |
+| MySQL CLI: `SELECT DATABASE()` on `gamehub_test_isolated`, parolasız | FAILED | `ERROR 1045` erişim reddi; şema veya veri değişmedi. |
+| `AuthMySqlIntegrationTest` | NOT_RUN | `GAMEHUB_DB_URL`/kullanıcı/parola ortam değişkenleri yok; iki test güvenle atlandı. |
+
+## Veri/şema ve güvenlik etkisi
+
+`database/schema.sql` değiştirilmedi, mevcut veritabanında DDL/DML çalıştırılmadı. Auth, session ve CSRF kodu onaylı v1 sözleşmesini uygular; dış servise veri gönderilmedi. Parola veya token repo'ya eklenmedi. Entegrasyon testi yalnız URL'si `gamehub_test_isolated` olan DB'de başlar ve önce `SELECT DATABASE()` ile hedefi doğrular; test transaction'ları rollback olur.
+
+## Bilinen sorunlar ve devam adımı
+
+- Gerçek DB bağlantısı sağlanmadan transaction atomikliği ve `JdbcTemplate` SQL'i çalıştırılmış sayılmaz; TASK-004 DONE yapılmaz.
+- Frontend henüz auth ekranı içermez; TASK-004 API'yi hazırlar, ürün ekranları sonraki görevlerde gelir.
