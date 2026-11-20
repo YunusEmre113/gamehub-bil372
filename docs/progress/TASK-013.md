@@ -35,7 +35,7 @@
 |---|---|---|
 | Python DDL/diagram/analiz isim ve FK sayımı | PASSED | DDL'deki 14 tablo iki belgede de var; 20 FK ilişkisi diyagramda temsil edildi. |
 | `git diff --check` | PASSED | Değişen izlenen belgelerde whitespace hatası yok. |
-| Mermaid görsel render'ı | NOT_RUN | Yerel Mermaid renderer kurulu değil; Markdown kod bloğu GitHub görüntülemesinde kontrol edilecek. |
+| PR #4 branch dosyası GitHub Markdown Preview | PASSED | Mermaid `diagram` olarak render edildi; 14 varlık ve 20 ilişki etiketi görünür. |
 | MySQL DDL veya uygulama testleri | NOT_RUN | Bu görev yalnız mevcut tasarımın belgesidir; veri/şema ve kod değişmedi. |
 
 ## Veri/şema ve güvenlik etkisi
