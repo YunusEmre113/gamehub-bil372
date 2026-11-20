@@ -3,7 +3,7 @@
 - **Durum:** DONE — dijital EER, ilişkisel dönüşüm ve 14 tablo analizi hazır; son rapora yerleşim TASK-019'da.
 - **Uygulayan / tarih:** Codex (Yunus liderliği), 2026-11-20
 - **İlgili plan ve karar:** `docs/plans/04-academic-db.md`; D-01, D-15–D-18; `docs/requirements.md` R-02/R-03
-- **Branch / commit / PR:** `feature/TASK-013-eer-normalization`; commit ve PR bağlantısı GitHub işlemi tamamlanınca eklenecek.
+- **Branch / commit / PR:** `feature/TASK-013-eer-normalization`; `d60beab`; [PR #4](https://github.com/YunusEmre113/gamehub-bil372/pull/4).
 
 ## Yapılan işler
 
