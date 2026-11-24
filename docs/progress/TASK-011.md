@@ -1,9 +1,9 @@
 # TASK-011 — Pazaryeri satın alma
 
-- **Durum:** IN_PROGRESS (PR açılınca `DONE` + PR bağlantısı eklenecek)
+- **Durum:** DONE (kabul kriterleri karşılandı, zorunlu testler PASSED; #9 merge sonrası merge edilmeli)
 - **Uygulayan / tarih:** Murat; 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/03-market-admin.md` TASK-011; D-16, D-17, D-20; OPEN-02, OPEN-03
-- **Branch / commit / PR:** `feature/TASK-011-market-trade` (stacked: `feature/TASK-010-inventory-listing` / PR #9 üzerine); PR: NOT_AVAILABLE
+- **Branch / commit / PR:** `feature/TASK-011-market-trade` (stacked: `feature/TASK-010-inventory-listing` / PR #9 üzerine); PR: https://github.com/YunusEmre113/gamehub-bil372/pull/10
 
 ## Yapılan işler
 
