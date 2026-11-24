@@ -3,7 +3,7 @@
 - **Durum:** DONE (izole MySQL dahil tüm testler geçti; merge kullanıcı onayına bağlı — bakiye yükleme ve komisyon ayarı içerir)
 - **Uygulayan / tarih:** Yunus (Claude Code yardımıyla); 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/03-market-admin.md` TASK-012; `docs/interfaces.md` §3 (`PublisherSummary`, `PublisherStats`, `AdminUser`, `CommissionSettings`, `GameDetail`), §4 (publisher ve admin uçları); D-04, D-16, D-20
-- **Branch / commit / PR:** `feature/TASK-012-publisher-admin`; PR bağlantısı açıldıktan sonra eklenecek
+- **Branch / commit / PR:** `feature/TASK-012-publisher-admin`; commit `05f1144`; [PR #16](https://github.com/YunusEmre113/gamehub-bil372/pull/16)
 
 ## Yapılan işler
 
