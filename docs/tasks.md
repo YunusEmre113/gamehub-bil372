@@ -23,7 +23,7 @@
 | TASK-007 | Katalog, oyun/tür filtreleme, publisher listing ekran/API (Yunus) | TASK-002, TASK-003, TASK-004, TASK-005 | paginated catalog+detail UI/API, ilgili SQL/API testleri | TODO |
 | TASK-008 | Oyun satın alma (wallet+license) (Yunus) | TASK-006, TASK-007 | atomic alım, duplicate/yetersiz bakiye, publisher ve SYSTEM credit, negatif test | TODO |
 | TASK-009 | Kütüphane, oyun oturumu Oyna/Durdur (Yunus) | TASK-008 | library, süre, açık oturum ve max 8h recovery kuralına uygun testli UI/API | TODO |
-| TASK-010 | Envanter ve sabit fiyatlı ilan oluşturma/iptal (Murat) | TASK-004, TASK-005, TASK-003 | seed item görünür, owner/status, tek ACTIVE listing, UI/API testleri | TODO |
+| TASK-010 | Envanter ve sabit fiyatlı ilan oluşturma/iptal (Murat) | TASK-004, TASK-005, TASK-003 | seed item görünür, owner/status, tek ACTIVE listing, UI/API testleri | DONE ([ilerleme](progress/TASK-010.md), [PR #9](https://github.com/YunusEmre113/gamehub-bil372/pull/9)) |
 | TASK-011 | Pazaryeri satın alma (Murat) | TASK-006, TASK-010 | atomic trade, SOLD, owner transfer, 3 ledger, yarış/rollback testleri | TODO |
 | TASK-012 | Publisher/admin işlevleri ve komisyon ayarları (Yunus) | TASK-004, TASK-006, TASK-007 | publisher scope, admin account/topup/settings, uygun testli temel ekranlar | TODO |
 | TASK-013 | EER, mantıksal şema, 1NF→BCNF analizleri (Yunus) | TASK-001 | EER şekli, ilişki/kısıtlar, tablo bazlı FD ve normal form gerekçesi; ara raporla tutarlı | DONE ([EER ve ilişkisel model](academic/TASK-013-eer.md), [normalizasyon](academic/TASK-013-normalization.md), [ilerleme](progress/TASK-013.md); [PR #4](https://github.com/YunusEmre113/gamehub-bil372/pull/4)) |
