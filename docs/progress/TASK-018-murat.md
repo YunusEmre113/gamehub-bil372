@@ -1,6 +1,6 @@
 # TASK-018 — Entegrasyon, concurrency, demo smoke (Murat payı)
 
-- **Durum:** IN_PROGRESS (Murat payının test kısmı bitti; temiz kurulum ve GRANT yeniden doğrulaması root gerektirir, Yunus payı ayrı)
+- **Durum:** IN_PROGRESS (Murat payı: testler ve temiz kurulum bitti, GRANT yeniden doğrulaması bekliyor; Yunus payı ayrı)
 - **Uygulayan / tarih:** Murat (Claude Code yardımıyla); 2026-11-25
 - **İlgili plan ve karar:** `docs/plans/05-integration-delivery.md` TASK-018; D-17, D-21; `docs/testing-and-security.md` FIN matrisi
 - **Branch / commit / PR:** `feature/TASK-018-integration-murat`
@@ -29,7 +29,7 @@
 | `mvn test -B` (`backend/`, izole `gamehub_task001_test`, test hesabı; ortam `.env`'den) — 2026-11-25 | PASSED | 121 test, 0 failure/error, 0 skipped (önceki 120 + FIN-11) |
 | `npm test -- --run` (`frontend/`) | PASSED | 5 dosya, 19 test |
 | `npm run build` (`frontend/`) | PASSED | build tamam |
-| Temiz DB + schema + seed tekrar kurulumu (boş şemada) | NOT_RUN | Yeni boş veritabanı için root gerekir; mevcut `DemoSeedMySqlIntegrationTest` seed idempotanlığını izole şemada doğrular (PASSED) |
+| Temiz kurulum: yeni boş `gamehub_clean_check` (root, Murat'ın terminalinde) + `schema.sql` (DB adı değiştirilmiş kopya) + `demo_seed.sql` iki kez (`mysql ... -e "source ..."`) — 2026-11-25 | PASSED (kullanıcı çıktısı) | Sayımlar iki çalıştırmada aynı: users 9, wallets 11, games 6, inventory_items 12, wallet_entries 5; seed idempotent, temiz kurulum tekrarlanabilir |
 | GRANT/REVOKE yeniden doğrulama (`verify_app.sql`, `verify_report.sql`) | NOT_RUN | Demo hesap parolası bu oturumda yok; TASK-014 kanıtı (PASSED, 2026-11-24) geçerli |
 
 ## Veri/şema ve güvenlik etkisi
@@ -38,5 +38,5 @@
 
 ## Bilinen sorunlar ve devam adımı
 
-- Murat payını bitirmek için kullanıcının root ile boş bir DB açıp `schema.sql` (DB adı değiştirilmiş) + `demo_seed.sql` ×2 çalıştırması ve `verify_*.sql` tekrarı gerekir.
+- Temiz kurulum doğrulandı. Kalan: `verify_app.sql` / `verify_report.sql` yeniden çalıştırması (demo hesap parolası gerekir; TASK-014 kanıtı mevcut).
 - Yunus payı (FIN-01..04, auth, katalog, kütüphane, publisher/admin E2E demo smoke) ayrı doğrulanacak; görev `DONE` ancak ikisi bitince olur.
