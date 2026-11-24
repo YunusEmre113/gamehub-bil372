@@ -10,7 +10,7 @@ Her madde uygulamaya başlamadan önce gerçekte gerekli olup olmadığına gör
 | OPEN-04 | MySQL test hedefi; DDL `gamehub` ismine hardcoded | Geliştirme verisi zarar görebilir | TASK-001 izole `gamehub_test` üzerinde 7 PASS/rollback=0 kanıtı; mevcut DB'ye DDL izni yok. | RESOLVED 2026-11-19 |
 | OPEN-05 | 250k gereksinimi her ana işlem tablosunda mı toplamda mı? | Değerlendirme riski | TASK-015: birden çok ana işlem tablosunda yüksek hacim; uygunsa hocaya sor | OPEN |
 | OPEN-06 | Kesin endpoint/DTO alanları, timezone, CSRF token taşıma | Frontend/backend çakışması | D-18, `docs/interfaces.md` APPROVED v1. | RESOLVED 2026-11-19 |
-| OPEN-07 | `SYSTEM` teknik hesabının güvenli başlangıç yöntemi | Komisyon işlemleri çalışmaz | TASK-005: disabled SYSTEM user+wallet; duplicate-safe seed | OPEN |
+| OPEN-07 | `SYSTEM` teknik hesabının güvenli başlangıç yöntemi | Komisyon işlemleri çalışmaz | TASK-005: disabled SYSTEM user+wallet; duplicate-safe seed (D-20, `database/seed/demo_seed.sql`) | RESOLVED 2026-11-24 |
 | OPEN-08 | Seed/bulk yüklemede finansal ledger eşitliği ve synthetic ownership | Sahte fakat tutarsız demo verisi | TASK-015: invariant query/check ve yükleme sonrası audit | OPEN |
 | OPEN-09 | Repo URL, ekip görevlendirmesi, gerçek laptop altyapısı | Codex ilk Git/test işi bloklanabilir | Repo kuruldu, TASK-002 build kanıtı var, başlangıç liderleri D-19; Murat'ın repo daveti henüz kabul edilmedi. | RESOLVED (erişim takibi açık) 2026-11-19 |
 | OPEN-10 | Öğretim elemanının demo günü ayrı belirtilmemiş | Planlama / teslim | TASK-020 ile teyit et | OPEN |

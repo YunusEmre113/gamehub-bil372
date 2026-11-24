@@ -53,4 +53,13 @@ Ekip: iki üye. İlk görev liderleri `docs/tasks.md` içinde; hoca eşit katkı
 
 Başlangıç arşivinde uygulama kodu yoktu; `TASK-002` ile minimum `backend/` ve `frontend/` iskeleti eklendi. `database/schema.sql` orijinal olarak `gamehub` veritabanını oluşturur ve `USE gamehub` içerir; **test veritabanında doğrudan çalıştırma, yanlış DB'yi değiştirebilir.** Geliştirme/test ortamı netleştirilmeden veya kullanıcı onayı olmadan mevcut DB'ye şema yüklenmemelidir. `docs/plans/01-foundation.md` güvenli başlangıç sırasını tarif eder.
 
+### TASK-005 demo seed
+
+`database/seed/demo_seed.sql` idempotent ve yıkıcı olmayan demo verisini yükler (SYSTEM, admin, 5 oyuncu, 2 yayıncı + wallet'lar, türler, oyunlar, eşya tipleri, tekil envanter kopyaları, oyunculara 100.00 DEMO_TOPUP). Dosya `USE` içermez; hedef veritabanını siz seçersiniz ve tekrar çalıştırmak satır sayısını değiştirmez:
+
+`mysql -u <kullanıcı> -p <hedef_veritabanı> < database/seed/demo_seed.sql`
+
+- **Yalnız yerel demo parolası:** tüm demo hesapların (`admin`, `alice`, `bob`, `carol`, `dave`, `erin`, `pixelforge`, `nebulagames`) parolası `GameHubDemo!2026`'dır. Gerçek ortamda kullanmayın. Repoda yalnız BCrypt hash'i vardır.
+- `SYSTEM` hesabı giriş yapamaz (`login_enabled=FALSE`); komisyon wallet'ı olarak kullanılır (D-20).
+
 Benchmark henüz yoktur. İzole MySQL şema kontrolü ve çalıştırılan testler `docs/progress/` içinde kayıtlıdır.
