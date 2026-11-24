@@ -3,7 +3,7 @@
 - **Durum:** DONE (sorgular ve 10 çapraz doğrulama gerçek veride çalıştı; PR incelemesi bekliyor)
 - **Uygulayan / tarih:** Yunus (Claude Code yardımıyla); 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/04-academic-db.md` TASK-016; `docs/data-and-performance.md` §5; R-13; D-09
-- **Branch / commit / PR:** `feature/TASK-016-analytic-queries`; PR bağlantısı açıldıktan sonra eklenecek
+- **Branch / commit / PR:** `feature/TASK-016-analytic-queries`; commit `3d73eb7`; [PR #14](https://github.com/YunusEmre113/gamehub-bil372/pull/14)
 
 ## Yapılan işler
 
