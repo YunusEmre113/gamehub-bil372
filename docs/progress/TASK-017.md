@@ -3,7 +3,7 @@
 - **Durum:** DONE (hint tabanlı karşılaştırma; yeni indeks denemesi onay bekliyor, bkz. Bilinen sorunlar)
 - **Uygulayan / tarih:** Murat (Claude Code yardımıyla); 2026-11-25
 - **İlgili plan ve karar:** `docs/plans/04-academic-db.md` TASK-017; `docs/data-and-performance.md` §6; R-14
-- **Branch / commit / PR:** `feature/TASK-017-index-benchmark`; PR: aşağıda tasks.md'de
+- **Branch / commit / PR:** `feature/TASK-017-index-benchmark`; [PR #17](https://github.com/YunusEmre113/gamehub-bil372/pull/17)
 
 ## Yapılan işler
 
