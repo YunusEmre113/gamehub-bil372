@@ -1,9 +1,9 @@
 # TASK-007 — Katalog, oyun/tür filtreleme ekranı ve API
 
-- **Durum:** IN_PROGRESS (kod ve birim/HTTP/UI testleri hazır; izole MySQL entegrasyon testi henüz çalıştırılmadı)
+- **Durum:** DONE (izole MySQL dahil tüm backend testleri ve frontend testleri geçti; merge kullanıcı onayına bağlı)
 - **Uygulayan / tarih:** Yunus (Claude Code yardımıyla); 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/02-core-features.md` §3; `docs/interfaces.md` §2 (sayfalama, hata gövdesi, `q` ≤ 100), §3 (`GameSummary`, `GameDetail`), §4 (`GET /api/genres`, `/api/games`, `/api/games/{gameId}`)
-- **Branch / commit / PR:** `feature/TASK-007-catalog`; PR bağlantısı açıldıktan sonra eklenecek
+- **Branch / commit / PR:** `feature/TASK-007-catalog`; ilk commit `d2e7c87`; [PR #12](https://github.com/YunusEmre113/gamehub-bil372/pull/12)
 
 ## Yapılan işler
 
@@ -32,7 +32,7 @@
 - [x] Tür ve ad filtresi, sunucu tarafı sayfalama, yalnız ACTIVE görünürlük
 - [x] Frontend liste/detay ve boş/hata/yükleniyor durumları
 - [x] API testleri (MockMvc)
-- [ ] İzole MySQL'de SQL testleri (`CatalogMySqlIntegrationTest`) — NOT_RUN
+- [x] İzole MySQL'de SQL testleri (`CatalogMySqlIntegrationTest`) — PASSED
 
 ## Test/kanıt
 
@@ -41,7 +41,8 @@
 | `..\.tools\apache-maven-3.9.11\bin\mvn test -B` (`backend/`, `GAMEHUB_DB_URL` tanımsız) | PASSED | 81 test, 0 failure/error, 29 skipped (tüm MySQL entegrasyon sınıfları; yeni `CatalogHttpTest` 7/7) |
 | `npm test -- --run` (`frontend/`) | PASSED | 3 dosya, 9 test (yeni `Catalog.test.jsx` 3/3) |
 | `npm run build` (`frontend/`) | PASSED | Vite build başarılı |
-| `mvn "-Dtest=CatalogMySqlIntegrationTest" test` (`gamehub_task001_test`, `.env` yüklü) | NOT_RUN | Bu makinede `.env`/DB kimlik bilgisi yok; kullanıcı kendi PowerShell oturumunda çalıştıracak. Test her senaryoyu rollback edilen transaction içinde yürütür ve yalnız `gamehub_task001_test` adına izin verir. |
+| `mvn "-Dtest=CatalogMySqlIntegrationTest" test -B` (`backend/`, `GAMEHUB_DB_URL=jdbc:mysql://localhost:3306/gamehub_task001_test`, izole test hesabı; parola ortam değişkeniyle verildi, repoya yazılmadı) — 2026-11-24 | PASSED | 5 test, 0 failure/error/skip, `BUILD SUCCESS`. Her senaryo rollback edilen transaction içinde; yalnız `gamehub_task001_test` adına izin verilir. |
+| `mvn test -B` (`backend/`, aynı izole DB ortamı) — 2026-11-24 | PASSED | 81 test, 0 failure/error, **0 skipped** (Auth, Market, Wallet, DemoSeed MySQL entegrasyon testleri dahil); regresyon yok. |
 | Tarayıcıda elle uçtan uca | NOT_RUN | TASK-018 kapsamı |
 
 ## Veri/şema ve güvenlik etkisi
@@ -52,4 +53,4 @@
 
 - **Açık nokta:** Sözleşme yalnız oyun `status`'unu söylüyor; yayıncısı `INACTIVE` olan ACTIVE bir oyun şu an katalogda görünür. Gerekirse TASK-012 (publisher/admin) ile birlikte karar verilmeli.
 - Arama yalnız başlıkta; `games.title` üzerinde indeks yok ve `%q%` zaten indeks kullanamaz. Ölçüm TASK-017 kapsamında.
-- DONE için: izole MySQL testi PASSED kaydı. Sonraki: TASK-008 (oyun satın alma) bu `activeGame` görünürlük kuralını tekrar kilitli doğrulamayla kullanacak.
+- Sonraki: TASK-008 (oyun satın alma) bu `activeGame` görünürlük kuralını tekrar kilitli doğrulamayla kullanacak.
