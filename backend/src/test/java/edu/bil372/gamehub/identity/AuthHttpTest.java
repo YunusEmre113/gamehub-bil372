@@ -34,6 +34,7 @@ class AuthHttpTest {
     @MockitoBean AuthRepository users;
     @MockitoBean WalletRepository wallets;
     @MockitoBean edu.bil372.gamehub.market.MarketRepository market;
+    @MockitoBean edu.bil372.gamehub.catalog.CatalogRepository catalog;
     @MockitoBean AuthService registration;
 
     @Test

@@ -40,6 +40,7 @@ class MarketHttpTest {
     @MockitoBean WalletRepository wallets;
     @MockitoBean CommissionRates rates;
     @MockitoBean MarketRepository market;
+    @MockitoBean edu.bil372.gamehub.catalog.CatalogRepository catalog;
 
     @BeforeEach
     void activePlayer() {
