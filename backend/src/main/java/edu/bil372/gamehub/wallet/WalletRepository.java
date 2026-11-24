@@ -45,6 +45,12 @@ public class WalletRepository {
                 walletId, entryType, amountDelta, marketTradeId, gamePurchaseId, actorUserId);
     }
 
+    Optional<Long> lastEntryId(long walletId) {
+        return jdbc.query("SELECT MAX(entry_id) AS entry_id FROM wallet_entries WHERE wallet_id = ?",
+                (rs, rowNum) -> rs.getObject("entry_id", Long.class), walletId).stream()
+                .filter(java.util.Objects::nonNull).findFirst();
+    }
+
     Optional<Long> walletIdForUser(long userId) {
         return jdbc.query("SELECT wallet_id FROM wallets WHERE user_id = ?",
                 (rs, rowNum) -> rs.getLong("wallet_id"), userId).stream().findFirst();

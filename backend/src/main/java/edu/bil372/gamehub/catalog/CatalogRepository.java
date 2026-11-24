@@ -70,6 +70,18 @@ public class CatalogRepository {
                 .stream().findFirst();
     }
 
+    /** Any status; for the owning publisher's views (TASK-012). */
+    public Optional<GameRow> game(long gameId) {
+        return jdbc.query(GAME_SELECT + "WHERE g.game_id = ?", GAME_MAPPER, gameId).stream().findFirst();
+    }
+
+    public int countExistingGenres(List<Long> genreIds) {
+        if (genreIds.isEmpty()) return 0;
+        String marks = String.join(", ", java.util.Collections.nCopies(genreIds.size(), "?"));
+        return jdbc.queryForObject("SELECT COUNT(*) FROM genres WHERE genre_id IN (" + marks + ")",
+                Integer.class, genreIds.toArray());
+    }
+
     public List<GenreRow> genresOfGame(long gameId) {
         return jdbc.query("SELECT ge.genre_id, ge.name FROM game_genres gg "
                 + "JOIN genres ge ON ge.genre_id = gg.genre_id WHERE gg.game_id = ? ORDER BY ge.genre_id",
