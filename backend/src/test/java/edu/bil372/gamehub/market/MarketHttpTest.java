@@ -173,6 +173,17 @@ class MarketHttpTest {
     }
 
     @Test
+    void purchaseRequiresLoginCsrfAndAValidListingId() throws Exception {
+        mvc.perform(post("/api/market/listings/5/purchase").with(csrf())).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/market/listings/5/purchase").with(user(PLAYER)))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("INVALID_CSRF"));
+        mvc.perform(post("/api/market/listings/abc/purchase").with(user(PLAYER)).with(csrf()))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
+        mvc.perform(post("/api/market/listings/99/purchase").with(user(PLAYER)).with(csrf()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void mutatingEndpointsRequireLogin() throws Exception {
         mvc.perform(post("/api/market/listings").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"inventoryItemId\":\"1\",\"price\":\"1.00\"}"))
