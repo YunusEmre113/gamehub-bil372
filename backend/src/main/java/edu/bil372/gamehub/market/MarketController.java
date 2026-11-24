@@ -19,10 +19,19 @@ public class MarketController {
 
     private final CurrentActor actor;
     private final MarketService service;
+    private final MarketTradeService trades;
 
-    public MarketController(CurrentActor actor, MarketService service) {
+    public MarketController(CurrentActor actor, MarketService service, MarketTradeService trades) {
         this.actor = actor;
         this.service = service;
+        this.trades = trades;
+    }
+
+    @PostMapping("/api/market/listings/{listingId}/purchase")
+    public ResponseEntity<MarketTradeService.TradeReceipt> purchase(@PathVariable("listingId") String listingId) {
+        long userId = actor.requireActive().userId();
+        long id = MarketService.parseId(listingId, "listingId");
+        return ResponseEntity.status(HttpStatus.CREATED).body(trades.purchase(userId, id));
     }
 
     @GetMapping("/api/inventory")

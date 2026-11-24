@@ -56,6 +56,15 @@ test('ilan oluşturma fiyatı string ve CSRF header ile gönderir', async () => 
   expect(post.headers['X-CSRF-TOKEN']).toBe('t')
 })
 
+test('başkasının ilanı için satın alma isteği CSRF header ile gönderilir', async () => {
+  render(<Market user={{ userId: '9' }} />)
+  fireEvent.click(await screen.findByText('Satın al'))
+  await waitFor(() => expect(calls.some((call) => call.url === '/api/market/listings/5/purchase')).toBe(true))
+  const post = calls.find((call) => call.url === '/api/market/listings/5/purchase')
+  expect(post.method).toBe('POST')
+  expect(post.headers['X-CSRF-TOKEN']).toBe('t')
+})
+
 test('iptal düğmesi yalnız kendi ilanında görünür ve cancel çağırır', async () => {
   render(<Market user={{ userId: '8' }} />)
   fireEvent.click(await screen.findByText('İptal et'))
