@@ -62,7 +62,8 @@ public class CatalogService {
         return trimmed;
     }
 
-    static long parseId(String raw, String field) {
+    /** Decimal-string BIGINT id from a path or query parameter (docs/interfaces.md §2). */
+    public static long parseId(String raw, String field) {
         if (raw != null && ID.matcher(raw).matches()) {
             try {
                 return Long.parseLong(raw);

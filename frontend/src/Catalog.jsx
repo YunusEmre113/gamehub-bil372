@@ -7,9 +7,30 @@ function errorText(error) {
   return error?.message || 'Katalog yüklenemedi.'
 }
 
-function GameDetail({ gameId, onClose }) {
+const PURCHASE_ERRORS = {
+  ALREADY_OWNED: 'Bu oyuna zaten sahipsiniz.',
+  INSUFFICIENT_FUNDS: 'Yetersiz bakiye.',
+  NOT_FOUND: 'Oyun artık satışta değil.',
+}
+
+function GameDetail({ gameId, onClose, user }) {
   const [game, setGame] = useState(null)
   const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [buying, setBuying] = useState(false)
+
+  async function buy() {
+    setBuying(true)
+    setMessage('')
+    try {
+      const receipt = await api(`/api/games/${gameId}/purchase`, { method: 'POST' })
+      setMessage(`Satın alındı: ${receipt.pricePaid}. Oyun kütüphanenize eklendi.`)
+    } catch (failure) {
+      setMessage(PURCHASE_ERRORS[failure.code] || errorText(failure))
+    } finally {
+      setBuying(false)
+    }
+  }
 
   useEffect(() => {
     let active = true
@@ -34,13 +55,17 @@ function GameDetail({ gameId, onClose }) {
           <p>Fiyat: {game.price}</p>
           <p>Türler: {game.genres.length ? game.genres.map((genre) => genre.name).join(', ') : '—'}</p>
           {game.description && <p>{game.description}</p>}
+          {user
+            ? <button type="button" disabled={buying} onClick={buy}>Satın al</button>
+            : <p>Satın almak için giriş yapın.</p>}
+          {message && <p role="status">{message}</p>}
         </>
       )}
     </section>
   )
 }
 
-export default function Catalog() {
+export default function Catalog({ user = null }) {
   const [genres, setGenres] = useState([])
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState({ q: '', genreId: '' })
@@ -77,7 +102,7 @@ export default function Catalog() {
     setFilters((current) => ({ ...current, genreId: event.target.value }))
   }
 
-  if (selected) return <GameDetail gameId={selected} onClose={() => setSelected(null)} />
+  if (selected) return <GameDetail gameId={selected} user={user} onClose={() => setSelected(null)} />
 
   const lastPage = result ? Math.max(0, Math.ceil(result.totalItems / PAGE_SIZE) - 1) : 0
 

@@ -41,7 +41,7 @@ export default function App() {
           {error && <p role="alert">{error}</p>}
         </form>
       )}
-      <Catalog />
+      <Catalog user={user} />
     </main>
   )
 }
