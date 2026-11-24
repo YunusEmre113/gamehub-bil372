@@ -1,9 +1,9 @@
 # TASK-006 — Wallet primitive, ledger ve finansal transaction çatısı
 
-- **Durum:** IN_PROGRESS (PR açılınca güncellenecek)
+- **Durum:** DONE (kabul kriterleri karşılandı, zorunlu testler PASSED; merge incelemesi bekleniyor)
 - **Uygulayan / tarih:** Murat; 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/02-core-features.md` §2; D-16, D-17, D-20; OPEN-02, OPEN-03
-- **Branch / commit / PR:** `feature/TASK-006-wallet-posting`; PR: bkz. `docs/tasks.md`
+- **Branch / commit / PR:** `feature/TASK-006-wallet-posting`; PR: https://github.com/YunusEmre113/gamehub-bil372/pull/7
 
 ## Yapılan işler
 
