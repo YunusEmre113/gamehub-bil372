@@ -1,0 +1,6 @@
+# Copy to synth.cnf (git-ignored) and fill in. Used via --db-config.
+[client]
+host=localhost
+port=3306
+user=gamehub_synth
+password=CHANGE_ME

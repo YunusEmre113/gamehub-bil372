@@ -1,0 +1,89 @@
+schema applied to gamehub_synth
+MySQL 8.0.46; seed=372 scale=1.0 batch=2000; model built in 9.5s; digest 09db61d21d8ab9f08b2607c9b860d84041df7ab7a6a250a616bc99f01c563f56
+loaded users                  5000 rows in    1.1s
+loaded publishers              100 rows in    0.2s
+loaded genres                   12 rows in    0.2s
+loaded games                   500 rows in    0.3s
+loaded game_genres             977 rows in    0.2s
+loaded game_purchases       100000 rows in    8.8s
+loaded game_sessions        350000 rows in   28.7s
+loaded item_types             1500 rows in    0.4s
+loaded inventory_items       60000 rows in    3.6s
+loaded market_listings       54000 rows in    6.4s
+loaded market_trades         40000 rows in    3.2s
+loaded wallets                5100 rows in    0.4s
+loaded wallet_entries       472469 rows in  715.2s
+total 1089658 rows, wall 780.1s
+
+== audit report ==
+
+[table_name] row_count
+users                                            5000
+publishers                                       100
+games                                            500
+genres                                           12
+game_genres                                      977
+game_purchases                                   100000
+game_sessions                                    350000
+item_types                                       1500
+inventory_items                                  60000
+market_listings                                  54000
+market_trades                                    40000
+wallets                                          5100
+wallet_entries                                   472469
+platform_settings                                2
+
+[requirement] status
+game_sessions >= 250000                          OK
+wallet_entries >= 250000                         OK
+game_sessions >= 350000 (target)                 OK
+purchases+sessions+listings+trades+entries >= 250000 OK
+
+[check_name] violations
+purchase_money_identity                          0
+purchase_commission_rounding                     0
+trade_money_identity                             0
+trade_commission_rounding                        0
+trade_buyer_is_seller                            0
+trade_listing_not_sold                           0
+trade_price_differs_from_listing                 0
+sold_listing_without_trade                       0
+unsold_listing_with_trade                        0
+multiple_active_listings_per_item                0
+active_listing_seller_not_owner                  0
+item_owner_not_last_buyer                        0
+negative_wallet_balance                          0
+wallet_balance_differs_from_ledger_sum           0
+purchase_ledger_not_3_legs_or_not_zero_sum       0
+trade_ledger_not_3_legs_or_not_zero_sum          0
+purchase_buyer_leg_not_minus_price               0
+purchase_publisher_leg_not_payout                0
+purchase_system_leg_not_commission               0
+trade_buyer_leg_not_minus_price                  0
+trade_seller_leg_not_payout                      0
+trade_system_leg_not_commission                  0
+session_started_before_purchase                  0
+session_ended_before_start                       0
+overlapping_sessions_same_purchase               0
+multiple_open_sessions_per_purchase              0
+user_without_exactly_one_wallet                  0
+publisher_without_exactly_one_wallet             0
+system_user_missing_or_login_enabled             0
+orphan_wallet_entries_wallet                     0
+orphan_sessions_purchase                         0
+orphan_purchases_game_or_user                    0
+orphan_listings_item_or_seller                   0
+
+AUDIT: PASSED
+
+== negative constraint checks (each statement must be rejected) ==
+REJECTED  duplicate (user_id, game_id) purchase  (expected errno 1062)
+REJECTED  purchase money identity violated  (expected errno 3819)
+REJECTED  orphan purchase user (FK)  (expected errno 1452)
+REJECTED  negative wallet balance  (expected errno 3819)
+REJECTED  wallet owned by both user and publisher  (expected errno 3819)
+REJECTED  second ACTIVE listing for one item  (expected errno 1062)
+REJECTED  second trade for one listing  (expected errno 1062)
+REJECTED  second open session for one purchase  (expected errno 1062)
+REJECTED  session ends before it starts  (expected errno 3819)
+REJECTED  DEMO_TOPUP without actor  (expected errno 3819)
