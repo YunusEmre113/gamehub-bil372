@@ -1,6 +1,6 @@
 # TASK-008 — Oyun satın alma (wallet + lisans)
 
-- **Durum:** DONE (izole MySQL dahil tüm testler geçti; merge kullanıcı onayına bağlı — para/transaction PR'ı)
+- **Durum:** DONE (izole MySQL dahil tüm testler geçti; merge kullanıcı onayıyla, 2026-11-24)
 - **Uygulayan / tarih:** Yunus (Claude Code yardımıyla); 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/02-core-features.md` §4; `docs/interfaces.md` §1 (OPEN-02 para/yuvarlama, OPEN-03 kilit sırası), §3 (`PurchaseReceipt`, `WalletPosting`, `GamePurchase`), §4 (`POST /api/games/{gameId}/purchase`); D-03, D-16, D-17, D-20
 - **Branch / commit / PR:** `feature/TASK-008-game-purchase`; commit `a1f3f09`; [PR #13](https://github.com/YunusEmre113/gamehub-bil372/pull/13)
