@@ -1,0 +1,48 @@
+# TASK-014 — MySQL view + GRANT/REVOKE ve yetki kanıtları
+
+- **Durum:** IN_PROGRESS (view'lar doğrulandı; GRANT/REVOKE pozitif/negatif denemeleri root gerektiriyor → NOT_RUN)
+- **Uygulayan / tarih:** Murat; 2026-11-24
+- **İlgili plan ve karar:** `docs/plans/04-academic-db.md` TASK-014; R-06, R-11
+- **Branch / commit / PR:** `feature/TASK-014-views-grants` / NOT_AVAILABLE / NOT_AVAILABLE
+
+## Yapılan işler
+
+- [x] 3 view: `v_game_sales_summary`, `v_market_trade_history`, `v_wallet_reconciliation` (`database/views/views.sql`, `CREATE OR REPLACE`, e-posta/parola hash'i yok).
+- [x] View'lar izole `gamehub_synth` üzerinde oluşturuldu ve sorgulandı.
+- [x] Rol/GRANT/REVOKE scripti hazır (`database/security/roles_and_grants.sql`): `gamehub_app_role` (DML, ledger append-only, satın alma/trade immutable, DDL yok), `gamehub_report_role` (yalnız view SELECT).
+- [x] Doğrulama scriptleri hazır (`verify_app.sql`, `verify_report.sql`).
+- [ ] Roller root ile kuruldu ve pozitif/negatif denemeler çalıştırıldı (kullanıcı root oturumu gerekir).
+
+## Dokunulan dosyalar ve başlıca semboller
+
+| Yol | Sınıf/fonksiyon/SQL | Neden değişti? |
+|---|---|---|
+| `database/views/views.sql` | 3 view | R-11 |
+| `database/security/roles_and_grants.sql` | 2 rol, 2 demo hesap, GRANT/REVOKE | R-06 |
+| `database/security/verify_app.sql`, `verify_report.sql` | etiketli +/- denemeler | R-06 kanıtı |
+
+## Kabul kriterleri
+
+- [x] En az 1–3 anlamlı view
+- [ ] Role/privileges gerçekten uygulandı
+- [ ] Güvenli positive/negative test çıktısı
+- [ ] Rapor örneği
+
+## Test/kanıt
+
+| Komut veya gözlem | Durum | Sonuç/kanıt |
+|---|---|---|
+| `mysql ... gamehub_synth < database/views/views.sql` | PASSED | 3 view oluştu |
+| `v_game_sales_summary`: 500 oyun, SUM(purchases)=100000 (game_purchases ile aynı) | PASSED | tutarlı |
+| `v_market_trade_history`: 40000 satır | PASSED | |
+| `v_wallet_reconciliation`: 5100 cüzdan, 0 uyumsuzluk | PASSED | ledger = bakiye |
+| `roles_and_grants.sql` (root) | NOT_RUN | root parolası kullanıcıda |
+| `verify_app.sql` / `verify_report.sql` | NOT_RUN | roller kurulmadan çalışmaz |
+
+## Veri/şema ve güvenlik etkisi
+
+Yalnız izole `gamehub_synth`'e view eklendi; tablo/veri değişmedi. `gamehub`/test DB'ye dokunulmadı. Parolalar `CHANGE_ME`.
+
+## Bilinen sorunlar ve devam adımı
+
+- Kullanıcı `roles_and_grants.sql`'i root ile çalıştırıp doğrulama çıktılarını paylaşmalı; sonra bu dosya güncellenir, DONE yapılır.
