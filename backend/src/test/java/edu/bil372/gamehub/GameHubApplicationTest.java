@@ -11,6 +11,7 @@ class GameHubApplicationTest {
     @MockitoBean AuthRepository users;
     @MockitoBean WalletRepository wallets;
     @MockitoBean edu.bil372.gamehub.market.MarketRepository market;
+    @MockitoBean edu.bil372.gamehub.catalog.CatalogRepository catalog;
 
     @Test
     void contextLoads() {

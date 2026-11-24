@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, login, logout } from './api.js'
+import Catalog from './Catalog.jsx'
 import Market from './Market.jsx'
 
 export default function App() {
@@ -40,6 +41,7 @@ export default function App() {
           {error && <p role="alert">{error}</p>}
         </form>
       )}
+      <Catalog />
     </main>
   )
 }
