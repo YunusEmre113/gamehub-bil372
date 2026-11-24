@@ -3,7 +3,7 @@
 - **Durum:** DONE (izole MySQL dahil tüm testler geçti; merge kullanıcı onayına bağlı)
 - **Uygulayan / tarih:** Yunus (Claude Code yardımıyla); 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/02-core-features.md` §5; `docs/interfaces.md` §1 (OPEN-01, Oturum kurtarma), §3 (`LibraryGame`, `PlaySession`), §4 (`GET /api/library`, `POST /api/games/{gameId}/sessions`, `POST /api/sessions/{sessionId}/stop`); D-15
-- **Branch / commit / PR:** `feature/TASK-009-library-sessions`; PR bağlantısı açıldıktan sonra eklenecek
+- **Branch / commit / PR:** `feature/TASK-009-library-sessions`; commit `a62d2bc`; [PR #15](https://github.com/YunusEmre113/gamehub-bil372/pull/15)
 
 ## Yapılan işler
 
