@@ -34,6 +34,7 @@ class CatalogHttpTest {
     @MockitoBean edu.bil372.gamehub.market.MarketRepository market;
     @MockitoBean CatalogRepository catalog;
     @MockitoBean edu.bil372.gamehub.purchase.GamePurchaseRepository purchases;
+    @MockitoBean edu.bil372.gamehub.library.LibraryRepository libraryRepository;
 
     private static CatalogRepository.GameRow game(long id) {
         return new CatalogRepository.GameRow(id, "Starfall", new BigDecimal("49.90"), "Nebula Works",
