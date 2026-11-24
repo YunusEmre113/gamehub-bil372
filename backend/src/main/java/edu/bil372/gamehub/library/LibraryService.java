@@ -17,8 +17,9 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class LibraryService {
+    /** {@code openSessionId} is null unless this licence has an unclosed session (lets the UI offer Stop). */
     public record LibraryGame(String gameId, String title, String purchaseId, String purchasedAt,
-                              long totalPlaySeconds) {}
+                              long totalPlaySeconds, String openSessionId) {}
 
     public record PlaySession(String sessionId, String gameId, String startedAt, String endedAt,
                               Long durationSeconds) {}
@@ -30,7 +31,8 @@ public class LibraryService {
     public PageResponse<LibraryGame> library(long userId, PageParams page) {
         List<LibraryGame> items = library.library(userId, page.size(), page.offset()).stream()
                 .map(row -> new LibraryGame(ApiFormats.id(row.gameId()), row.title(), ApiFormats.id(row.purchaseId()),
-                        ApiFormats.instant(row.purchasedAt()), row.totalPlaySeconds()))
+                        ApiFormats.instant(row.purchasedAt()), row.totalPlaySeconds(),
+                        row.openSessionId() == null ? null : ApiFormats.id(row.openSessionId())))
                 .toList();
         return new PageResponse<>(items, page.page(), page.size(), library.countLibrary(userId));
     }

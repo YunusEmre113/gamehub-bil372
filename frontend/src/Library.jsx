@@ -22,6 +22,9 @@ export default function Library() {
     try {
       const page = await api('/api/library?size=100')
       setGames(page.items)
+      // after a reload the server still knows the open session, so Stop stays available
+      const open = page.items.find((game) => game.openSessionId)
+      setSession(open ? { sessionId: open.openSessionId, title: open.title } : null)
     } catch (failure) {
       setMessage(failure.message || 'Kütüphane yüklenemedi.')
     }
@@ -35,6 +38,7 @@ export default function Library() {
       setSession({ ...(await api(`/api/games/${game.gameId}/sessions`, { method: 'POST' })), title: game.title })
     } catch (failure) {
       setMessage(ERRORS[failure.code] || failure.message)
+      if (failure.code === 'SESSION_ALREADY_OPEN') await load()
     }
   }
 

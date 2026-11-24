@@ -114,6 +114,11 @@ class LibraryMySqlIntegrationTest {
                 Long.class, sessionId);
     }
 
+    private LibraryService.LibraryGame libraryEntry(Fixture f, long gameId) {
+        return service.library(f.player(), new PageParams(0, 20)).items().stream()
+                .filter(game -> game.gameId().equals(String.valueOf(gameId))).findFirst().orElseThrow();
+    }
+
     private void assertApi(String code, Runnable action) {
         assertEquals(code, assertThrows(ApiException.class, action::run).code());
     }
@@ -143,8 +148,11 @@ class LibraryMySqlIntegrationTest {
             assertNull(started.endedAt());
             assertNull(started.durationSeconds());
             assertEquals(1, openSessions(f));
+            assertEquals(started.sessionId(), libraryEntry(f, f.gameA()).openSessionId());
+            assertNull(libraryEntry(f, f.gameB()).openSessionId());
 
             var stopped = service.stop(f.player(), Long.parseLong(started.sessionId()));
+            assertNull(libraryEntry(f, f.gameA()).openSessionId());
             assertNotNull(stopped.endedAt());
             assertTrue(stopped.durationSeconds() >= 0 && stopped.durationSeconds() < 60, stopped.toString());
             assertEquals(0, openSessions(f));
@@ -153,8 +161,7 @@ class LibraryMySqlIntegrationTest {
             // a finished 90-minute session adds to the total
             long old = openSessionStartedAgo(f.purchaseA(), 5400);
             service.stop(f.player(), old);
-            long total = service.library(f.player(), new PageParams(0, 20)).items().stream()
-                    .filter(game -> game.gameId().equals(String.valueOf(f.gameA()))).findFirst().orElseThrow().totalPlaySeconds();
+            long total = libraryEntry(f, f.gameA()).totalPlaySeconds();
             assertTrue(total >= 5400 && total < 5460, "total " + total);
         } finally {
             cleanup(f);

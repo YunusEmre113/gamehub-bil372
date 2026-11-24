@@ -7,7 +7,7 @@
 
 ## Yapılan işler
 
-- [x] `GET /api/library` → `Page<LibraryGame>`; yalnız oturumdaki kullanıcının lisansları, `purchased_at DESC, purchase_id DESC`; `totalPlaySeconds` yalnız **kapanmış** oturumların toplamı.
+- [x] `GET /api/library` → `Page<LibraryGame>`; yalnız oturumdaki kullanıcının lisansları, `purchased_at DESC, purchase_id DESC`; `totalPlaySeconds` yalnız **kapanmış** oturumların toplamı; `openSessionId` kapanmamış oturumun kimliği (yoksa `null`).
 - [x] `POST /api/games/{gameId}/sessions` → 201 `PlaySession`; lisans yoksa 404 `NOT_FOUND`; kullanıcıda açık oturum varsa (aynı veya başka oyun) 409 `SESSION_ALREADY_OPEN`. INACTIVE olmuş oyunun sahibi oynamaya devam edebilir (lisans geçerli).
 - [x] `POST /api/sessions/{sessionId}/stop` → `PlaySession` (`endedAt`, `durationSeconds`); başkasının/olmayan oturum 404, zaten kapalı 409 `CONFLICT`.
 - [x] Kilit sırası (D-15): `users` satırı `FOR UPDATE` → (stop'ta) `game_sessions` satırı → tekrar kontrol → yazma. Başlatma ve durdurma aynı kullanıcı kilidini kullanır.
@@ -41,7 +41,7 @@
 | `..\.tools\apache-maven-3.9.11\bin\mvn test -B` (`backend/`, izole `gamehub_task001_test`, test hesabı; parola yalnız ortam değişkeni) — 2026-11-24 | PASSED | 102 test, 0 failure/error, 0 skipped. Yeni: `LibraryMySqlIntegrationTest` 7/7, `LibraryHttpTest` 3/3 |
 | `LibraryMySqlIntegrationTest` kapsamı | PASSED | Sıralama/sayfalama ve yalnız kendi lisansları; başlat→durdur süresi ve 90 dk'lık oturumun toplama eklenmesi; aynı/başka oyunda ikinci başlatma `SESSION_ALREADY_OPEN`, diğer kullanıcı etkilenmez; sahip olunmayan oyun ve başkasının oturumu `NOT_FOUND`; 9 saatlik açık oturumu durdurma → tam 28.800 sn; 7 saatlik açık oturum başlatmayı engeller, 10 saatlik oturum başlatmada 8 saatle kapanır; **iki farklı oyunu eşzamanlı başlatma → 1 OK + 1 `SESSION_ALREADY_OPEN`, tek açık oturum** |
 | `mysql.exe` ile kalıntı sorgusu (`l9_`/`p8_` kullanıcıları, açık oturum) | PASSED | 0 / 0 |
-| `npm test -- --run` (`frontend/`) | PASSED | 4 dosya, 15 test (Library 3) |
+| `npm test -- --run` (`frontend/`) | PASSED | 4 dosya, 16 test (Library 4; sayfa yenileme sonrası Durdur dahil) |
 | `npm run build` (`frontend/`) | PASSED | — |
 | Tarayıcıda elle uçtan uca | NOT_RUN | TASK-018 |
 
@@ -51,6 +51,6 @@
 
 ## Bilinen sorunlar ve devam adımı
 
-- **Sözleşme sınırı:** `LibraryGame` açık oturum bilgisi içermiyor. Sayfa yenilenirse ekran açık oturumu bilmez; Durdur butonu kaybolur ve kullanıcı 8 saat kurtarmasına kadar yeni oturum açamaz (409 mesajı görür). Çözüm önerisi: `LibraryGame`'e isteğe bağlı `openSessionId` alanı eklemek — DTO değişikliği olduğu için **onay gerekir**.
+- Sözleşme sınırı giderildi: `LibraryGame`'e isteğe bağlı `openSessionId` eklendi (kullanıcı onayı, 2026-11-24; `docs/interfaces.md` §3). Sayfa yenilense de ekran açık oturumu sunucudan alır ve Durdur gösterir; `SESSION_ALREADY_OPEN` hatasında liste yenilenir. 8 saati aşmış açık oturum da listede görünür ve Durdur ile 8 saatle kapanır.
 - Açık oturum süresi toplam süreye durdurulana/kurtarılana kadar eklenmez.
 - Eşzamanlılık testi iki iş parçacığıyla tek seferlik; stres testi değil.

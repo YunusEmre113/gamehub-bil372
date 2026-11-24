@@ -20,7 +20,7 @@ public class LibraryRepository {
     static final int MAX_SESSION_SECONDS = 8 * 60 * 60;
 
     public record LibraryRow(long gameId, String title, long purchaseId, LocalDateTime purchasedAt,
-                             long totalPlaySeconds) {}
+                             long totalPlaySeconds, Long openSessionId) {}
 
     public record SessionRow(long sessionId, long userId, long gameId, LocalDateTime startedAt,
                              LocalDateTime endedAt) {}
@@ -41,12 +41,16 @@ public class LibraryRepository {
     public List<LibraryRow> library(long userId, int limit, long offset) {
         return jdbc.query("SELECT gp.game_id, g.title, gp.purchase_id, gp.purchased_at, "
                 + "COALESCE((SELECT SUM(TIMESTAMPDIFF(SECOND, s.started_at, s.ended_at)) FROM game_sessions s "
-                + "WHERE s.purchase_id = gp.purchase_id AND s.ended_at IS NOT NULL), 0) AS total_play_seconds "
+                + "WHERE s.purchase_id = gp.purchase_id AND s.ended_at IS NOT NULL), 0) AS total_play_seconds, "
+                // at most one open session per purchase (open_purchase_id UNIQUE)
+                + "(SELECT s.session_id FROM game_sessions s WHERE s.purchase_id = gp.purchase_id "
+                + "AND s.ended_at IS NULL) AS open_session_id "
                 + "FROM game_purchases gp JOIN games g ON g.game_id = gp.game_id WHERE gp.user_id = ? "
                 + "ORDER BY gp.purchased_at DESC, gp.purchase_id DESC LIMIT ? OFFSET ?",
                 (rs, rowNum) -> new LibraryRow(rs.getLong("game_id"), rs.getString("title"),
                         rs.getLong("purchase_id"), rs.getObject("purchased_at", LocalDateTime.class),
-                        rs.getLong("total_play_seconds")), userId, limit, offset);
+                        rs.getLong("total_play_seconds"), rs.getObject("open_session_id", Long.class)),
+                userId, limit, offset);
     }
 
     public long countLibrary(long userId) {

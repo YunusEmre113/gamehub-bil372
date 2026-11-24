@@ -53,12 +53,13 @@ class LibraryHttpTest {
     void libraryNeedsLoginAndUsesSessionUser() throws Exception {
         mvc.perform(get("/api/library")).andExpect(status().isUnauthorized());
         when(service.library(8, new PageParams(0, 20))).thenReturn(new PageResponse<>(List.of(
-                new LibraryService.LibraryGame("7", "Starfall", "55", "2026-11-24T09:30:15Z", 5400)), 0, 20, 1));
+                new LibraryService.LibraryGame("7", "Starfall", "55", "2026-11-24T09:30:15Z", 5400, "90")), 0, 20, 1));
         mvc.perform(get("/api/library").with(user(PLAYER)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[0].gameId").value("7"))
                 .andExpect(jsonPath("$.items[0].purchaseId").value("55"))
-                .andExpect(jsonPath("$.items[0].totalPlaySeconds").value(5400));
+                .andExpect(jsonPath("$.items[0].totalPlaySeconds").value(5400))
+                .andExpect(jsonPath("$.items[0].openSessionId").value("90"));
     }
 
     @Test
