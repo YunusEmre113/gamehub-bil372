@@ -42,7 +42,21 @@ public class CatalogService {
         long gameId = parseId(rawGameId, "gameId");
         CatalogRepository.GameRow row = catalog.activeGame(gameId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Oyun bulunamadı."));
-        List<Genre> genres = catalog.genresOfGame(gameId).stream().map(CatalogService::toGenre).toList();
+        return toDetail(row);
+    }
+
+    /** Detail of a game in any status; callers must have checked visibility (publisher owner). */
+    public GameDetail anyStatusDetail(long gameId) {
+        return toDetail(catalog.game(gameId).orElseThrow(
+                () -> new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Oyun bulunamadı.")));
+    }
+
+    public static GameSummary summary(CatalogRepository.GameRow row) {
+        return toSummary(row);
+    }
+
+    private GameDetail toDetail(CatalogRepository.GameRow row) {
+        List<Genre> genres = catalog.genresOfGame(row.gameId()).stream().map(CatalogService::toGenre).toList();
         return new GameDetail(ApiFormats.id(row.gameId()), row.title(), ApiFormats.money(row.price()),
                 row.publisherName(), row.coverUrl(), row.status(), row.description(), genres);
     }

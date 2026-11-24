@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { api, login, logout } from './api.js'
 import Catalog from './Catalog.jsx'
 import Library from './Library.jsx'
+import Publisher from './Publisher.jsx'
+import Admin from './Admin.jsx'
 import Market from './Market.jsx'
 
 export default function App() {
@@ -34,6 +36,8 @@ export default function App() {
           </p>
           <Library />
           <Market user={user} />
+          {user.publisherIds?.length > 0 && <Publisher />}
+          {user.isAdmin && <Admin user={user} />}
         </>
       ) : (
         <form onSubmit={submit}>

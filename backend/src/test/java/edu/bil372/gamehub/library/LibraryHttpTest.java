@@ -42,6 +42,8 @@ class LibraryHttpTest {
     @MockitoBean edu.bil372.gamehub.catalog.CatalogRepository catalog;
     @MockitoBean edu.bil372.gamehub.purchase.GamePurchaseRepository purchases;
     @MockitoBean LibraryRepository libraryRepository;
+    @MockitoBean edu.bil372.gamehub.publisher.PublisherRepository publisherRepository;
+    @MockitoBean edu.bil372.gamehub.admin.AdminRepository adminRepository;
     @MockitoBean LibraryService service;
 
     @BeforeEach
