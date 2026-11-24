@@ -1,9 +1,9 @@
 # TASK-005 — Güvenli demo başlangıç seed'leri ve wallet/bootstrap
 
-- **Durum:** IN_PROGRESS (kod ve testler tamam; PR incelemesi/merge bekleniyor)
+- **Durum:** DONE (PR #6 merge edildi, 2026-11-24)
 - **Uygulayan / tarih:** Murat; 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/01-foundation.md` adım 8; D-14, D-20; OPEN-07 (RESOLVED)
-- **Branch / commit / PR:** `feature/TASK-005-demo-seed`; PR: bkz. `docs/tasks.md` satırı / GitHub
+- **Branch / commit / PR:** `feature/TASK-005-demo-seed`; PR: https://github.com/YunusEmre113/gamehub-bil372/pull/6 (merge commit `0717616`)
 
 ## Yapılan işler
 

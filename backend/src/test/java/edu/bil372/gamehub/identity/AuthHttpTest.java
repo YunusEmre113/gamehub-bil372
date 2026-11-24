@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Optional;
+import edu.bil372.gamehub.wallet.WalletRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -31,6 +32,7 @@ class AuthHttpTest {
     @Autowired ObjectMapper json;
     @Autowired PasswordEncoder encoder;
     @MockitoBean AuthRepository users;
+    @MockitoBean WalletRepository wallets;
     @MockitoBean AuthService registration;
 
     @Test
