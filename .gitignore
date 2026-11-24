@@ -42,3 +42,6 @@ GameHub-Development-Plan.zip
 
 # Claude Code
 CLAUDE.md
+
+# Synthetic DB credentials
+database/scripts/synth.cnf
