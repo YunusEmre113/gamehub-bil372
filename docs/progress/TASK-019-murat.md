@@ -1,0 +1,34 @@
+# TASK-019 — Son rapor (Murat payı)
+
+- **Durum:** IN_PROGRESS (Murat bölümlerinin metni yazıldı; ekran görüntüleri, Yunus bölümleri ve birleştirme bekliyor)
+- **Uygulayan / tarih:** Murat (Claude Code yardımıyla); 2026-11-25
+- **İlgili plan ve karar:** `docs/plans/05-integration-delivery.md` TASK-019; `docs/delivery.md` rapor iskeleti; D-22
+- **Branch / commit / PR:** `feature/TASK-019-report-murat`
+
+## Yapılan işler
+
+- [x] `docs/report/TASK-019-murat-sections.md`: §5.A ortam, §5.B view'lar, §5.C GRANT/REVOKE (gerçek +/- deneme tablosu), §5.D seed ve bulk veri (14 tablo gerçek satır sayıları, 28 denetim, batch), §5.E indeks + EXPLAIN ANALYZE tablosu, §6.A envanter/pazar/wallet demo anlatımı ve FIN test kanıtları.
+- [x] Her sayı mevcut kanıt dosyalarından alındı (`docs/progress/TASK-014/015/017/018-murat.md`, `database/benchmarks/`); yeni ölçüm uydurulmadı.
+- [x] D-22: pay bölüşümü kaydedildi.
+
+## Kabul kriterleri (Murat payı)
+
+- [x] Murat'a ayrılan rapor bölümleri gerçek gözlem ve çıktıyla yazıldı
+- [ ] Ekran görüntüleri (Envanter/Pazar): çalışan uygulamadan alınmadı
+- [ ] Yunus bölümleriyle tek rapor (PDF/DOCX) halinde birleştirme — TASK-019 ortak kısmı
+
+## Test/kanıt
+
+| Komut veya gözlem | Durum | Sonuç/kanıt |
+|---|---|---|
+| Rapor metnindeki sayıların kaynak dosyalarla karşılaştırılması (satır sayıları, benchmark medyanları, GRANT çıktıları) | PASSED (elle) | Değerler TASK-014/015/017/018 kayıtlarıyla aynı |
+| Ekran görüntüsü alma | NOT_RUN | Çalışan uygulama oturumu gerekir |
+
+## Veri/şema ve güvenlik etkisi
+
+Yalnız dokümantasyon. Kod, şema ve veri değişmedi; parola/secret yok.
+
+## Bilinen sorunlar ve devam adımı
+
+- Ekran görüntüleri elle alınacak. Yunus'un bölümleri (EER, BCNF, Q01–Q05, katalog/satın alma/kütüphane) ve ortak bölümler (giriş, gereksinim, sonuç, referanslar) henüz yok.
+- TASK-019 `DONE` için TASK-018 (Yunus payı) ve tam rapor birleşimi gerekir.
