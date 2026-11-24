@@ -1,9 +1,9 @@
 # TASK-010 — Envanter ve sabit fiyatlı ilan oluşturma/iptal
 
-- **Durum:** IN_PROGRESS (PR açılınca `DONE` + PR bağlantısı eklenecek)
+- **Durum:** DONE (kabul kriterleri karşılandı, zorunlu testler PASSED; merge incelemesi bekleniyor)
 - **Uygulayan / tarih:** Murat; 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/03-market-admin.md` TASK-010; D-14, D-17; OPEN-03
-- **Branch / commit / PR:** `feature/TASK-010-inventory-listing`; PR: NOT_AVAILABLE (henüz açılmadı)
+- **Branch / commit / PR:** `feature/TASK-010-inventory-listing`; PR: https://github.com/YunusEmre113/gamehub-bil372/pull/9
 
 ## Yapılan işler
 
