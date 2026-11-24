@@ -45,3 +45,7 @@ CLAUDE.md
 
 # Synthetic DB credentials
 database/scripts/synth.cnf
+
+# Python caches
+__pycache__/
+*.pyc
