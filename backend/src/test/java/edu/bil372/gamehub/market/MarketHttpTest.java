@@ -41,6 +41,7 @@ class MarketHttpTest {
     @MockitoBean CommissionRates rates;
     @MockitoBean MarketRepository market;
     @MockitoBean edu.bil372.gamehub.catalog.CatalogRepository catalog;
+    @MockitoBean edu.bil372.gamehub.purchase.GamePurchaseRepository purchases;
 
     @BeforeEach
     void activePlayer() {
