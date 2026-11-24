@@ -48,6 +48,17 @@ export default function Market({ user }) {
     }
   }
 
+  async function buyListing(listing) {
+    try {
+      const receipt = await api(`/api/market/listings/${listing.listingId}/purchase`, { method: 'POST' })
+      setMessage(`${listing.itemTypeName} satın alındı: ${receipt.pricePaid}.`)
+      await load()
+    } catch (error) {
+      setMessage(error.code === 'INSUFFICIENT_FUNDS' ? 'Yetersiz bakiye.' : errorText(error))
+      await load()
+    }
+  }
+
   async function cancelListing(listing) {
     try {
       await api(`/api/market/listings/${listing.listingId}/cancel`, { method: 'POST' })
@@ -89,8 +100,10 @@ export default function Market({ user }) {
           {listings.map((listing) => (
             <li key={listing.listingId}>
               {listing.itemTypeName} — {listing.price} (komisyon %{listing.commissionRateLocked})
-              {listing.sellerId === user.userId && (
+              {listing.sellerId === user.userId ? (
                 <button type="button" onClick={() => cancelListing(listing)}>İptal et</button>
+              ) : (
+                <button type="button" onClick={() => buyListing(listing)}>Satın al</button>
               )}
             </li>
           ))}
