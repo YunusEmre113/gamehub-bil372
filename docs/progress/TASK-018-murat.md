@@ -1,6 +1,6 @@
 # TASK-018 — Entegrasyon, concurrency, demo smoke (Murat payı)
 
-- **Durum:** IN_PROGRESS (Murat payı: testler ve temiz kurulum bitti, GRANT yeniden doğrulaması bekliyor; Yunus payı ayrı)
+- **Durum:** IN_PROGRESS (Murat payı tamam: testler, temiz kurulum ve GRANT doğrulaması; Yunus payı ayrı)
 - **Uygulayan / tarih:** Murat (Claude Code yardımıyla); 2026-11-25
 - **İlgili plan ve karar:** `docs/plans/05-integration-delivery.md` TASK-018; D-17, D-21; `docs/testing-and-security.md` FIN matrisi
 - **Branch / commit / PR:** `feature/TASK-018-integration-murat`
@@ -30,7 +30,7 @@
 | `npm test -- --run` (`frontend/`) | PASSED | 5 dosya, 19 test |
 | `npm run build` (`frontend/`) | PASSED | build tamam |
 | Temiz kurulum: yeni boş `gamehub_clean_check` (root, Murat'ın terminalinde) + `schema.sql` (DB adı değiştirilmiş kopya) + `demo_seed.sql` iki kez (`mysql ... -e "source ..."`) — 2026-11-25 | PASSED (kullanıcı çıktısı) | Sayımlar iki çalıştırmada aynı: users 9, wallets 11, games 6, inventory_items 12, wallet_entries 5; seed idempotent, temiz kurulum tekrarlanabilir |
-| GRANT/REVOKE yeniden doğrulama (`verify_app.sql`, `verify_report.sql`) | NOT_RUN | Demo hesap parolası bu oturumda yok; TASK-014 kanıtı (PASSED, 2026-11-24) geçerli |
+| GRANT/REVOKE yeniden doğrulama: `verify_app.sql` (`gamehub_app_demo`) ve `verify_report.sql` (`gamehub_report_demo`) `gamehub_synth` üzerinde, stdin ile `--force` (Murat'ın terminalinde) — 2026-11-25 | PASSED (kullanıcı çıktısı) | app POS: SELECT users 5000, UPDATE wallets ok; app NEG hepsi ERROR 1142: UPDATE/DELETE wallet_entries, DELETE game_purchases, DROP TABLE, CREATE TABLE. report POS: v_game_sales_summary 500, v_market_trade_history 40000, v_wallet_reconciliation uyumsuzluk 0; report NEG hepsi ERROR 1142: SELECT users, SELECT wallets, UPDATE via view, INSERT games. Not: `mysql -e "source ..."` ilk hatada durur; tam sonuç için stdin yönlendirme gerekir |
 
 ## Veri/şema ve güvenlik etkisi
 
@@ -38,5 +38,5 @@
 
 ## Bilinen sorunlar ve devam adımı
 
-- Temiz kurulum doğrulandı. Kalan: `verify_app.sql` / `verify_report.sql` yeniden çalıştırması (demo hesap parolası gerekir; TASK-014 kanıtı mevcut).
+- Murat payının tüm maddeleri kanıtlandı. Görev `DONE` için Yunus payı (FIN-01..04, auth, katalog, kütüphane, publisher/admin E2E demo smoke) bekleniyor.
 - Yunus payı (FIN-01..04, auth, katalog, kütüphane, publisher/admin E2E demo smoke) ayrı doğrulanacak; görev `DONE` ancak ikisi bitince olur.
