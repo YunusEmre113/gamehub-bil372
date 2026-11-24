@@ -31,6 +31,7 @@ class WalletHttpTest {
     @MockitoBean edu.bil372.gamehub.market.MarketRepository market;
     @MockitoBean edu.bil372.gamehub.catalog.CatalogRepository catalog;
     @MockitoBean edu.bil372.gamehub.purchase.GamePurchaseRepository purchases;
+    @MockitoBean edu.bil372.gamehub.library.LibraryRepository libraryRepository;
 
     @BeforeEach
     void activePlayer() {

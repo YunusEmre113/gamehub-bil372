@@ -35,7 +35,7 @@
 | `GameSummary` | `gameId`, `title`, `price`, `publisherName`, `coverUrl?`, `status` (`ACTIVE`/`INACTIVE`) |
 | `GameDetail` | `GameSummary` + `description?`, `genres` (`{genreId,name}[]`) |
 | `PurchaseReceipt` | `purchaseId`, `gameId`, `pricePaid`, `commissionRate`, `commissionAmount`, `publisherPayout`, `purchasedAt` |
-| `LibraryGame` | `gameId`, `title`, `purchaseId`, `purchasedAt`, `totalPlaySeconds` (nonnegative integer) |
+| `LibraryGame` | `gameId`, `title`, `purchaseId`, `purchasedAt`, `totalPlaySeconds` (nonnegative integer), `openSessionId?` (bu lisansın kapanmamış oturumu; yoksa `null`. Ek alan — onay: Yunus, 2026-11-24, TASK-009 PR #15) |
 | `PlaySession` | `sessionId`, `gameId`, `startedAt`, `endedAt?`, `durationSeconds?` |
 | `InventoryItem` | `inventoryItemId`, `itemTypeId`, `gameId`, `name`, `rarity?`, `acquiredAt` |
 | `MarketListing` | `listingId`, `inventoryItemId`, `itemTypeName`, `gameId`, `sellerId`, `price`, `commissionRateLocked`, `status`, `createdAt`, `closedAt?` |

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, login, logout } from './api.js'
 import Catalog from './Catalog.jsx'
+import Library from './Library.jsx'
 import Market from './Market.jsx'
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
             {user.username}{' '}
             <button type="button" onClick={async () => { await logout(); setUser(null) }}>Çıkış</button>
           </p>
+          <Library />
           <Market user={user} />
         </>
       ) : (
