@@ -3,7 +3,7 @@
 - **Durum:** DONE
 - **Uygulayan / tarih:** Murat; 2026-11-24
 - **İlgili plan ve karar:** `docs/plans/04-academic-db.md` TASK-014; R-06, R-11
-- **Branch / commit / PR:** `feature/TASK-014-views-grants` / NOT_AVAILABLE / NOT_AVAILABLE
+- **Branch / commit / PR:** `feature/TASK-014-views-grants` / PR #11
 
 ## Yapılan işler
 
