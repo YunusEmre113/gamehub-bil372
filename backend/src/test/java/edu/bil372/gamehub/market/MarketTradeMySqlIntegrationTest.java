@@ -316,4 +316,67 @@ class MarketTradeMySqlIntegrationTest {
             cleanup(f);
         }
     }
+
+    /**
+     * FIN-11: two trades in opposite directions share the same two user wallets and the SYSTEM wallet. Because every
+     * trade locks wallets in ascending id order, they must queue instead of deadlocking, never double-debit, and
+     * leave the ledger equal to every balance.
+     */
+    @Test
+    void crossedConcurrentTradesOnTheSameWalletsNeitherDeadlockNorDoubleDebit() throws Exception {
+        Fixture f = fixture();
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        int rounds = 15;
+        try {
+            topUp(f.seller(), "100.00");
+            topUp(f.buyer(), "100.00");
+            BigDecimal totalBefore = balance(f.seller()).add(balance(f.buyer())).add(balance(f.system()));
+            for (int round = 0; round < rounds; round++) {
+                long itemOfSeller = insertKey("INSERT INTO inventory_items (item_type_id, owner_user_id) VALUES (?, ?)",
+                        f.itemType(), f.seller());
+                long itemOfBuyer = insertKey("INSERT INTO inventory_items (item_type_id, owner_user_id) VALUES (?, ?)",
+                        f.itemType(), f.buyer());
+                long listingFromSeller = Long.parseLong(
+                        listings.createListing(f.seller(), itemOfSeller, bd("7.50")).listingId());
+                long listingFromBuyer = Long.parseLong(
+                        listings.createListing(f.buyer(), itemOfBuyer, bd("7.50")).listingId());
+
+                CountDownLatch start = new CountDownLatch(1);
+                Future<String> buyerBuys = pool.submit(() -> {
+                    start.await();
+                    trades.purchase(f.buyer(), listingFromSeller);
+                    return "OK";
+                });
+                Future<String> sellerBuys = pool.submit(() -> {
+                    start.await();
+                    trades.purchase(f.seller(), listingFromBuyer);
+                    return "OK";
+                });
+                start.countDown();
+                assertEquals("OK", buyerBuys.get(), "round " + round);
+                assertEquals("OK", sellerBuys.get(), "round " + round);
+
+                assertEquals(f.buyer(), jdbc.queryForObject(
+                        "SELECT owner_user_id FROM inventory_items WHERE inventory_item_id = ?", Long.class, itemOfSeller));
+                assertEquals(f.seller(), jdbc.queryForObject(
+                        "SELECT owner_user_id FROM inventory_items WHERE inventory_item_id = ?", Long.class, itemOfBuyer));
+            }
+            assertEquals(rounds * 2, count("SELECT COUNT(*) FROM market_trades WHERE listing_id IN "
+                    + "(SELECT listing_id FROM market_listings WHERE seller_id IN (?, ?))", f.seller(), f.buyer()));
+            assertEquals(rounds * 6, count("SELECT COUNT(*) FROM wallet_entries WHERE market_trade_id IS NOT NULL "
+                    + "AND wallet_id IN (?, ?, ?)", walletOf(f.seller()), walletOf(f.buyer()), walletOf(f.system())));
+            assertEquals(0, totalBefore.compareTo(
+                    balance(f.seller()).add(balance(f.buyer())).add(balance(f.system()))), "money is conserved");
+            assertLedgerEqualsBalances(f);
+        } finally {
+            pool.shutdownNow();
+            for (long user : f.users()) jdbc.update("DELETE FROM wallet_entries WHERE wallet_id = ?", walletOf(user));
+            jdbc.update("DELETE FROM market_trades WHERE listing_id IN (SELECT listing_id FROM market_listings "
+                    + "WHERE inventory_item_id IN (SELECT inventory_item_id FROM inventory_items WHERE item_type_id = ?))",
+                    f.itemType());
+            jdbc.update("DELETE FROM market_listings WHERE inventory_item_id IN "
+                    + "(SELECT inventory_item_id FROM inventory_items WHERE item_type_id = ?)", f.itemType());
+            cleanup(f);
+        }
+    }
 }

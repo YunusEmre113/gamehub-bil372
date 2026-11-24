@@ -32,6 +32,7 @@
 | D-18 | REST/DTO, güvenlik, CSRF, hata, para/ID JSON biçimi, UTC zaman ve sayfalama `docs/interfaces.md` APPROVED v1. İstemci ve sunucuya tek sınır verir. | Taslak endpoint ve örtük alanlar: paralel geliştirmede uyumsuzluk yaratır. | TASK-004–012; §2–4 |
 | D-19 | İlk görev liderleri Yunus: 004, 007, 008, 009, 012, 013, 016; Murat: 005, 006, 010, 011, 014, 015, 017; 003, 018–020 ortak. Eşit katkı için başlangıç dağılımıdır. | Sahipsiz işler: teslim ve servis çakışması riski. Gerçek katkı ayrıca izlenir. | `docs/tasks.md`; PR/progress kayıtları |
 | D-20 | `SYSTEM` teknik hesabı sabit `users.username='SYSTEM'` ile tanınır: `login_enabled=FALSE`, hiçbir parolayla eşleşmeyen hash, e-posta `system@gamehub.local`, tam bir user wallet'ı. Wallet servisleri SYSTEM wallet'ını username üzerinden bulur. Mevcut kimlik kodu (`AuthService`, `CurrentActor`, `SecurityConfig`) bu adı zaten reddeder. **ONAYLI (Murat, 2026-11-24; Yunus incelemesi PR'da).** | `platform_settings.SYSTEM_USER_ID`: ek sözleşme/seed bağımlılığı. | TASK-005, 006, 008, 011 |
+| D-21 | TASK-018 Murat payı (2026-11-25, Murat onayı): temiz kurulum + seed tekrarlanabilirliği, pazar/wallet P0 testleri (FIN-05, 06, 07, 08, 09 topup tarafı, 10 pazar tarafı, 11) ve GRANT/REVOKE doğrulaması. Yunus payı: auth, katalog, oyun alımı (FIN-01..04), kütüphane/oturum, publisher/admin. | Ortak görevde sahipsizlik/çakışma. | `docs/tasks.md` TASK-018 |
 
 ## Hâlâ doğrulanması gerekenler
 
