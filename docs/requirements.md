@@ -16,7 +16,7 @@ Asıl kaynak: `sources/Proje_Tanımı (1).docx` (4 sayfalık BİL372 Proje Rehbe
 | R-10 | BEGIN/COMMIT/ROLLBACK işlemsel bütünlük (5) | `@Transactional` servis, ROLLBACK testleri | TASK-006, TASK-008, TASK-011, TASK-018 | NOT_VERIFIED |
 | R-11 | View'lar (son rapor) | View SQL + doğrulama | TASK-014 | NOT_VERIFIED |
 | R-12 | Ana işlem tablolarında >=250.000 sentetik satır (not) | Sayım/dağılım, batch kanıtı | TASK-015 | NOT_VERIFIED; yorum belirsiz |
-| R-13 | En az 5 non-trivial analitik SQL; >=3 tablo JOIN, subquery ve grouping/window gibi yapılar (not) | 5 ayrı SQL + özellik matrisi + sonuçlar | TASK-016 | NOT_VERIFIED |
+| R-13 | En az 5 non-trivial analitik SQL; >=3 tablo JOIN, subquery ve grouping/window gibi yapılar (not) | 5 ayrı SQL + özellik matrisi + sonuçlar | TASK-016 | VERIFIED (gamehub_synth, 10/10 doğrulama; docs/academic/TASK-016-queries.md) |
 | R-14 | Execution Plan ve index etkisi demo + maliyet karşılaştırması (not) | `EXPLAIN ANALYZE`, plan, tekrarlı süre, metodoloji | TASK-017, TASK-020 | NOT_VERIFIED |
 | R-15 | Son rapor: problem, gereksinim, EER, mantıksal şema, DB uyarlaması, ortam, view, data, index, query maliyeti, uygulama demo, sonuç, kaynaklar | `docs/delivery.md` kontrol listesine uygun son rapor | TASK-019 | NOT_VERIFIED |
 | R-16 | Son rapor + tüm elektronik tasarım/uyarlama/programlama kopyaları; dönem sonu demo | Repo + dokümantasyon + demo paketleme | TASK-020 | NOT_VERIFIED |
