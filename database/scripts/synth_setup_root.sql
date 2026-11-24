@@ -3,5 +3,5 @@
 --   mysql -u root -p < database/scripts/synth_setup_root.sql
 -- Creates only a NEW schema `gamehub_synth` and a dedicated account; it touches no existing database.
 CREATE DATABASE IF NOT EXISTS gamehub_synth CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER IF NOT EXISTS 'gamehub_synth'@'localhost' IDENTIFIED BY '1233213';
+CREATE USER IF NOT EXISTS 'gamehub_synth'@'localhost' IDENTIFIED BY 'CHANGE_ME';
 GRANT ALL PRIVILEGES ON gamehub_synth.* TO 'gamehub_synth'@'localhost';
