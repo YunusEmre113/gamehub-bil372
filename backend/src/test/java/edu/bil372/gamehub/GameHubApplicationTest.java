@@ -10,6 +10,7 @@ import edu.bil372.gamehub.wallet.WalletRepository;
 class GameHubApplicationTest {
     @MockitoBean AuthRepository users;
     @MockitoBean WalletRepository wallets;
+    @MockitoBean edu.bil372.gamehub.market.MarketRepository market;
 
     @Test
     void contextLoads() {

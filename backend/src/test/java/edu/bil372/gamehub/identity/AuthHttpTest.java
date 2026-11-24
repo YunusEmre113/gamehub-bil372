@@ -33,6 +33,7 @@ class AuthHttpTest {
     @Autowired PasswordEncoder encoder;
     @MockitoBean AuthRepository users;
     @MockitoBean WalletRepository wallets;
+    @MockitoBean edu.bil372.gamehub.market.MarketRepository market;
     @MockitoBean AuthService registration;
 
     @Test

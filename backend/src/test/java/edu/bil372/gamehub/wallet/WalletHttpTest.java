@@ -28,6 +28,7 @@ class WalletHttpTest {
     @Autowired MockMvc mvc;
     @MockitoBean AuthRepository users;
     @MockitoBean WalletRepository wallets;
+    @MockitoBean edu.bil372.gamehub.market.MarketRepository market;
 
     @BeforeEach
     void activePlayer() {
