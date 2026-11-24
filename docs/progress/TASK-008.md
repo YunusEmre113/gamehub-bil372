@@ -55,7 +55,7 @@ Not: Eşzamanlılık testleri iki iş parçacığıyla tek seferlik çalıştı;
 
 ## Bilinen sorunlar ve devam adımı
 
-- **Onay bekleyen sözleşme notu:** `INSUFFICIENT_FUNDS` için HTTP **409** TASK-006'da seçildi ve burada da kullanılıyor; `docs/interfaces.md` kodu tanımlıyor ama durum kodunu açıkça yazmıyor. Onaylanırsa sözleşmeye tek satır eklenmeli.
+- `INSUFFICIENT_FUNDS` → HTTP 409 kullanıcı tarafından onaylandı ve `docs/interfaces.md` §2'ye eklendi (2026-11-24).
 - Oyun satırı kilidi aynı oyunun tüm alımlarını sıralar (onaylı D-17 tasarımı); popüler oyunda bekleme olabilir, ölçülmedi.
 - Yayıncısı INACTIVE olan ACTIVE oyun satın alınabilir (TASK-007 ile aynı açık nokta; TASK-012'de karar).
 - Sonraki: TASK-009 (kütüphane, Oyna/Durdur) `game_purchases` üzerine kurulur.
