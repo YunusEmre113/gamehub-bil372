@@ -7,28 +7,37 @@ function errorText(error) {
   return error?.message || 'İşlem başarısız.'
 }
 
-export default function Market({ user }) {
+export default function Market({ user, onChange }) {
   const [inventory, setInventory] = useState([])
   const [listings, setListings] = useState([])
+  const [listedIds, setListedIds] = useState(new Set())
+  const [games, setGames] = useState([])
+  const [gameId, setGameId] = useState('')
   const [prices, setPrices] = useState({})
   const [message, setMessage] = useState('')
 
   const load = useCallback(async () => {
     try {
-      const [inv, market] = await Promise.all([
+      const filter = gameId ? `&gameId=${gameId}` : ''
+      const [inv, market, all] = await Promise.all([
         api('/api/inventory?size=100'),
-        api('/api/market/listings?size=100'),
+        api(`/api/market/listings?size=100${filter}`),
+        // Süzgeç açıkken de hangi eşyaların ilanda olduğu bilinsin diye süzgeçsiz liste
+        gameId ? api('/api/market/listings?size=100') : null,
       ])
       setInventory(inv.items)
       setListings(market.items)
+      setListedIds(new Set((all || market).items.map((listing) => listing.inventoryItemId)))
     } catch (error) {
       setMessage(errorText(error))
     }
-  }, [])
+  }, [gameId])
 
   useEffect(() => { load() }, [load])
 
-  const activeItemIds = new Set(listings.map((listing) => listing.inventoryItemId))
+  useEffect(() => {
+    api('/api/games?size=100').then((data) => setGames(data?.items || [])).catch(() => setGames([]))
+  }, [])
 
   async function createListing(item) {
     const price = (prices[item.inventoryItemId] || '').trim()
@@ -43,6 +52,7 @@ export default function Market({ user }) {
       })
       setMessage(`${item.name} için ilan oluşturuldu.`)
       await load()
+      onChange?.()
     } catch (error) {
       setMessage(errorText(error))
     }
@@ -53,9 +63,11 @@ export default function Market({ user }) {
       const receipt = await api(`/api/market/listings/${listing.listingId}/purchase`, { method: 'POST' })
       setMessage(`${listing.itemTypeName} satın alındı: ${receipt.pricePaid}.`)
       await load()
+      onChange?.()
     } catch (error) {
       setMessage(error.code === 'INSUFFICIENT_FUNDS' ? 'Yetersiz bakiye.' : errorText(error))
       await load()
+      onChange?.()
     }
   }
 
@@ -64,6 +76,7 @@ export default function Market({ user }) {
       await api(`/api/market/listings/${listing.listingId}/cancel`, { method: 'POST' })
       setMessage(`${listing.itemTypeName} ilanı iptal edildi.`)
       await load()
+      onChange?.()
     } catch (error) {
       setMessage(errorText(error))
     }
@@ -78,7 +91,7 @@ export default function Market({ user }) {
           {inventory.map((item) => (
             <li key={item.inventoryItemId}>
               {item.name} {item.rarity ? `(${item.rarity})` : ''}
-              {activeItemIds.has(item.inventoryItemId) ? ' — ilanda' : (
+              {listedIds.has(item.inventoryItemId) ? ' — ilanda' : (
                 <>
                   {' '}
                   <input
@@ -95,6 +108,12 @@ export default function Market({ user }) {
         </ul>
       )}
       <h2>Pazar</h2>
+      <p>
+        <select aria-label="Oyuna göre süz" value={gameId} onChange={(event) => setGameId(event.target.value)}>
+          <option value="">Tüm oyunlar</option>
+          {games.map((game) => <option key={game.gameId} value={game.gameId}>{game.title}</option>)}
+        </select>
+      </p>
       {listings.length === 0 ? <p>Aktif ilan yok.</p> : (
         <ul>
           {listings.map((listing) => (

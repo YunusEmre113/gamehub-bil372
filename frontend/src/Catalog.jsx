@@ -13,7 +13,7 @@ const PURCHASE_ERRORS = {
   NOT_FOUND: 'Oyun artık satışta değil.',
 }
 
-function GameDetail({ gameId, onClose, user }) {
+function GameDetail({ gameId, onClose, user, onChange }) {
   const [game, setGame] = useState(null)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
@@ -25,6 +25,7 @@ function GameDetail({ gameId, onClose, user }) {
     try {
       const receipt = await api(`/api/games/${gameId}/purchase`, { method: 'POST' })
       setMessage(`Satın alındı: ${receipt.pricePaid}. Oyun kütüphanenize eklendi.`)
+      onChange?.()
     } catch (failure) {
       setMessage(PURCHASE_ERRORS[failure.code] || errorText(failure))
     } finally {
@@ -65,7 +66,7 @@ function GameDetail({ gameId, onClose, user }) {
   )
 }
 
-export default function Catalog({ user = null }) {
+export default function Catalog({ user = null, onChange }) {
   const [genres, setGenres] = useState([])
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState({ q: '', genreId: '' })
@@ -102,7 +103,7 @@ export default function Catalog({ user = null }) {
     setFilters((current) => ({ ...current, genreId: event.target.value }))
   }
 
-  if (selected) return <GameDetail gameId={selected} user={user} onClose={() => setSelected(null)} />
+  if (selected) return <GameDetail gameId={selected} user={user} onChange={onChange} onClose={() => setSelected(null)} />
 
   const lastPage = result ? Math.max(0, Math.ceil(result.totalItems / PAGE_SIZE) - 1) : 0
 
