@@ -1,0 +1,109 @@
+/* Sade stil: yalnızca neyin ne olduğu anlaşılsın diye. Efekt/animasyon yok. */
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #5f6c7b;
+  --line: #d5dae1;
+  --accent: #2b5fb4;
+  --ok-bg: #e7f3ea;
+  --ok-line: #9ccaa8;
+  --err-bg: #fbe9e9;
+  --err-line: #e0a3a3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 { margin: 0 0 8px; font-size: 24px; }
+h2 { margin: 0 0 10px; font-size: 18px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { margin: 0 0 6px; font-size: 16px; }
+
+/* Üst satır: kullanıcı adı + çıkış */
+main > h1 + p { margin: 0 0 16px; color: var(--muted); }
+
+/* Her bölüm ayrı kutu */
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+}
+
+section section { background: var(--bg); margin: 12px 0 0; }
+
+/* Listeler: satır satır */
+ul { list-style: none; margin: 0 0 12px; padding: 0; }
+li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+li:last-child { border-bottom: 0; }
+
+p { margin: 6px 0; }
+
+/* Formlar */
+form { margin: 0 0 12px; }
+form > * { margin: 0 8px 8px 0; }
+fieldset { border: 1px solid var(--line); margin: 0 0 10px; }
+label { margin-right: 12px; }
+
+input, select, textarea, button {
+  font: inherit;
+  color: inherit;
+}
+
+input[type="text"], input[type="password"], input[type="number"], input:not([type]), select, textarea {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+}
+
+input[type="checkbox"] { margin-right: 4px; }
+
+button {
+  padding: 5px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:disabled {
+  background: #e3e6ea;
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Durum ve hata mesajları */
+[role="status"], [role="alert"] {
+  padding: 8px 10px;
+  border-radius: 3px;
+  margin: 0 0 10px;
+}
+[role="status"] { background: var(--ok-bg); border: 1px solid var(--ok-line); }
+[role="alert"] { background: var(--err-bg); border: 1px solid var(--err-line); }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+
+/* Dar ekran */
+@media (max-width: 560px) {
+  main { padding: 10px; }
+  section { padding: 10px; }
+}
