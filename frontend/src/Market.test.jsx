@@ -26,6 +26,7 @@ beforeEach(() => {
       return respond({ items: [LISTING], page: 0, size: 100, totalItems: 1 })
     }
     if (url === '/api/market/listings') return respond({}, 201)
+    if (url.startsWith('/api/games')) return respond({ items: [{ gameId: '7', title: 'Star Game' }], page: 0, size: 100, totalItems: 1 })
     return respond(null, 204)
   }))
 })
@@ -73,4 +74,11 @@ test('iptal düğmesi yalnız kendi ilanında görünür ve cancel çağırır',
   render(<Market user={{ userId: '9' }} />)
   await screen.findByText(/Crystal Sword/)
   expect(screen.queryByText('İptal et')).toBeNull()
+})
+
+test('oyuna göre süzme gameId parametresiyle listeyi yeniden ister', async () => {
+  render(<Market user={{ userId: '9' }} />)
+  await screen.findByText(/Crystal Sword/)
+  fireEvent.change(await screen.findByLabelText('Oyuna göre süz'), { target: { value: '7' } })
+  await waitFor(() => expect(calls.some((call) => call.url === '/api/market/listings?size=100&gameId=7')).toBe(true))
 })
