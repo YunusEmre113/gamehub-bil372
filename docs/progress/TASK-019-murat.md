@@ -14,7 +14,7 @@
 ## Kabul kriterleri (Murat payı)
 
 - [x] Murat'a ayrılan rapor bölümleri gerçek gözlem ve çıktıyla yazıldı
-- [ ] Ekran görüntüleri (Envanter/Pazar): çalışan uygulamadan alınmadı
+- [x] Ekran görüntüleri: 8 adet çalışan uygulamadan alındı, rapora yerleştirildi (`docs/report/screenshots/`)
 - [ ] Yunus bölümleriyle tek rapor (PDF/DOCX) halinde birleştirme — TASK-019 ortak kısmı
 
 ## Test/kanıt
@@ -22,7 +22,7 @@
 | Komut veya gözlem | Durum | Sonuç/kanıt |
 |---|---|---|
 | Rapor metnindeki sayıların kaynak dosyalarla karşılaştırılması (satır sayıları, benchmark medyanları, GRANT çıktıları) | PASSED (elle) | Değerler TASK-014/015/017/018 kayıtlarıyla aynı |
-| Ekran görüntüsü alma | NOT_RUN | Çalışan uygulama oturumu gerekir |
+| Ekran görüntüleri (alice/bob pazar akışı, cüzdan, admin) — 2026-11-26 | PASSED (Murat çekti, Claude gözle doğruladı) | 8 PNG; bakiyeler tutarlı: bob 100.00→90.00, alice 100.00→107.00 |
 
 ## Veri/şema ve güvenlik etkisi
 
@@ -30,5 +30,5 @@ Yalnız dokümantasyon. Kod, şema ve veri değişmedi; parola/secret yok.
 
 ## Bilinen sorunlar ve devam adımı
 
-- Ekran görüntüleri elle alınacak. Yunus'un bölümleri (EER, BCNF, Q01–Q05, katalog/satın alma/kütüphane) ve ortak bölümler (giriş, gereksinim, sonuç, referanslar) henüz yok.
+- Yunus'un bölümleri (EER, BCNF, Q01–Q05, katalog/satın alma/kütüphane) ve ortak bölümler (giriş, gereksinim, sonuç, referanslar) henüz yok.
 - TASK-019 `DONE` için TASK-018 (Yunus payı) ve tam rapor birleşimi gerekir.
