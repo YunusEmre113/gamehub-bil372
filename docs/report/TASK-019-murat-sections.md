@@ -123,7 +123,7 @@ Görüntüler gerçek uygulamadan alınmıştır (backend + `npm run dev`, demo 
 | 2 | `02-alice-once.png` | alice: Cüzdan (bakiye 100.00, tek hareket "Demo bakiye yükleme"), boş Kütüphane, Envanterim (Vanguard Helmet ×2, Wanderer Cloak), boş Pazar |
 | 3 | `03-ilan-olusturuldu.png` | alice Vanguard Helmet'i 10.00'a listeler; eşya "ilanda", ilan Pazar'da komisyon %30.00 ile (kilitlenen oran) görünür |
 | 4 | `04-bob-once.png` | bob: Cüzdan 100.00; Pazar'da alice'in iki ilanı (500.00 ve 10.00) "Satın al" düğmeleriyle |
-| 5 | `05-yetersiz-bakiye.png` | bob 500.00'lık ilanı almayı dener: "Yetersiz bakiye." (negatif senaryo, hiçbir değişiklik olmaz) |
+| 5 | `05-yetersiz-bakiye.png` | bob 500.00'lık ilanı almayı dener: kırmızı hata kutusunda "Yetersiz bakiye." (negatif senaryo, hiçbir değişiklik olmaz). Bu görüntü hata mesajı kırmızıya alındıktan sonra yeniden çekildi; bob o sırada 90.00 bakiyeli, ilan 500.00 |
 | 6 | `06-satin-alma.png` | bob 10.00'lık ilanı alır: "satın alındı: 10.00"; Cüzdan 90.00, hareket "Pazar işlemi −10.00"; Envanterde ikinci Vanguard Helmet; ilan Pazar'dan kalkar |
 | 7 | `07-alice-sonra.png` | alice: Cüzdan 107.00, hareket "Pazar işlemi +7.00" |
 | 8 | `08-admin-topup.png` | admin paneli: oyun ve pazar komisyonu (%30.00), demo bakiye yükleme, kullanıcı listesi ve hesap kapatma |
@@ -144,4 +144,4 @@ Görüntüler gerçek uygulamadan alınmıştır (backend + `npm run dev`, demo 
 - Q04/Q02 için yeni indeks denemesi: yapılmadı, onay bekliyor.
 - Soğuk cache ölçümü: yapılmadı.
 - Roller gerçek geliştirme şemasına (`gamehub`) uygulanmadı.
-- Ekran görüntüleri alındı (§6.A). Not: "Yetersiz bakiye." gibi hata mesajları arayüzde başarı mesajıyla aynı (yeşil) kutuda görünür; bu kozmetik bir sınırlamadır.
+- Ekran görüntüleri alındı (§6.A).
