@@ -15,6 +15,9 @@ export default function Market({ user, onChange }) {
   const [gameId, setGameId] = useState('')
   const [prices, setPrices] = useState({})
   const [message, setMessage] = useState('')
+  const [failed, setFailed] = useState(false)
+  const ok = (text) => { setFailed(false); setMessage(text) }
+  const fail = (text) => { setFailed(true); setMessage(text) }
 
   const load = useCallback(async () => {
     try {
@@ -29,7 +32,7 @@ export default function Market({ user, onChange }) {
       setListings(market.items)
       setListedIds(new Set((all || market).items.map((listing) => listing.inventoryItemId)))
     } catch (error) {
-      setMessage(errorText(error))
+      fail(errorText(error))
     }
   }, [gameId])
 
@@ -42,7 +45,7 @@ export default function Market({ user, onChange }) {
   async function createListing(item) {
     const price = (prices[item.inventoryItemId] || '').trim()
     if (!PRICE.test(price) || Number(price) < 0.01) {
-      setMessage('Fiyat iki ondalıklı olmalı (ör. 12.50) ve en az 0.01 olmalı.')
+      fail('Fiyat iki ondalıklı olmalı (ör. 12.50) ve en az 0.01 olmalı.')
       return
     }
     try {
@@ -50,22 +53,22 @@ export default function Market({ user, onChange }) {
         method: 'POST',
         body: { inventoryItemId: item.inventoryItemId, price },
       })
-      setMessage(`${item.name} için ilan oluşturuldu.`)
+      ok(`${item.name} için ilan oluşturuldu.`)
       await load()
       onChange?.()
     } catch (error) {
-      setMessage(errorText(error))
+      fail(errorText(error))
     }
   }
 
   async function buyListing(listing) {
     try {
       const receipt = await api(`/api/market/listings/${listing.listingId}/purchase`, { method: 'POST' })
-      setMessage(`${listing.itemTypeName} satın alındı: ${receipt.pricePaid}.`)
+      ok(`${listing.itemTypeName} satın alındı: ${receipt.pricePaid}.`)
       await load()
       onChange?.()
     } catch (error) {
-      setMessage(error.code === 'INSUFFICIENT_FUNDS' ? 'Yetersiz bakiye.' : errorText(error))
+      fail(error.code === 'INSUFFICIENT_FUNDS' ? 'Yetersiz bakiye.' : errorText(error))
       await load()
       onChange?.()
     }
@@ -74,17 +77,17 @@ export default function Market({ user, onChange }) {
   async function cancelListing(listing) {
     try {
       await api(`/api/market/listings/${listing.listingId}/cancel`, { method: 'POST' })
-      setMessage(`${listing.itemTypeName} ilanı iptal edildi.`)
+      ok(`${listing.itemTypeName} ilanı iptal edildi.`)
       await load()
       onChange?.()
     } catch (error) {
-      setMessage(errorText(error))
+      fail(errorText(error))
     }
   }
 
   return (
     <section>
-      {message && <p role="status">{message}</p>}
+      {message && <p role={failed ? 'alert' : 'status'}>{message}</p>}
       <h2>Envanterim</h2>
       {inventory.length === 0 ? <p>Envanterde eşya yok.</p> : (
         <ul>

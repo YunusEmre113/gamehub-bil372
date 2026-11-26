@@ -43,7 +43,7 @@ test('geçersiz fiyat istek göndermeden reddedilir', async () => {
   render(<Market user={{ userId: '8' }} />)
   fireEvent.change(await screen.findByLabelText('Vanguard Helmet fiyatı'), { target: { value: '12.5' } })
   fireEvent.click(screen.getByText('İlan ver'))
-  expect((await screen.findByRole('status')).textContent).toMatch(/iki ondalıklı/)
+  expect((await screen.findByRole('alert')).textContent).toMatch(/iki ondalıklı/)
   expect(calls.some((call) => call.method === 'POST')).toBe(false)
 })
 
@@ -81,4 +81,19 @@ test('oyuna göre süzme gameId parametresiyle listeyi yeniden ister', async () 
   await screen.findByText(/Crystal Sword/)
   fireEvent.change(await screen.findByLabelText('Oyuna göre süz'), { target: { value: '7' } })
   await waitFor(() => expect(calls.some((call) => call.url === '/api/market/listings?size=100&gameId=7')).toBe(true))
+})
+
+test('yetersiz bakiye hata olarak (alert) gösterilir, başarı olarak değil', async () => {
+  const base = globalThis.fetch
+  vi.stubGlobal('fetch', vi.fn((url, options = {}) => {
+    if (url === '/api/market/listings/5/purchase') {
+      return respond({ code: 'INSUFFICIENT_FUNDS', message: 'Bakiye yetersiz.' }, 409)
+    }
+    return base(url, options)
+  }))
+  render(<Market user={{ userId: '9' }} />)
+  fireEvent.click(await screen.findByText('Satın al'))
+  const alert = await screen.findByRole('alert')
+  expect(alert.textContent).toBe('Yetersiz bakiye.')
+  expect(screen.queryByRole('status')).toBeNull()
 })
