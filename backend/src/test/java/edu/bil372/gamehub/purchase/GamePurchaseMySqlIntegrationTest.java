@@ -209,6 +209,31 @@ class GamePurchaseMySqlIntegrationTest {
         }
     }
 
+    /** FIN-10 (game side): a rate change applies to new purchases only; stored snapshots never move. */
+    @Test
+    void rateChangeAffectsOnlyLaterPurchases() {
+        Fixture f = fixture("10.00", "ACTIVE");
+        try {
+            topUp(f.buyer(), "50.00");
+            topUp(f.buyer2(), "50.00");
+            var before = service.purchase(f.buyer(), f.game());
+            doReturn(bd("10.00")).when(rates).gameRate();
+            var after = service.purchase(f.buyer2(), f.game());
+
+            assertEquals("30.00", before.commissionRate());
+            assertEquals("3.00", before.commissionAmount());
+            assertEquals("10.00", after.commissionRate());
+            assertEquals("1.00", after.commissionAmount());
+            assertMoney("30.00", jdbc.queryForObject("SELECT commission_rate FROM game_purchases WHERE purchase_id = ?",
+                    BigDecimal.class, Long.parseLong(before.purchaseId())));
+            assertMoney("4.00", balance(f.system()));
+            assertMoney("16.00", balanceOfWallet(publisherWallet(f)));
+            assertLedgerEqualsBalances(f);
+        } finally {
+            cleanup(f);
+        }
+    }
+
     @Test
     void secondPurchaseOfSameGameIsRejectedWithoutCharging() {
         Fixture f = fixture("10.00", "ACTIVE");
