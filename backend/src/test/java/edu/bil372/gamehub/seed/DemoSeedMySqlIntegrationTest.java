@@ -114,6 +114,21 @@ class DemoSeedMySqlIntegrationTest {
                         + "ON u.user_id = i.owner_user_id WHERE u.user_id IS NULL", Integer.class));
     }
 
+    /** Timestamps are read as UTC by the app, so the seed must write UTC even from a non-UTC client session. */
+    @Test
+    @Transactional
+    void seedWritesUtcTimestampsEvenWhenClientSessionIsNotUtc() {
+        jdbc.execute("SET time_zone = '+03:00'");
+        try {
+            runSeed();
+            assertEquals(0, jdbc.queryForObject(
+                    "SELECT COUNT(*) FROM wallet_entries e WHERE e.entry_type = 'DEMO_TOPUP' "
+                            + "AND ABS(TIMESTAMPDIFF(MINUTE, e.created_at, UTC_TIMESTAMP())) > 5", Integer.class));
+        } finally {
+            jdbc.execute("SET time_zone = '+00:00'");
+        }
+    }
+
     @Test
     @Transactional
     void reseedDoesNotOverwriteLaterOwnershipOrBalances() {
