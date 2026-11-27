@@ -32,3 +32,11 @@ Yalnız dokümantasyon. Kod, şema ve veri değişmedi; parola/secret yok.
 
 - Yunus'un bölümleri (EER, BCNF, Q01–Q05, katalog/satın alma/kütüphane) ve ortak bölümler (giriş, gereksinim, sonuç, referanslar) henüz yok.
 - TASK-019 `DONE` için TASK-018 (Yunus payı) ve tam rapor birleşimi gerekir.
+
+## Ek (2026-11-27): ekran görüntülerinin yenilenmesi ve seed saat dilimi düzeltmesi
+
+- Arayüz PR #21 ile değiştiği için görüntüler yeniden çekildi (9 PNG: 01–05, 06a, 06b, 07, 08); rapor tablosu güncellendi.
+- **Bulunan hata (TASK-005 seed'i):** `demo_seed.sql` `DATETIME` değerlerini istemcinin yerel saatinde (UTC+3) yazıyor, uygulama UTC okuyordu; seed kayıtları 3 saat ileride görünüyor ve ledger sırası ters çıkıyordu. Düzeltme: script başında `SET time_zone = '+00:00'`.
+- Regresyon testi `seedWritesUtcTimestampsEvenWhenClientSessionIsNotUtc`: düzeltmesiz FAILED (5 kayıt), düzeltmeyle PASSED.
+- `mvn test` (izole `gamehub_task001_test`) PASSED 123/123 (2026-11-27). Şema değişikliği yok; daha önce seed'lenmiş şemalardaki kayıtlar kendiliğinden düzelmez.
+- Ekran görüntüsü veritabanı `gamehub_shots` Murat tarafından kendi oturumunda kuruldu.
