@@ -3,7 +3,7 @@
 - **Durum:** DONE (Yunus payı; Murat payı [TASK-018-murat.md](TASK-018-murat.md) ile birlikte görev tamam — merge kullanıcı onayına bağlı)
 - **Uygulayan / tarih:** Yunus (Claude Code yardımıyla); 2026-11-27
 - **İlgili plan ve karar:** `docs/plans/05-integration-delivery.md` TASK-018 (madde 3: E2E demo); `docs/testing-and-security.md` FIN matrisi
-- **Branch / commit / PR:** `feature/TASK-018-integration-yunus`; PR bağlantısı açıldıktan sonra eklenecek
+- **Branch / commit / PR:** `feature/TASK-018-integration-yunus`; commit `b1c0cee`; [PR #20](https://github.com/YunusEmre113/gamehub-bil372/pull/20)
 
 ## Yapılan işler
 
