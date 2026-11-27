@@ -104,7 +104,7 @@ export default function Publisher() {
         ))}
       </ul>
       <form onSubmit={create} aria-label="Yeni oyun">
-        <input aria-label="Oyun adı" value={form.title} maxLength={220}
+        <input aria-label="Oyun adı" placeholder="Yeni oyun adı" value={form.title} maxLength={220}
           onChange={(event) => setForm({ ...form, title: event.target.value })} />
         <input aria-label="Fiyat" placeholder="19.99" value={form.price}
           onChange={(event) => setForm({ ...form, price: event.target.value.trim() })} />

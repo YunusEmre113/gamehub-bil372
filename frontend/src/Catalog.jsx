@@ -111,7 +111,7 @@ export default function Catalog({ user = null, onChange }) {
     <section aria-label="Katalog">
       <h2>Katalog</h2>
       <form onSubmit={submit}>
-        <input aria-label="Oyun ara" value={search} maxLength={100} onChange={(event) => setSearch(event.target.value)} />
+        <input aria-label="Oyun ara" placeholder="Oyun adı ara…" value={search} maxLength={100} onChange={(event) => setSearch(event.target.value)} />
         <select aria-label="Tür" value={filters.genreId} onChange={changeGenre}>
           <option value="">Tüm türler</option>
           {genres.map((genre) => <option key={genre.genreId} value={genre.genreId}>{genre.name}</option>)}
