@@ -70,3 +70,13 @@ Uygulama şeması değişmedi. `gamehub_demo` yeni ve ayrı bir demo şemasıdı
 - Katalog listesi, yayıncı oyun eklediğinde/kaldırdığında kendiliğinden yenilenmiyor (filtre değişince veya sayfa yenilenince güncel). Demo için engel değil.
 - `gamehub_demo` içinde demo sırasında oluşan veriler duruyor (deniz_e2e hesabı, 3 oyun alımı, 1 pazar işlemi, "E2E Test Game"). Temiz demo için şema yeniden oluşturulabilir.
 - Sonraki: TASK-019 (Yunus bölümleri + birleştirme) ve TASK-020.
+
+## Ek: kayıt/giriş netliği ve arayüz düzeni (2026-11-27, kullanıcı geri bildirimi)
+
+Kullanıcı tarayıcıda kayıt olamadı: alanların görünür etiketi yoktu ve backend'in alan bazlı doğrulama mesajı (`details`, ör. "Parola 8–72 UTF-8 byte olmalı.") ekranda yalnız "Geçersiz kayıt bilgileri." olarak görünüyordu; alınmış ad için de genel CONFLICT metni çıkıyordu.
+
+- `frontend/src/AuthCard.jsx` (yeni): görünür etiketler, ipuçları, backend ile aynı sınırlarla istemci kontrolü, sunucu alan hatalarının ilgili alanın altında gösterilmesi, "Bu kullanıcı adı veya e-posta zaten kullanılıyor.", kayıt sonrası kullanıcı adı girişe taşınır.
+- `frontend/src/api.js`: `ApiError.details` korunur ve mesaj olarak kullanılır (tüm ekranlarda daha net hata); sunucu kapalıyken anlaşılır metin.
+- `App.jsx` + `styles.css`: üst bar (kullanıcı, Admin/Yayıncı rozeti), cüzdan ve kütüphane yan yana, misafir karşılama + giriş kartı, açık/koyu tema renk değişkenleri. Yeni kütüphane yok.
+- Kanıt: `npm test -- --run` 8 dosya / 31 test PASSED (yeni `AuthCard.test.jsx` 6), `npm run build` PASSED; tarayıcıda açık ve koyu temada giriş, kayıt hata gösterimi, yayıncı paneli görsel olarak kontrol edildi.
+- Not: backend kullanıcı adında boşluğa izin veriyor (sözleşme yalnız 3–60 karakter diyor); kısıtlamak sözleşme değişikliği olduğundan yapılmadı.

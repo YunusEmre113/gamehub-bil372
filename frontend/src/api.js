@@ -9,11 +9,28 @@ async function csrfToken(force = false) {
   return csrf
 }
 
+/**
+ * Error from the API. Validation errors carry per-field `details` ({field: message}); the message then
+ * names what is wrong ("Parola 8–72 UTF-8 byte olmalı.") instead of only "Geçersiz istek.".
+ */
 export class ApiError extends Error {
   constructor(status, body) {
-    super(body?.message || `HTTP ${status}`)
+    const details = body?.details && typeof body.details === 'object' ? body.details : null
+    const specific = details ? Object.values(details).join(' ') : ''
+    const fallback = status >= 500 ? 'Sunucuya ulaşılamadı ya da sunucu hatası oluştu. Biraz sonra tekrar deneyin.' : `HTTP ${status}`
+    super(specific || body?.message || fallback)
     this.status = status
     this.code = body?.code
+    this.details = details || {}
+  }
+}
+
+function parseBody(text) {
+  if (!text) return null
+  try {
+    return JSON.parse(text)
+  } catch {
+    return null // e.g. an HTML error page from the dev proxy
   }
 }
 
@@ -32,7 +49,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   })
   if (response.status === 204) return null
   const text = await response.text()
-  const data = text ? JSON.parse(text) : null
+  const data = parseBody(text)
   if (!response.ok) throw new ApiError(response.status, data)
   return data
 }
