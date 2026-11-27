@@ -45,3 +45,15 @@ test('kayıt formu doldurulur, istek gönderilir ve girişe dönülür', async (
   expect(JSON.parse(call.body)).toEqual({ username: 'yeni', email: 'yeni@example.test', password: 'GizliParola123' })
   await waitFor(() => expect(screen.getByRole('button', { name: 'Giriş' })).toBeTruthy())
 })
+
+test('kayıttan girişe dönünce e-posta değeri parola alanına taşınmaz', async () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: /Kayıt ol/ }))
+  // real typing leaves the value in the DOM input (uncontrolled form)
+  screen.getByLabelText('E-posta').value = 'yeni@example.test'
+  screen.getByLabelText('Parola').value = 'GizliParola123'
+  fireEvent.click(screen.getByRole('button', { name: 'Girişe dön' }))
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Giriş' })).toBeTruthy())
+  expect(screen.getByLabelText('Parola').value).toBe('')
+  expect(screen.getByLabelText('Kullanıcı adı').value).toBe('')
+})

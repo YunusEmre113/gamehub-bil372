@@ -1,6 +1,6 @@
 # TASK-018 — Entegrasyon, concurrency, demo smoke (Murat payı)
 
-- **Durum:** IN_PROGRESS (Murat payı tamam: testler, temiz kurulum ve GRANT doğrulaması; Yunus payı ayrı)
+- **Durum:** DONE (Murat payı tamam: testler, temiz kurulum ve GRANT doğrulaması; Yunus payı [TASK-018-yunus.md](TASK-018-yunus.md) ile tamamlandı, 2026-11-27)
 - **Uygulayan / tarih:** Murat (Claude Code yardımıyla); 2026-11-25
 - **İlgili plan ve karar:** `docs/plans/05-integration-delivery.md` TASK-018; D-17, D-21; `docs/testing-and-security.md` FIN matrisi
 - **Branch / commit / PR:** `feature/TASK-018-integration-murat`

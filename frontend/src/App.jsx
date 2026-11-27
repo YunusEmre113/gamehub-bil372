@@ -75,7 +75,8 @@ export default function App() {
         </>
       ) : mode === 'login' ? (
         <>
-          <form onSubmit={submit}>
+          {/* distinct keys: React must not reuse the register form's inputs (email value leaked into Parola) */}
+          <form key="login" onSubmit={submit}>
             <input name="username" aria-label="Kullanıcı adı" />
             <input name="password" type="password" aria-label="Parola" />
             <button type="submit">Giriş</button>
@@ -86,7 +87,7 @@ export default function App() {
         </>
       ) : (
         <>
-          <form onSubmit={register}>
+          <form key="register" onSubmit={register}>
             <input name="username" aria-label="Kullanıcı adı" />
             <input name="email" type="email" aria-label="E-posta" />
             <input name="password" type="password" aria-label="Parola" />
@@ -96,7 +97,8 @@ export default function App() {
           <p><button type="button" onClick={() => switchMode('login')}>Girişe dön</button></p>
         </>
       )}
-      <Catalog user={user} onChange={refresh} />
+      {/* remount per account so a previous user's detail view and purchase message never carry over */}
+      <Catalog key={user ? `user-${user.userId}` : 'guest'} user={user} onChange={refresh} />
     </main>
   )
 }
