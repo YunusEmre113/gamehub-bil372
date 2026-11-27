@@ -99,7 +99,7 @@ Sözleşmeler: `docs/interfaces.md`. Para ve oranlar iki ondalıklı string, ID'
 3. **Satın alma:** başka bir oyuncu `POST /api/market/listings/{id}/purchase` çağırır. Tek atomik transaction: kilitler (eşya → ilan → cüzdanlar artan ID sırasıyla) alındıktan sonra ilanın ACTIVE, satıcının hâlâ sahip ve alıcının ≠ satıcı olduğu **tekrar** doğrulanır; `market_trades` yazılır, üç bacaklı ledger yazılır (alıcı −fiyat, satıcı +pay, SYSTEM +komisyon; toplam 0), ilan `SOLD` olur, sahiplik alıcıya geçer. Komisyon = fiyat × oran / 100, `HALF_UP` ile 2 haneye yuvarlanır; pay = fiyat − komisyon (örnek: 19.99 fiyat, %30 oran → 6.00 komisyon, 13.99 pay).
 4. **Cüzdan:** `GET /api/wallet` bakiyeyi, `GET /api/wallet/entries` en yeni hareket önce olacak şekilde sayfalı ledger'ı gösterir. Yeni sahip aynı kopyayı yeniden listeleyebilir; geçmiş trade kayıtları korunur.
 
-**Negatif senaryolar ve gerçek test kanıtları** (`mvn test`, izole `gamehub_task001_test`, 2026-11-25, 121/121 PASSED):
+**Negatif senaryolar ve gerçek test kanıtları** (`mvn test`, izole `gamehub_task001_test`, 2026-11-27, 123/123 PASSED):
 
 | Senaryo | Sonuç | Test |
 |---|---|---|
@@ -113,27 +113,31 @@ Sözleşmeler: `docs/interfaces.md`. Para ve oranlar iki ondalıklı string, ID'
 
 Yetersiz bakiye `409 INSUFFICIENT_FUNDS` döner ve hiçbir kısmi değişiklik bırakmaz.
 
-### Ekran görüntüleri (2026-11-26, çalışan uygulama, izole `gamehub_clean_check` demo verisi)
+### Ekran görüntüleri (2026-11-27, çalışan uygulama, izole demo şeması `gamehub_shots`)
 
-Görüntüler gerçek uygulamadan alınmıştır (backend + `npm run dev`, demo seed hesapları `alice` ve `bob`). Dosyalar `docs/report/screenshots/` altındadır.
+Görüntüler gerçek uygulamadan alınmıştır (backend + `npm run dev`, demo seed hesapları). Aynı gün, aynı seed ve aynı senaryo adımlarıyla iki turda çekildi: cüzdan hareket saatlerini gösteren 02, 04, 06b ve 07, seed saat dilimi hatası düzeltildikten sonraki turdandır. Dosyalar `docs/report/screenshots/` altındadır.
 
 | # | Dosya | Ne gösteriyor |
 |---|---|---|
-| 1 | `01-giris.png` | Giriş formu, kayıt bağlantısı ve herkese açık Katalog (6 oyun) |
-| 2 | `02-alice-once.png` | alice: Cüzdan (bakiye 100.00, tek hareket "Demo bakiye yükleme"), boş Kütüphane, Envanterim (Vanguard Helmet ×2, Wanderer Cloak), boş Pazar |
-| 3 | `03-ilan-olusturuldu.png` | alice Vanguard Helmet'i 10.00'a listeler; eşya "ilanda", ilan Pazar'da komisyon %30.00 ile (kilitlenen oran) görünür |
-| 4 | `04-bob-once.png` | bob: Cüzdan 100.00; Pazar'da alice'in iki ilanı (500.00 ve 10.00) "Satın al" düğmeleriyle |
-| 5 | `05-yetersiz-bakiye.png` | bob 500.00'lık ilanı almayı dener: kırmızı hata kutusunda "Yetersiz bakiye." (negatif senaryo, hiçbir değişiklik olmaz). Bu görüntü hata mesajı kırmızıya alındıktan sonra yeniden çekildi; bob o sırada 90.00 bakiyeli, ilan 500.00 |
-| 6 | `06-satin-alma.png` | bob 10.00'lık ilanı alır: "satın alındı: 10.00"; Cüzdan 90.00, hareket "Pazar işlemi −10.00"; Envanterde ikinci Vanguard Helmet; ilan Pazar'dan kalkar |
-| 7 | `07-alice-sonra.png` | alice: Cüzdan 107.00, hareket "Pazar işlemi +7.00" |
-| 8 | `08-admin-topup.png` | admin paneli: oyun ve pazar komisyonu (%30.00), demo bakiye yükleme, kullanıcı listesi ve hesap kapatma |
+| 1 | `01-giris.png` | Giriş yapılmamış ana sayfa: karşılama metni, giriş kartı (kayıt bağlantısıyla) ve herkese açık Katalog (6 oyun) |
+| 2 | `02-alice-once.png` | alice: Cüzdan bakiye 100.00, tek hareket "Demo bakiye yükleme"; boş Kütüphane |
+| 3 | `03-ilan-olusturuldu.png` | alice Vanguard Helmet'i 10.00'a, Wanderer Cloak'ı 500.00'a listelemiş: eşyalar "ilanda", Pazar'da iki ilan komisyon %30.00 (kilitlenen oran) ve "İptal et" düğmesiyle |
+| 4 | `04-bob-once.png` | bob: satın almadan önce Cüzdan 100.00 |
+| 5 | `05-yetersiz-bakiye.png` | bob 500.00'lık ilanı almayı dener: kırmızı kutuda "Yetersiz bakiye." (negatif senaryo, iki ilan da yerinde) |
+| 6 | `06a-satin-alma.png` | bob 10.00'lık ilanı alır: "satın alındı: 10.00"; envanterinde ikinci Vanguard Helmet; 10.00'lık ilan Pazar'dan kalkar |
+| 7 | `06b-bob-sonra.png` | bob: Cüzdan 90.00, en üstte "Pazar işlemi −10.00" |
+| 8 | `07-alice-sonra.png` | alice: Cüzdan 107.00, en üstte "Pazar işlemi +7.00" |
+| 9 | `08-admin-topup.png` | Admin paneli: oyun ve pazar komisyonu (%30.00), demo bakiye yükleme, kullanıcı listesi ve hesap kapatma |
 
+![giriş](screenshots/01-giris.png)
 ![alice önce](screenshots/02-alice-once.png)
 ![ilan oluşturuldu](screenshots/03-ilan-olusturuldu.png)
 ![bob önce](screenshots/04-bob-once.png)
 ![yetersiz bakiye](screenshots/05-yetersiz-bakiye.png)
-![satın alma sonrası](screenshots/06-satin-alma.png)
+![satın alma](screenshots/06a-satin-alma.png)
+![bob sonra](screenshots/06b-bob-sonra.png)
 ![alice sonra](screenshots/07-alice-sonra.png)
+![admin paneli](screenshots/08-admin-topup.png)
 
 **Görüntülerden okunan sonuç (10.00 fiyatlı ilan, %30 pazar komisyonu):** alıcı bob 100.00 → 90.00 (−10.00), satıcı alice 100.00 → 107.00 (+7.00). Fark olan 3.00 platform komisyonudur (10.00 × %30 = 3.00); SYSTEM cüzdanındaki bu bacak ekran görüntülerinde gösterilmedi, aynı tutar `WalletPostingMySqlIntegrationTest` ve `MarketTradeMySqlIntegrationTest` testlerinde SYSTEM cüzdanında doğrulanmıştır. Para korunur: −10.00 + 7.00 + 3.00 = 0.
 

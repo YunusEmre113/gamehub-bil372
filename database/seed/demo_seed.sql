@@ -8,6 +8,9 @@
 --   (yerel demo parolasi README'de belirtilir). SYSTEM hesabinin hash'i hicbir
 --   parolayla eslesmez ve login_enabled = FALSE'tur (D-20).
 
+-- Uygulama DATETIME degerlerini UTC olarak okur; istemcinin yerel saat dilimiyle yazma.
+SET time_zone = '+00:00';
+
 SET @demo_hash = '$2a$10$cckI33esVnSRFXZJhN6vmuNXhgGunTakhqUJxKZcJsGrAp.HE2Lwq';
 SET @no_login_hash = '!SYSTEM-LOGIN-DISABLED';
 SET @demo_topup = 100.00;
