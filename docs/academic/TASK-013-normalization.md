@@ -34,3 +34,11 @@
 ## Sınırlar / doğrulama
 
 Bu analiz DDL ve onaylı iş kurallarının statik incelemesidir; gerçek veri dağılımından veya DB sorgu planından normal form sonucu çıkarılmadı. Şema değiştirilmedi. `game_sessions` için kullanıcı genelinde tek açık oturum, ilanda gerçek sahiplik, üç ledger hareketi ve toplam bakiye uyumu sonraki servis/test görevlerinde doğrulanmalıdır. EER ve dönüşüm açıklaması [TASK-013-eer.md](TASK-013-eer.md) içindedir.
+
+## Düzeltme notu (2026-11-28, son rapor hazırlığı — Yunus incelemesine)
+
+`wallet_entries` için yukarıda "bilinen nonkey FD yok; BCNF" deniyor. `ck_wallet_entries_source` CHECK'i gereği
+`{market_trade_id, game_purchase_id} → entry_type` bağımlılığı her geçerli satır kümesinde sağlanır ve sol taraf süper
+anahtar değildir; NULL değer sayıldığında tablo 3NF'de değildir (2NF). Son rapor (`docs/report/final/rapor.md` §4.3) bu
+yorumu ve `entry_type`'ın özelleştirme ayırıcısı olarak bilinçli saklandığını yazar.
+
