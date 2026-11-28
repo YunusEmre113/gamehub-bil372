@@ -1,65 +1,136 @@
-# GameHub — BİL372 projesi
+# GameHub — BİL372 Veritabanı Sistemleri projesi
 
-Repo, mevcut ara rapor ve 14 tabloluk SQL tasarımını esas alan geliştirme çalışmasıdır; tamamlanmış ürün değildir. Son rapor son teslim: **3 Aralık 2026, 23:59 (Türkiye saati)**. Demo günü kaynaklarda belirtilmiyor. Gerçek görev durumları `docs/tasks.md` içindedir.
+Dijital oyun mağazası ve topluluk pazaryeri: oyun satın alma (sanal cüzdan), kütüphane ve oynama oturumu simülasyonu, tekil eşya envanteri, sabit fiyatlı pazar, yayıncı ve admin panelleri, veritabanı analitiği.
 
-## Nereden başlamalı?
+- **Ekip:** Yunus Emre Biçer (241101009), Murat Can Işık (241101013)
+- **Son rapor:** [docs/report/final/GameHub_Son_Rapor.pdf](docs/report/final/GameHub_Son_Rapor.pdf)
+- **Teslim:** 3 Aralık 2026, 23:59 (Türkiye saati)
+- **Teknoloji:** MySQL 8.0 (InnoDB, 14 tablo) · Java 21 + Spring Boot 3.5.7 + JdbcTemplate · React 19 + Vite 7
 
-1. Bu dosyayı ve `sources/README.md` dosyasını incele; hocanın şartlarında `sources/Proje_Tanımı (1).docx` **asıl yetkili kaynaktır**.
-2. Kod yazan AI önce `AGENTS.md`, sonra atanmış görev satırını `docs/tasks.md` içinden ve gerekli mimari/sözleşme bölümlerini okumalı.
-3. **Önce** `docs/decisions.md` ve `docs/risks-and-open-questions.md` içindeki açık kararları gözden geçir. Onay gerektiren konuyu kesinleştirme.
-4. Başlangıç için `CODEX_START_TR.md` içindeki Türkçe promptu Codex'e ver.
+Kapsam dışı: gerçek oyun çalıştırma/indirme, gerçek ödeme veya para çekme, açık artırma, kullanıcılar arası takas, arkadaş/sohbet, Workshop, loot sistemi.
 
-## Belgeler
+## Klasörler
+
+| Yol | İçerik |
+|---|---|
+| `backend/` | Spring Boot REST API ve testleri |
+| `frontend/` | React arayüzü ve testleri |
+| `database/schema.sql` | 14 tabloluk şema |
+| `database/seed/demo_seed.sql` | Tekrar çalıştırılabilir demo verisi |
+| `database/scripts/` | Sentetik veri üreticisi ve bütünlük denetimi |
+| `database/views/`, `database/security/` | Görünümler; GRANT/REVOKE rolleri ve doğrulama scriptleri |
+| `database/queries/`, `database/benchmarks/` | 5 analitik sorgu ve sonuçları; indeks ölçümleri |
+| `docs/` | Gereksinim, kararlar, API sözleşmesi, görev kayıtları, rapor |
+| `sources/` | Ders rehberi, ara rapor ve başlangıç SQL'i (değiştirilmez) |
+
+## Gereksinimler
+
+JDK 21, Maven 3.9+, Node 24 (npm 11), MySQL 8.0 (`mysql` istemcisi PATH'te), Python 3.12 (yalnız sentetik veri için).
+
+Komutlar proje kök klasöründen çalıştırılır. Örnekler Windows PowerShell içindir. PowerShell `<` yönlendirmesini desteklemediği için SQL dosyaları `source` ile yüklenir.
+
+## 1. Veritabanını kurma (yalnız boş bir ortamda)
+
+> `schema.sql` `gamehub` adlı veritabanını oluşturur ve `USE gamehub` içerir. Bu adda veri tutan bir veritabanınız varsa çalıştırmayın; aşağıdaki "farklı ad" yöntemini kullanın.
+
+```powershell
+mysql -u root -p -e "source database/schema.sql"
+mysql -u root -p gamehub -e "source database/seed/demo_seed.sql"
+```
+
+Farklı bir ad (ör. `gamehub_demo_db`) için şemanın kopyasında adı değiştirin; asıl dosyaya dokunmayın:
+
+```powershell
+(Get-Content database\schema.sql -Raw -Encoding utf8) -replace '\bgamehub\b','gamehub_demo_db' | Set-Content $env:TEMP\schema_copy.sql -Encoding utf8
+mysql -u root -p -e "source $env:TEMP\schema_copy.sql"
+mysql -u root -p gamehub_demo_db -e "source database/seed/demo_seed.sql"
+```
+
+Uygulama için root kullanmayın; yalnız veri işlemi yetkili bir hesap açın (parolayı kendiniz seçin):
+
+```powershell
+mysql -u root -p -e "CREATE USER 'gamehub_app'@'localhost' IDENTIFIED BY '<parola>'; GRANT SELECT,INSERT,UPDATE,DELETE ON gamehub.* TO 'gamehub_app'@'localhost';"
+```
+
+## 2. Uygulamayı çalıştırma
+
+1. terminal (backend):
+
+```powershell
+cd backend
+$env:GAMEHUB_DB_URL="jdbc:mysql://localhost:3306/gamehub"
+$env:GAMEHUB_DB_USER="gamehub_app"
+$env:GAMEHUB_DB_PASSWORD='<parola>'
+$env:GAMEHUB_COOKIE_SECURE="false"
+mvn spring-boot:run
+```
+
+2. terminal (frontend):
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Tarayıcıda `http://localhost:5173`. Vite `/api` isteklerini `8080`'deki backend'e iletir. HTTPS ortamında `GAMEHUB_COOKIE_SECURE=true` yapın.
+
+### Demo hesapları (yalnız yerel kullanım)
+
+| Hesap | Rol |
+|---|---|
+| `alice`, `bob`, `carol`, `dave`, `erin` | oyuncu (başlangıç bakiyesi 100.00, envanterli) |
+| `pixelforge`, `nebulagames` | yayıncı sorumlusu |
+| `admin` | yönetici |
+
+Hepsinin parolası `GameHubDemo!2026`'dır. Gerçek ortamda kullanmayın; repoda yalnız BCrypt özeti vardır. `SYSTEM` teknik hesabı giriş yapamaz.
+
+## 3. Testler
+
+```powershell
+cd backend;  mvn test
+cd ..\frontend;  npm test;  npm run build
+cd ..;  python -m unittest database/scripts/test_generate_data.py
+```
+
+MySQL entegrasyon testleri yalnız `GAMEHUB_DB_URL` **tam olarak `gamehub_task001_test`** veritabanını gösterdiğinde çalışır; aksi hâlde atlanır (birim ve API testleri yine koşar). Bu veritabanını yukarıdaki "farklı ad" yöntemiyle kurun (seed yüklemeden) ve test hesabına yalnız bu şemada `SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES, LOCK TABLES` verin. Örnek değişkenler: `.env.example`. Testleri gerçek veri içeren bir veritabanında çalıştırmayın.
+
+## 4. Sentetik veri, sorgular, view ve roller
+
+Ayrıntı: [database/scripts/README.md](database/scripts/README.md). Üretici yalnız adında `synth` geçen, boş bir veritabanına yükler.
+
+```powershell
+# bir kez: synth_setup_root.sql icindeki CHANGE_ME'yi degistirip root ile calistirin, sonra synth.cnf.example -> synth.cnf
+python database/scripts/generate_data.py --db-config database/scripts/synth.cnf --init-schema --scale 1.0
+$cnf = "--defaults-extra-file=database/scripts/synth.cnf"
+mysql $cnf gamehub_synth -e "source database/views/views.sql"
+mysql $cnf gamehub_synth -e "source database/queries/Q01.sql"            # Q01..Q05
+mysql $cnf gamehub_synth -e "source database/queries/validate_queries.sql"
+python database/benchmarks/run_benchmark.py --db-config database/scripts/synth.cnf
+```
+
+Tam ölçek yaklaşık 1,09 milyon satırdır (ölçülen yükleme süresi 13 dakika). Roller: `database/security/roles_and_grants.sql` (root ile, önce `CHANGE_ME` değiştirilir), doğrulama `verify_app.sql` ve `verify_report.sql`.
+
+Parola içeren dosyaları (`.env`, `synth.cnf`) git'e eklemeyin; değiştirdiğiniz kurulum SQL'lerini commit'lemeyin.
+
+## 5. Raporu yeniden üretme
+
+```powershell
+python docs/report/final/diagrams/make_diagrams.py
+node docs/report/final/build.mjs
+```
+
+Brave, Chrome veya Edge gerekir (farklı konumdaysa `BROWSER_PATH`). Rapor metni `docs/report/final/rapor.md` dosyasındadır.
+
+## Proje kayıtları
 
 | Yol | İşlev |
 |---|---|
-| `AGENTS.md` | Codex çalışma, izin, Git, test, progress talimatları |
-| `CODEX_START_TR.md` | İlk Codex oturumu için Türkçe prompt |
-| `docs/requirements.md` | Hoca şartları → görev/kanıt eşlemesi |
-| `docs/decisions.md` | Onaylı teknik ve iş kararları |
-| `docs/architecture.md` | Katmanlar, modüller, veri/transaction ilkeleri |
-| `docs/interfaces.md` | APPROVED v1 API/DTO ve servis sözleşmesi |
-| `docs/database-review.md` | Mevcut 14 tablonun değerlendirilmesi ve doğrulama noktaları |
-| `docs/data-and-performance.md` | Sentetik veri, analitik SQL, benchmark planı |
-| `docs/testing-and-security.md` | Test matrisi, auth, MySQL GRANT/REVOKE |
-| `docs/tasks.md` | Görev ID'leri, bağımlılıklar, bitiş koşulları ve durumlar |
-| `docs/plans/` | Aşama bazlı uygulanabilir iş planları |
-| `docs/progress/` | Task bazlı kısa kanıt/kayıt şablonu |
-| `docs/delivery.md` | Son rapor, demo ve teslim kontrol listesi |
-| `database/schema.sql` | **Orijinal SQL'in değiştirilmemiş başlangıç kopyası** |
-| `sources/` | Yüklenen üç dosyanın orijinalleri + kaynak manifestosu |
+| `docs/requirements.md` | Ders şartları ve kanıt eşlemesi |
+| `docs/decisions.md` | Teknik ve iş kararları |
+| `docs/interfaces.md` | REST API ve DTO sözleşmesi |
+| `docs/tasks.md`, `docs/progress/` | Görev durumları ve kanıtları |
+| `docs/delivery.md` | Teslim kontrol listesi |
+| `AGENTS.md`, `CODEX_START_TR.md` | Geliştirme sırasında kullanılan yardımcı araç talimatları |
 
-## Onay, gerçek durum ve risk ayrımı
-
-- **ONAYLI:** `docs/decisions.md` kararları ve `docs/interfaces.md` v1 sözleşmesi.
-- **YAPILDI:** İskelet build/smoke, izole MySQL şema kontrolleri ve TASK-013 dijital EER/normalizasyon belgeleri; gerçek kanıtlar ilgili progress kayıtlarında.
-- **DOĞRULANMADI:** Uçtan uca çalışan ürün, finansal eşzamanlılık/performans sonuçları ve son rapor. Her görev kendi test durumunu bildirir.
-
-## Kapsam
-
-Oyun mağazası, sanal bakiye ile oyun lisansı, oynama oturumu simülasyonu, envanter, sabit fiyatlı pazaryeri, yayıncı/admin fonksiyonları ve DB analitiği. Kapsam dışı: gerçek oyun çalıştırma/indirme, gerçek ödeme/para çekme, açık artırma, kullanıcılar arası takas, arkadaş/sohbet, Workshop, loot sistemi.
-
-Ekip: iki üye. İlk görev liderleri `docs/tasks.md` içinde; hoca eşit katkı ve tüm aşamalara katılım istiyor. Git varsayılanı `main → feature/* → PR → main`, ayrı `dev` yok.
-
-## Yerel geliştirme başlangıcı
-
-### TASK-002 iskelet komutları
-
-- Java 21 ve Maven 3.9+: `cd backend` ardından `mvn test` veya `mvn spring-boot:run`.
-- Node 24 ve npm 11: `cd frontend`, `npm ci`, `npm test`, `npm run build`, `npm run dev`.
-- Backend çalıştırmadan önce `.env.example` içindeki **yer tutucu** değerleri gerçek izole geliştirme veritabanına göre ortam değişkeni olarak tanımlayın. Dosyayı olduğu gibi kullanmayın; kaynak şemasını otomatik yükleme kapalıdır.
-- HTTPS ortamında `GAMEHUB_COOKIE_SECURE=true` ayarlayın; yerel HTTP geliştirmede `false` kullanılabilir. Session cookie `HttpOnly` ve `SameSite=Lax` olarak ayarlanır.
-- TASK-004 auth API'si geliştirme aşamasındadır; frontend ekranı hâlâ ortam smoke kontrolüdür.
-
-Başlangıç arşivinde uygulama kodu yoktu; `TASK-002` ile minimum `backend/` ve `frontend/` iskeleti eklendi. `database/schema.sql` orijinal olarak `gamehub` veritabanını oluşturur ve `USE gamehub` içerir; **test veritabanında doğrudan çalıştırma, yanlış DB'yi değiştirebilir.** Geliştirme/test ortamı netleştirilmeden veya kullanıcı onayı olmadan mevcut DB'ye şema yüklenmemelidir. `docs/plans/01-foundation.md` güvenli başlangıç sırasını tarif eder.
-
-### TASK-005 demo seed
-
-`database/seed/demo_seed.sql` idempotent ve yıkıcı olmayan demo verisini yükler (SYSTEM, admin, 5 oyuncu, 2 yayıncı + wallet'lar, türler, oyunlar, eşya tipleri, tekil envanter kopyaları, oyunculara 100.00 DEMO_TOPUP). Dosya `USE` içermez; hedef veritabanını siz seçersiniz ve tekrar çalıştırmak satır sayısını değiştirmez:
-
-`mysql -u <kullanıcı> -p <hedef_veritabanı> < database/seed/demo_seed.sql`
-
-- **Yalnız yerel demo parolası:** tüm demo hesapların (`admin`, `alice`, `bob`, `carol`, `dave`, `erin`, `pixelforge`, `nebulagames`) parolası `GameHubDemo!2026`'dır. Gerçek ortamda kullanmayın. Repoda yalnız BCrypt hash'i vardır.
-- `SYSTEM` hesabı giriş yapamaz (`login_enabled=FALSE`); komisyon wallet'ı olarak kullanılır (D-20).
-
-Benchmark henüz yoktur. İzole MySQL şema kontrolü ve çalıştırılan testler `docs/progress/` içinde kayıtlıdır.
+Geliştirme akışı: `main → feature/* → PR → main`.
