@@ -33,7 +33,7 @@
 | TASK-017 | Index/EXPLAIN ANALYZE karşılaştırmaları (Murat) | TASK-015, TASK-016 | paired plans + gerçek tekrar ölçümleri, metodoloji + indeks değerlendirmesi | DONE ([ilerleme](progress/TASK-017.md), [PR #17](https://github.com/YunusEmre113/gamehub-bil372/pull/17), [rapor](academic/TASK-017-index-benchmark.md)) |
 | TASK-018 | Uçtan uca entegrasyon, concurrency ve demo smoke (ortak) | TASK-008, TASK-009, TASK-011, TASK-012, TASK-014 | P0 test matrisi, API/frontend ve temiz kurulum, açık hatalar net | DONE (Murat payı: [ilerleme](progress/TASK-018-murat.md); Yunus payı: [ilerleme](progress/TASK-018-yunus.md)) |
 | TASK-019 | Son rapor: DB tasarımı, yöntem, sonuçlar, ekranlar, kaynaklar (ortak) | TASK-013, TASK-014, TASK-016, TASK-017, TASK-018 | Rehber son rapor başlıkları eksiksiz; gerçek gözlem ve referanslar | IN_PROGRESS (tam rapor yazıldı, Yunus incelemesi bekliyor: [PDF](report/final/GameHub_Son_Rapor.pdf), [kaynak](report/final/rapor.md), [ilerleme](progress/TASK-019.md)) |
-| TASK-020 | Release/demonstration/teslim doğrulaması (ortak) | TASK-018, TASK-019 | elektronik kopyalar, demo senaryoları, README kurulum, tarih/teslim kontrolü | TODO |
+| TASK-020 | Release/demonstration/teslim doğrulaması (ortak) | TASK-018, TASK-019 | elektronik kopyalar, demo senaryoları, README kurulum, tarih/teslim kontrolü | IN_PROGRESS (README, secret taraması, teslim listesi hazır; ortak prova ve teslim bekliyor: [ilerleme](progress/TASK-020.md)) |
 
 ## Gerçekçi paralellik
 

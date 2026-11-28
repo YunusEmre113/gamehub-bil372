@@ -4,16 +4,18 @@
 
 ## Son rapor iskeleti (resmi rehberin sırasını koru)
 
-- [ ] 1. Gerçek dünya probleminin tanımı (GameHub miniworld; kapsam/aktörler).
-- [ ] 2. Gereksinim analizi (fonksiyonel, iş kuralları, kapsam dışı).
-- [ ] 3. Kavramsal tasarım: EER diyagramları, varlıklar, ilişkiler, cardinality/participation.
-- [ ] 4. Mantıksal tasarım: ilişkisel şema, PK/FK, 1NF–BCNF ve işlevsel bağımlılıklar.
-- [ ] 5. Tasarım uyarlaması: yazılım/donanım/DBMS ortamı ve JDBC katmanları; CREATE TABLE ve constraint açıklaması.
-- [ ] 5. altı: view'lar, GRANT/REVOKE, seed/bulk veri yükleme ve gerçek satır sayısı.
-- [ ] 5. altı: indeksler, en az 5 advanced SQL, sorgu maliyetleri, EXPLAIN/EXPLAIN ANALYZE kıyasları.
-- [ ] 6. Uygulama program tanıtımı ve örnek kullanım: rol, ekran, login, satın alma, market transferi, wallet ve session demo.
-- [ ] 7. Sonuç: başarılar, kısıtlar, doğrulanmış bulgular.
-- [ ] 8. Referanslar: ders rehberi, gerekirse teknoloji dokümanları ve kullanılan dış kaynaklar.
+Metin: [report/final/rapor.md](report/final/rapor.md), PDF: [report/final/GameHub_Son_Rapor.pdf](report/final/GameHub_Son_Rapor.pdf). İşaretli = bölüm yazıldı; **ekip incelemesi ayrıca gerekli** (PR #23).
+
+- [x] 1. Gerçek dünya probleminin tanımı.
+- [x] 2. Gereksinim analizi.
+- [x] 3. Kavramsal tasarım (EER diyagramları).
+- [x] 4. Mantıksal tasarım ve normalizasyon.
+- [x] 5. Uyarlama: ortam, JDBC katmanları, tablolar ve kısıtlar.
+- [x] 5. altı: view, GRANT/REVOKE, seed/bulk veri ve satır sayıları.
+- [x] 5. altı: indeksler, 5 analitik SQL, maliyet ve EXPLAIN ANALYZE karşılaştırması.
+- [x] 6. Uygulama tanıtımı ve örnek kullanım.
+- [x] 7. Sonuç.
+- [x] 8. Referanslar.
 
 ## Demo senaryoları (öneri)
 
@@ -25,16 +27,29 @@
 6. Publisher ve admin yetkileri; normal user admin endpoint'ine erişemez.
 7. En az 250.000 sentetik ana işlem verisini sayım göster; en az 5 analitik SQL; indeksli/indekssiz `EXPLAIN ANALYZE` karşılaştırması; MySQL rol/grant test örneği.
 
-## Elektronik teslim paketi kontrolü
+## Elektronik teslim paketi kontrolü (2026-11-28)
 
-- [ ] Çalışan `backend/` ve `frontend/` kaynakları + bağımlılık tanımları.
-- [ ] `database/schema.sql`, yalnız onaylı migration'lar, seed script, bulk generator, analitik SQL ve plan ölçüm sonuçları.
-- [ ] EER görseli/şema, normalizasyon ve son rapor PDF/DOCX (hocanın teslim biçimine göre).
-- [ ] README: önkoşullar, güvenli DB kurulumu, güvenlik örnekleri, test komutları, demo hesap yöntemleri.
-- [ ] Test raporu: gerçek PASSED/FAILED/NOT_RUN, concurrency ve rollback kanıtı, açık sorunlar.
-- [ ] Uygulama demo senaryosu uçtan uca denendi.
-- [ ] Secret'lar ve büyük dump'lar Git'te yok; boş ortamdan kurulabilirlik denendi.
-- [ ] Ekip katkısı ve belge/uygulama aşamaları dengeli ve doğru temsil edildi.
-- [ ] Teslim platformu, son dakika ve demo günü doğrulandı; 3 Aralık 23:59'u geçmedi.
+- [x] Çalışan `backend/` ve `frontend/` kaynakları + bağımlılık tanımları (temiz klonda derlendi ve test edildi).
+- [x] Şema, seed, bulk üretici, analitik SQL ve plan ölçüm sonuçları.
+- [x] EER/şema görselleri, normalizasyon ve son rapor PDF. DOCX üretilmedi (istenirse eklenir).
+- [x] README: önkoşullar, güvenli DB kurulumu, çalıştırma, test, demo hesapları.
+- [x] Test sonuçları (PASSED/NOT_RUN), eşzamanlılık ve rollback kanıtları, açık sorunlar.
+- [ ] Uygulama demo senaryosu teslim öncesi ekipçe bir kez prova edildi. (27 Kasım tarayıcı E2E: `progress/TASK-018-yunus.md`; ortak prova yapılmadı.)
+- [x] Güncel dosyalarda secret ve büyük dump yok. **Git geçmişinde** bir yerel DB parolası bulunuyor (OPEN-12): parola değiştirilmeli; teslim `.git` olmadan paketlenmeli.
+- [x] Boş ortamdan kurulabilirlik: boş şemaya `schema.sql` + seed iki kez (`progress/TASK-018-murat.md`); temiz klonda build/test (`progress/TASK-020.md`).
+- [ ] Ekip katkısı ve belge/uygulama aşamaları dengeli ve doğru temsil edildi. (Ekip teyidi gerekli; D-23.)
+- [ ] Teslim platformu, dosya biçimi, demo günü ve yapay zekâ kullanımını belirtme kuralı doğrulandı.
+- [ ] 3 Aralık 23:59'dan önce teslim edildi.
 
-**Bu dosya bir kontrol listesidir, tamamlanmış kanıt değildir.** Uygulamanın ve raporun bitmiş olduğuna ilişkin işaretler, gerçekten tamamlanıp gözlemlenmeden işaretlenmemelidir.
+## Teslim arşivini üretme
+
+Rapor ve tüm PR'lar `main`'e girdikten sonra, proje kökünde:
+
+```powershell
+git checkout main; git pull
+git archive --format=zip -o ..\GameHub_teslim.zip main
+```
+
+`git archive` yalnız git'te izlenen dosyaları alır: `.git` geçmişi, `.env`, `synth.cnf`, `node_modules/` ve `target/` pakete girmez. **Klasörü elle zipleme.** Raporu ayrıca tek PDF olarak yükleyin.
+
+**Bu dosya bir kontrol listesidir.** İşaretsiz maddeler gerçekten yapılıp gözlenmeden işaretlenmemelidir.
