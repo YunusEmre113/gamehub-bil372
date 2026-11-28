@@ -1,0 +1,117 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1060 720' width='1060' height='720'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<polyline points='190,80 310,175' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='430,80 310,175' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='310,175 310,225' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='310,235 310,292' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='310,292 310,340' fill='none' stroke='#333' stroke-width='5'/>
+<polyline points='310,292 310,340' fill='none' stroke='#fff' stroke-width='2'/>
+<polyline points='310,340 485,340' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='485,340 660,340' fill='none' stroke='#333' stroke-width='5'/>
+<polyline points='485,340 660,340' fill='none' stroke='#fff' stroke-width='2'/>
+<polyline points='660,340 660,440' fill='none' stroke='#333' stroke-width='5'/>
+<polyline points='660,340 660,440' fill='none' stroke='#fff' stroke-width='2'/>
+<polyline points='660,440 330,535' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='660,440 660,535' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='660,440 940,535' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='330,535 330,600' fill='none' stroke='#333' stroke-width='5'/>
+<polyline points='330,535 330,600' fill='none' stroke='#fff' stroke-width='2'/>
+<polyline points='330,600 330,665' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='660,535 660,600' fill='none' stroke='#333' stroke-width='5'/>
+<polyline points='660,535 660,600' fill='none' stroke='#fff' stroke-width='2'/>
+<polyline points='660,600 660,665' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='940,535 940,600' fill='none' stroke='#333' stroke-width='5'/>
+<polyline points='940,535 940,600' fill='none' stroke='#fff' stroke-width='2'/>
+<polyline points='940,600 940,665' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='310,340 150,310' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='310,340 150,370' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='660,340 580,250' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='660,340 690,225' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='660,340 800,260' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='660,340 845,320' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='900,100 800,40' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='900,100 940,35' fill='none' stroke='#333' stroke-width='1.3'/>
+<polyline points='900,100 1000,160' fill='none' stroke='#333' stroke-width='1.3'/>
+<path d='M -7 -6 L 0 -6 A 6 6 0 0 1 0 6 L -7 6' fill='none' stroke='#111' stroke-width='1.4' transform='translate(310,204) rotate(90)'/>
+<path d='M -7 -6 L 0 -6 A 6 6 0 0 1 0 6 L -7 6' fill='none' stroke='#111' stroke-width='1.4' transform='translate(520,478) rotate(150)'/>
+<path d='M -7 -6 L 0 -6 A 6 6 0 0 1 0 6 L -7 6' fill='none' stroke='#111' stroke-width='1.4' transform='translate(660,488) rotate(90)'/>
+<path d='M -7 -6 L 0 -6 A 6 6 0 0 1 0 6 L -7 6' fill='none' stroke='#111' stroke-width='1.4' transform='translate(777,478) rotate(30)'/>
+<circle cx='324' cy='262' r='9' fill='#ffffff'/>
+<text x='324' y='266.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >1</text>
+<circle cx='324' cy='316' r='9' fill='#ffffff'/>
+<text x='324' y='320.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >1</text>
+<circle cx='405' cy='328' r='9' fill='#ffffff'/>
+<text x='405' y='332.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >1</text>
+<circle cx='562' cy='328' r='9' fill='#ffffff'/>
+<text x='562' y='332.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >N</text>
+<circle cx='344' cy='567' r='9' fill='#ffffff'/>
+<text x='344' y='571.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >N</text>
+<circle cx='344' cy='636' r='9' fill='#ffffff'/>
+<text x='344' y='640.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >1</text>
+<circle cx='674' cy='567' r='9' fill='#ffffff'/>
+<text x='674' y='571.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >N</text>
+<circle cx='674' cy='636' r='9' fill='#ffffff'/>
+<text x='674' y='640.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >1</text>
+<circle cx='954' cy='567' r='9' fill='#ffffff'/>
+<text x='954' y='571.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >N</text>
+<circle cx='954' cy='636' r='9' fill='#ffffff'/>
+<text x='954' y='640.5' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >1</text>
+<polygon points='310,271.0 362.0,292 310,313.0 258.0,292' fill='#fff4d6' stroke='#92600a' stroke-width='1.4'/>
+<text x='310' y='296' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >CÜZDANI</text>
+<polygon points='485,314.0 543.0,340 485,366.0 427.0,340' fill='#fff4d6' stroke='#92600a' stroke-width='1.4'/>
+<text x='485' y='344' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >HAREKETİ</text>
+<polygon points='330,582.0 380.0,600 330,618.0 280.0,600' fill='#fff4d6' stroke='#92600a' stroke-width='1.4'/>
+<text x='330' y='604' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >KAYNAK</text>
+<polygon points='660,582.0 710.0,600 660,618.0 610.0,600' fill='#fff4d6' stroke='#92600a' stroke-width='1.4'/>
+<text x='660' y='604' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >KAYNAK</text>
+<polygon points='940,582.0 994.0,600 940,618.0 886.0,600' fill='#fff4d6' stroke='#92600a' stroke-width='1.4'/>
+<text x='940' y='604' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >YÜKLEYEN</text>
+<ellipse cx='150' cy='310' rx='37.7' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='150' y='314' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' text-decoration='underline'>wallet_id</text>
+<ellipse cx='150' cy='370' rx='35.0' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='150' y='374' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >balance</text>
+<ellipse cx='580' cy='250' rx='35.0' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='580' y='254' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' text-decoration='underline'>entry_id</text>
+<ellipse cx='690' cy='225' rx='41.0' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='690' y='229' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >entry_type</text>
+<ellipse cx='800' cy='260' rx='47.599999999999994' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='800' y='264' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >amount_delta</text>
+<ellipse cx='845' cy='320' rx='41.0' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='845' y='324' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >created_at</text>
+<circle cx='310' cy='175' r='16' fill='#fde2e2' stroke='#991b1b' stroke-width='1.5'/>
+<text x='310' y='180' font-family='Segoe UI, Arial, sans-serif' font-size='14' font-weight='bold' text-anchor='middle' fill='#111' >U</text>
+<circle cx='660' cy='440' r='16' fill='#fde2e2' stroke='#991b1b' stroke-width='1.5'/>
+<text x='660' y='445' font-family='Segoe UI, Arial, sans-serif' font-size='14' font-weight='bold' text-anchor='middle' fill='#111' >d</text>
+<rect x='115.0' y='58.0' width='150' height='44' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='190' y='85' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >KULLANICI</text>
+<rect x='355.0' y='58.0' width='150' height='44' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='430' y='85' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >YAYINCI</text>
+<rect x='235.0' y='217.0' width='150' height='36' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='310' y='240' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >CÜZDAN SAHİBİ</text>
+<rect x='235.0' y='318.0' width='150' height='44' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='310' y='345' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >CÜZDAN</text>
+<rect x='575.0' y='318.0' width='170' height='44' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='660' y='345' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >CÜZDAN HAREKETİ</text>
+<rect x='240.0' y='517.0' width='180' height='36' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='330' y='540' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >OYUN ALIMI HAREKETİ</text>
+<rect x='580.0' y='517.0' width='160' height='36' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='660' y='540' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >PAZAR HAREKETİ</text>
+<rect x='865.0' y='517.0' width='150' height='36' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='940' y='540' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >DEMO YÜKLEME</text>
+<rect x='260.0' y='647.0' width='140' height='36' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='330' y='670' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >SATIN ALMA</text>
+<rect x='590.0' y='647.0' width='140' height='36' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='660' y='670' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >PAZAR SATIŞI</text>
+<rect x='855.0' y='647.0' width='170' height='36' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='940' y='670' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >KULLANICI (admin)</text>
+<ellipse cx='800' cy='40' rx='44.3' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='800' y='44' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' text-decoration='underline'>setting_key</text>
+<ellipse cx='940' cy='35' rx='50.9' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='940' y='39' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >setting_value</text>
+<ellipse cx='1000' cy='160' rx='41.0' ry='14' fill='#ffffff' stroke='#444' stroke-width='1.1'/>
+<text x='1000' y='164' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >updated_at</text>
+<rect x='820.0' y='78.0' width='160' height='44' fill='#e8eefc' stroke='#1f3a8a' stroke-width='1.6'/>
+<text x='900' y='105' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#111' >PLATFORM AYARI</text>
+<text x='900' y='195' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='middle' fill='#111' >(bağımsız; ilişkisi yoktur)</text>
+<text x='20' y='710' font-family='Segoe UI, Arial, sans-serif' font-size='11' font-weight='normal' text-anchor='start' fill='#111' >U = kategori (birleşim): cüzdan sahibi ya kullanıcı ya yayıncıdır. d = ayrık (disjoint); çift çizgi = tam özelleştirme.</text>
+</svg>

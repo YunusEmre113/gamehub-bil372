@@ -49,3 +49,6 @@ database/scripts/synth.cnf
 # Python caches
 __pycache__/
 *.pyc
+
+# Rapor derlemesinin ara ciktisi (docs/report/final/build.mjs)
+docs/report/final/rapor.html
