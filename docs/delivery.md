@@ -35,7 +35,7 @@ Metin: [report/final/rapor.md](report/final/rapor.md), PDF: [report/final/GameHu
 - [x] README: önkoşullar, güvenli DB kurulumu, çalıştırma, test, demo hesapları.
 - [x] Test sonuçları (PASSED/NOT_RUN), eşzamanlılık ve rollback kanıtları, açık sorunlar.
 - [ ] Uygulama demo senaryosu teslim öncesi ekipçe bir kez prova edildi. (27 Kasım tarayıcı E2E: `progress/TASK-018-yunus.md`; ortak prova yapılmadı.)
-- [x] Güncel dosyalarda secret ve büyük dump yok. **Git geçmişinde** bir yerel DB parolası bulunuyor (OPEN-12): parola değiştirilmeli; teslim `.git` olmadan paketlenmeli.
+- [x] Güncel dosyalarda secret ve büyük dump yok. Git geçmişindeki deneme amaçlı yerel DB parolası kabul edilen risktir (OPEN-12); teslim yine `.git` olmadan paketlenir.
 - [x] Boş ortamdan kurulabilirlik: boş şemaya `schema.sql` + seed iki kez (`progress/TASK-018-murat.md`); temiz klonda build/test (`progress/TASK-020.md`).
 - [ ] Ekip katkısı ve belge/uygulama aşamaları dengeli ve doğru temsil edildi. (Ekip teyidi gerekli; D-23.)
 - [ ] Teslim platformu, dosya biçimi, demo günü ve yapay zekâ kullanımını belirtme kuralı doğrulandı.

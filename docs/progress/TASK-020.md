@@ -28,9 +28,9 @@
 
 ## Veri/şema ve güvenlik etkisi
 
-Kod, şema ve veri değişmedi. Güvenlik bulgusu: OPEN-12 (parola değiştirme kullanıcı eylemi; geçmiş yeniden yazılmadı).
+Kod, şema ve veri değişmedi. Güvenlik bulgusu: OPEN-12 — Murat teyidiyle (deneme amaçlı parola, yalnız yerel DB, özel repo) 2026-11-28'de kabul edilip kapatıldı.
 
 ## Açık noktalar
 
-- OPEN-10 (demo günü), OPEN-12, teslim biçimi ve yapay zekâ beyan kuralı teyit edilmeli.
+- OPEN-10 (demo günü), teslim biçimi ve yapay zekâ beyan kuralı teyit edilmeli.
 - `docs/requirements.md` durum sütunu güncel değil; kanıtlar progress dosyalarında ve rapordadır.
