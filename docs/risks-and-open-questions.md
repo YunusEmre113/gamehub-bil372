@@ -15,6 +15,7 @@ Her madde uygulamaya başlamadan önce gerçekte gerekli olup olmadığına gör
 | OPEN-09 | Repo URL, ekip görevlendirmesi, gerçek laptop altyapısı | Codex ilk Git/test işi bloklanabilir | Repo kuruldu, TASK-002 build kanıtı var, başlangıç liderleri D-19; Murat'ın repo daveti henüz kabul edilmedi. | RESOLVED (erişim takibi açık) 2026-11-19 |
 | OPEN-10 | Öğretim elemanının demo günü ayrı belirtilmemiş | Planlama / teslim | TASK-020 ile teyit et | OPEN |
 | OPEN-11 | Raporun 1NF–BCNF analizi, views, GRANT/REVOKE ve performans kanıtı yok | Dersten eksik teslim | TASK-013..019 akademik iş akışını erkenden sürdür | OPEN |
+| OPEN-12 | `database/scripts/synth_setup_root.sql` dosyasının eski bir commit sürümünde yerel DB hesabının parolası var (güncel sürüm `CHANGE_ME`). | Murat teyidi: deneme amaçlı (dummy) parola, yalnız yerel veritabanı, repo özel. | Risk yok; parola değişimi ve geçmiş yeniden yazımı yapılmayacak. | RESOLVED (kabul edildi) 2026-11-28 |
 
 ## Öncelikli teknik risk mitigasyonları
 
