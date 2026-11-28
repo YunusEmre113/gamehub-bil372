@@ -1,5 +1,7 @@
 # Son rapor — Murat bölümleri (TASK-019)
 
+> **Yerine geçti:** bu parça metin artık [final/rapor.md](final/rapor.md) içindeki tam rapora işlendi (2026-11-28). Teslim metni oradadır.
+
 Bu dosya son raporun **§5 alt bölümleri** (view'lar, GRANT/REVOKE, seed/bulk veri, indeksler ve EXPLAIN ANALYZE) ile **§6'daki envanter / pazar / wallet demo anlatımı** için kaynak metindir. Her sayı ve çıktı repodaki gerçek bir kanıt dosyasından alınmıştır (dosya yolu ilgili yerde). Ölçülmeyen veya çalıştırılmayan hiçbir şey sonuç olarak yazılmadı. Pay bölüşümü: D-22. Kapsam dışı (Yunus): EER, mantıksal şema/BCNF, analitik sorgu metinleri, katalog/satın alma/kütüphane anlatımı.
 
 ---
@@ -68,9 +70,9 @@ Sınırlama: roller yalnız izole `gamehub_synth` şemasında kuruldu; uygulaman
 | **wallet_entries** | **472.469** |
 | platform_settings | 2 |
 
-R-12 hacim denetimi: `game_sessions` ≥ 250.000 OK, `wallet_entries` ≥ 250.000 OK, 350k hedefi OK. Yükleme süreleri: `game_sessions` 28,7 sn, `wallet_entries` 715,2 sn (5 ikincil indeks ve 4 FK nedeniyle en yavaş tablo).
+R-12 hacim denetimi: `game_sessions` ≥ 250.000 OK, `wallet_entries` ≥ 250.000 OK, 350k hedefi OK. Yükleme süreleri: `game_sessions` 28,7 sn, `wallet_entries` 715,2 sn (en yavaş tablo; 6 ikincil indeks ve 4 FK taşır, sürenin nedeni ayrıca ölçülmedi).
 
-**Bütünlük denetimi** (`database/scripts/audit_data.sql`): 28 ihlal sayımının **tamamı 0**; örnekler: `price_paid = commission + payout` ihlali 0, komisyon yuvarlama ihlali 0, negatif bakiye 0, bakiye ≠ ledger toplamı 0, 3 bacaklı ve sıfır toplamlı olmayan ledger 0, aktif ilan satıcısı ≠ sahip 0, tek eşyaya birden çok aktif ilan 0. Ayrıca 10 negatif kısıt denemesi (UNIQUE 1062, CHECK 3819, FK 1452) reddedildi. Sonuçlar tekrar üretilebilir: aynı seed ve ölçek aynı digest'i verir (`09db61d2…c563f56`).
+**Bütünlük denetimi** (`database/scripts/audit_data.sql`): 33 ihlal sayımının **tamamı 0**; örnekler: `price_paid = commission + payout` ihlali 0, komisyon yuvarlama ihlali 0, negatif bakiye 0, bakiye ≠ ledger toplamı 0, 3 bacaklı ve sıfır toplamlı olmayan ledger 0, aktif ilan satıcısı ≠ sahip 0, tek eşyaya birden çok aktif ilan 0. Ayrıca 10 negatif kısıt denemesi (UNIQUE 1062, CHECK 3819, FK 1452) reddedildi. Sonuçlar tekrar üretilebilir: aynı seed ve ölçek aynı digest'i verir (`09db61d2…c563f56`).
 
 ## 5.E İndeksler ve EXPLAIN ANALYZE kıyasları (R-14)
 
@@ -80,13 +82,13 @@ Tam metodoloji ve yorum: `docs/academic/TASK-017-index-benchmark.md`; ham veri `
 
 | Sorgu | A: varsayılan (ms) | B: indeks yok sayıldı (ms) | Gözlem |
 |---|---|---|---|
-| Q01 | 1221 | 2229 | indeks ~1,8× hızlı (index lookup → tam tarama + hash join) |
+| Q01 | 1221 | 2229 | indeks ~1,8× hızlı (index lookup → tam tarama + satır başına PK araması) |
 | Q02 | 10527 | 11539 | indeks ~%10 hızlı; yalnız `owners` CTE'sine uygulandı, süreyi 350k oturum taraması domine ediyor |
-| Q03 | 2387 | 1721 | **indeks daha yavaş**: ~114k tek tek indeks araması hash join'den yavaş |
+| Q03 | 2387 | 1721 | **indeks daha yavaş**: varsayılan planın birleştirme sırası 60k kopya ve 54k ilanı dolaşıyor |
 | Q04 | 4785 | 4727 | fark yok; plan `wallet_entries` tam taramasında kalıyor, mevcut indeks kullanılmıyor |
 | Q05 | 1163 | 2161 | indeks ~1,9× hızlı |
 
-**Dürüst sonuç:** İndeks her zaman kazandırmadı. Bir tablonun neredeyse tamamını okuyan sorgularda (Q03) satır başına indeks araması hash join'den yavaş çıktı. Q04 için yeni bir indeks denenmedi (`CREATE INDEX` DDL'i onay gerektirir), bu yüzden ona dair bir kazanç iddia edilmiyor. Süreler `EXPLAIN ANALYZE` enstrümantasyonunu içerir; oranlar geçerlidir, mutlak değerler düz çalıştırmadan yüksek olabilir. Soğuk cache (sunucu yeniden başlatma) ölçülmedi.
+**Dürüst sonuç:** İndeks her zaman kazandırmadı. Bir tablonun neredeyse tamamını okuyan sorgularda (Q03) optimizer'ın seçtiği birleştirme sırası, satış tablosundan başlayan sıradan yavaş çıktı. Q04 için yeni bir indeks denenmedi (`CREATE INDEX` DDL'i onay gerektirir), bu yüzden ona dair bir kazanç iddia edilmiyor. Süreler `EXPLAIN ANALYZE` enstrümantasyonunu içerir; oranlar geçerlidir, mutlak değerler düz çalıştırmadan yüksek olabilir. Soğuk cache (sunucu yeniden başlatma) ölçülmedi.
 
 ## 6.A Envanter, pazar ve wallet demo anlatımı
 
