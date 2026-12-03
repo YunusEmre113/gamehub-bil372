@@ -24,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * TASK-006 on the isolated MySQL schema. Every test runs in one rolled-back transaction and builds
+ * Runs on the isolated MySQL schema. Every test runs in one rolled-back transaction and builds
  * its own users/wallets, so nothing remains afterwards.
  */
 @SpringBootTest

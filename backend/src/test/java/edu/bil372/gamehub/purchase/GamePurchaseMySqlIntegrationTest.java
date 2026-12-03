@@ -34,7 +34,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * TASK-008 on the isolated MySQL schema. Purchases must really commit and the race tests need several
+ * Runs on the isolated MySQL schema. Purchases must really commit and the race tests need several
  * connections, so each test builds a committed fixture and deletes it in a finally block. The SYSTEM wallet
  * is replaced by a throwaway user's wallet and the game rate is fixed by a spy, so seeded accounts and
  * platform_settings are never touched.
@@ -183,7 +183,7 @@ class GamePurchaseMySqlIntegrationTest {
 
             var receipt = service.purchase(f.buyer(), f.game());
 
-            // OPEN-02 example: 19.99 × 30% → commission 6.00, payout 13.99
+            // Example: 19.99 × 30% → commission 6.00, payout 13.99
             assertEquals(String.valueOf(f.game()), receipt.gameId());
             assertEquals("19.99", receipt.pricePaid());
             assertEquals("30.00", receipt.commissionRate());
@@ -209,7 +209,7 @@ class GamePurchaseMySqlIntegrationTest {
         }
     }
 
-    /** FIN-10 (game side): a rate change applies to new purchases only; stored snapshots never move. */
+    /** A rate change applies to new purchases only; stored snapshots never move. */
     @Test
     void rateChangeAffectsOnlyLaterPurchases() {
         Fixture f = fixture("10.00", "ACTIVE");

@@ -23,7 +23,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.transaction.annotation.Transactional;
 
-/** TASK-012 publisher functions on the isolated MySQL schema; every test is rolled back. */
+/** Publisher functions on the isolated MySQL schema; every test is rolled back. */
 @SpringBootTest
 @Transactional
 @EnabledIfEnvironmentVariable(named = "GAMEHUB_DB_URL",

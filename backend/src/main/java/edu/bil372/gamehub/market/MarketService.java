@@ -13,7 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Inventory view and fixed-price listing create/cancel. Lock order (D-17): item, then listing. */
+/** Inventory view and fixed-price listing create/cancel. Lock order: item, then listing. */
 @Service
 public class MarketService {
     public record InventoryItem(String inventoryItemId, String itemTypeId, String gameId, String name,
@@ -76,7 +76,7 @@ public class MarketService {
         }
     }
 
-    /** Strict two-decimal money string, 0.01-9999999999.99 (docs/interfaces.md section 2). */
+    /** Strict two-decimal money string, 0.01-9999999999.99 (docs/api.md section 2). */
     public static BigDecimal parsePrice(Object raw) {
         if (!(raw instanceof String text) || !PRICE.matcher(text).matches()) {
             throw invalid("price", "Fiyat iki ondalıklı metin olmalı (ör. \"19.99\").");

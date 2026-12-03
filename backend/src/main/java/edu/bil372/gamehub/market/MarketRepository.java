@@ -57,7 +57,7 @@ public class MarketRepository {
                 Long.class, ownerId);
     }
 
-    /** Lock order step 1 (D-17): the inventory item row. Returns its owner. */
+    /** Lock order step 1: the inventory item row. Returns its owner. */
     public Optional<Long> lockItemOwner(long inventoryItemId) {
         return jdbc.query("SELECT owner_user_id FROM inventory_items WHERE inventory_item_id = ? FOR UPDATE",
                 (rs, rowNum) -> rs.getLong("owner_user_id"), inventoryItemId).stream().findFirst();

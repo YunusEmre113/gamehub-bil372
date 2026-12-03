@@ -54,7 +54,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   return data
 }
 
-/** Giriş/çıkıştan sonra CSRF token yenilenir (docs/interfaces.md §2). */
+/** Giriş/çıkıştan sonra CSRF token yenilenir (docs/api.md §2). */
 export async function login(username, password) {
   const user = await api('/api/auth/login', { method: 'POST', body: { username, password } })
   csrf = null

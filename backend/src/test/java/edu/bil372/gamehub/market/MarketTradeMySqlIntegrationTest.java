@@ -34,7 +34,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * TASK-011 on the isolated MySQL schema (FIN-05, FIN-06, FIN-08, FIN-10). The trade must commit and the race test
+ * Runs on the isolated MySQL schema. The trade must commit and the race test
  * needs several connections, so each test builds its own committed fixture and deletes it in a finally block.
  * The SYSTEM wallet is replaced by a throwaway user's wallet so seeded accounts are never touched.
  */
@@ -318,7 +318,7 @@ class MarketTradeMySqlIntegrationTest {
     }
 
     /**
-     * FIN-11: two trades in opposite directions share the same two user wallets and the SYSTEM wallet. Because every
+     * Two trades in opposite directions share the same two user wallets and the SYSTEM wallet. Because every
      * trade locks wallets in ascending id order, they must queue instead of deadlocking, never double-debit, and
      * leave the ledger equal to every balance.
      */

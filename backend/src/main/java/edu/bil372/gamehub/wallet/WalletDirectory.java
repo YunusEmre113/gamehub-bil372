@@ -28,7 +28,7 @@ public class WalletDirectory {
                 () -> new IllegalStateException("Wallet " + walletId + " has no entries"));
     }
 
-    /** Platform (commission) wallet of the SYSTEM account (D-20). */
+    /** Platform (commission) wallet of the SYSTEM account. */
     public long systemWalletId() {
         return wallets.systemWalletId().orElseThrow(
                 () -> new IllegalStateException("SYSTEM wallet is missing; run database/seed/demo_seed.sql"));

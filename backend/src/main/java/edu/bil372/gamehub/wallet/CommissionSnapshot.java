@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * Commission split of one sale (OPEN-02 / D-16): {@code commission = round(price × rate / 100, 2,
+ * Commission split of one sale: {@code commission = round(price × rate / 100, 2,
  * HALF_UP)} and {@code payout = price − commission}, so the two shares always add up to the price.
  */
 public record CommissionSnapshot(BigDecimal price, BigDecimal rate,

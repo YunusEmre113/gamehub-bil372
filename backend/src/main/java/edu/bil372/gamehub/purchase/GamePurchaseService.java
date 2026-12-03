@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Game licence purchase (TASK-008). One transaction; lock order (D-17): game row, then the buyer,
+ * Game licence purchase. One transaction; lock order: game row, then the buyer,
  * publisher and SYSTEM wallets in ascending id. Price and rate come from the server, never the client.
  * Any failure (insufficient funds, duplicate licence) rolls back the purchase row and every ledger leg.
  */

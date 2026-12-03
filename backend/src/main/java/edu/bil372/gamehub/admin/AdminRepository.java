@@ -9,7 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-/** users (admin view) and platform_settings SQL (TASK-012). Wallet writes go through WalletPosting. */
+/** users (admin view) and platform_settings SQL. Wallet writes go through WalletPosting. */
 @Repository
 public class AdminRepository {
     public record AdminUserRow(long userId, String username, String email, boolean loginEnabled, boolean admin,

@@ -26,7 +26,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 
 /**
- * TASK-009 on the isolated MySQL schema. Sessions must commit (the race test uses two connections), so each
+ * Runs on the isolated MySQL schema. Sessions must commit (the race test uses two connections), so each
  * test builds its own committed fixture and deletes it in a finally block. Stale sessions are created by
  * inserting rows with an old started_at; the service itself always uses the database clock.
  */

@@ -1,62 +1,40 @@
-# GameHub sistem mimarisi — onaylı yaklaşım
+# GameHub sistem mimarisi
 
-## 1. Temel görünüm
+## Katmanlar
 
 ```text
-Browser / React + Vite
-        | HTTPS/HTTP REST + JSON, session cookie, CSRF
+Tarayıcı: React + Vite
+        |  HTTP/JSON (/api), oturum çerezi, CSRF başlığı
         v
-Spring Boot monolith
-  feature controllers -> feature services (@Transactional) -> JdbcTemplate repositories
-       | cross-feature contracts: identity, wallet, catalog, market, library
-       v
-MySQL 8.x / InnoDB (14-table baseline)
+Spring Boot: Controller -> Service (@Transactional) -> Repository (JdbcTemplate)
+        |  JDBC
+        v
+MySQL 8.0 / InnoDB (14 tablo, 3 view)
 ```
 
-Tek repository; ayrı `backend/`, `frontend/`, `database/`, `docs/`. Uygulama 3 katmanlıdır; veritabanına yalnız backend bağlanır. Microservice, JPA/Hibernate, cache/queue ve gerçek ödeme altyapısı yok.
+Veritabanına yalnız backend bağlanır. SQL açıkça yazılmıştır; JPA/Hibernate kullanılmaz.
 
-## 2. Mantıksal modüller (tek deploy)
+## Backend paketleri
 
-| Alan | Sorumluluk | Başlıca tablolar | Kritik sınır |
-|---|---|---|---|
-| identity | kayıt, giriş/çıkış, session, aktör yetkisi | users, publishers | auth kimliği client ID'den gelmez |
-| catalog | oyun, tür, yayıncı bilgileri | games, genres, game_genres, publishers | ACTIVE filtreleri, yayıncı sahipliği |
-| library | oyun lisansı, oyun oturumu | game_purchases, game_sessions | çift satın alma yok, oturum kuralı açık |
-| inventory/market | tekil eşya, ilan, satış | item_types, inventory_items, market_listings, market_trades | ilan ve eşya tek sahip, tek gerçekleşen trade |
-| wallet/finance | bakiye, ledger, komisyon | wallets, wallet_entries, platform_settings | tutarlar, üç taraflı transfer, rollback |
-| admin/publisher | hesap, demo topup, komisyon, oyun/yayıncı yönetimi | ortak tablolar | backend yetki kontrolü |
-| analytics | SQL, view, rol yetkisi, veri üretimi ve kıyas | çoklu tablolar | akademik çıktı; core servisleri gereksiz etkilemez |
+| Paket | Sorumluluk | Başlıca tablolar |
+|---|---|---|
+| `identity` | Kayıt, giriş/çıkış, oturum, aktör ve yetki | users, publishers, wallets |
+| `catalog` | Oyun ve tür okuma | games, genres, game_genres |
+| `purchase` | Oyun satın alma | game_purchases |
+| `library` | Kütüphane, oyun oturumu | game_purchases, game_sessions |
+| `market` | Envanter, ilan, pazar satışı | item_types, inventory_items, market_listings, market_trades |
+| `wallet` | Bakiye, ledger ve komisyon; cüzdanlara tek yazma noktası | wallets, wallet_entries, platform_settings |
+| `publisher`, `admin` | Panel işlevleri | games, users, platform_settings |
+| `common` | Ortak biçim, sayfalama ve alan doğrulama | — |
 
-Backend feature paketlerine örnek: `identity/`, `catalog/`, `library/`, `market/`, `wallet/`, `admin/`, `analytics/`, sınırlı `common/`; **isimler uygulama iskeletinde netleştirilecek**. Servisler birbirinin tablosuna keyfi yazmamalı; ortak cüzdan yazma kuralları wallet servisinde toplanmalı.
+## Finansal transaction'lar
 
-## 3. Finansal transaction kuralı
+- **Oyun alımı:** lisans kaydı, alıcı borcu, yayıncı ve SYSTEM alacağı ve üç `wallet_entries` satırı tek transaction'dadır. Fiyat ve komisyon satın alma anında sabitlenir.
+- **Pazar alımı:** satış kaydı, üç ledger satırı, ilanın `SOLD` olması ve eşyanın yeni sahibi tek transaction'dadır. Komisyon oranı ilan açılırken sabitlenir.
+- **Demo bakiye:** yalnız admin; bakiye ve ledger tek transaction'dadır.
+- Kritik satırlar `SELECT ... FOR UPDATE` ile kilitlenir, kurallar kilitten sonra yeniden denetlenir. Kilit sırası [api.md](api.md) §1'dedir.
+- Para `BigDecimal` / `DECIMAL(12,2)` ile tutulur; komisyon `HALF_UP` ile yuvarlanır.
 
-- Oyun alımı: kullanıcı debiti, yayıncı şirket kredisi, SYSTEM kredisi, `game_purchases` kaydı, **üç** `wallet_entries` kaydı, tek transaction. Fiyat/komisyon satın alma anındaki snapshot'tır.
-- Pazar alımı: aktif ilan ve güncel eşya sahibi doğrula, kendi ilanını alma engeli, alıcı debiti, satıcı kredisi, SYSTEM kredisi, `market_trades`, eşyanın yeni sahibi, ilan SOLD, üç ledger kaydı; hepsi tek transaction.
-- Demo topup: yalnız admin; pozitif tutar + bakiye değişimi + ledger, tek transaction.
-- `@Transactional` Service sınırında, `JdbcTemplate` ile SQL; kritik satırlarda `SELECT ... FOR UPDATE`. İlan/ownership ve cüzdan kilit sırası `docs/interfaces.md` v1'de onaylandı; aynı sırayı kullanan uygulama ve gerçek paralel test gerekli.
-- `BigDecimal`/DECIMAL, onaylı iki ondalık `HALF_UP` komisyon ve kalan pay kuralı kullanılır (`docs/interfaces.md` v1).
-- DB constraints son savunma, service iş kuralları ilk savunma; client gönderdiği mali tutarlar güvenilmez.
+## Güvenlik
 
-## 4. SQL şemasıyla ilişki
-
-Mevcut şema `database/schema.sql` / `sources/372ProjeGamehub (1).sql` içinde tam 14 tablo içerir. `CREATE DATABASE IF NOT EXISTS gamehub; USE gamehub;` satırları vardır. Orijinal SQL'i değiştirmeden sakla. Mevcut DB'ye herhangi bir DDL/migration yürütmeden önce onay al. `docs/database-review.md` statik inceleme risklerini içerir.
-
-**Oturum davranışı:** DB `game_sessions.open_purchase_id` UNIQUE, yalnız aynı `purchase_id` için ikinci açık oturumu engeller. D-15 kullanıcı başına tek açık oturumu onayladı; uygulama kullanıcı satırını kilitleyip tüm açık oturumlarını tekrar denetler. Şema değişmez.
-
-**Envanter başlangıcı:** Eşya sahipliği başlangıçta sentetik seed kayıtlarıyla kurulur; loot/drop özelliği yok. Pazaryerindeki alımda gerçek sahibi değişir.
-
-## 5. Güvenlik
-
-Spring Security + server-side session; parola BCrypt; HttpOnly session cookie; CSRF etkin; login_enabled=false engeli. Publisher owner, admin, normal player ve SYSTEM için ayrı iş yetkileri; SYSTEM normal giriş yapamaz. MySQL rolleri ayrı `GRANT/REVOKE` ile gösterilir; uygulama kullanıcısı MySQL root olmamalı. CORS/origin/cookie/SameSite/secure ayarları dev/prod koşullarına göre test edilecektir.
-
-## 6. Operasyon ve geliştirme
-
-- Local MySQL 8.x, Java/Spring Boot ve Node/Vite sürümleri uygulama kurulurken seçilip README'ye sabitlenir; kaynaklar yalnız MySQL 8.0.46 ile şema oluşturulduğunu **ara raporda** iddia ediyor, bu oturumda doğrulanmadı.
-- Ortam sırları Git dışında. Basit `.env.example`/`application-example` placeholder dosyaları yeterli.
-- Python sentetik veri scripti aynı seed ile tekrarlanır, batch insert ve veri bütünlüğü kontrolleriyle doğrulanır.
-- Akademik EER/BCNF, view/role SQL ve performans ölçümleri ayrı iş akışında geliştirilebilir ama son raporda çalışan sistemle tutarlı olmalı.
-
-## 7. Bilinçli olarak kullanılmayanlar
-
-Ek `dev` branch, ayrı frontend/backend repository, mikroservis, JPA/Hibernate, Redis, queue, Kubernetes, OAuth, gerçek ödeme/oyun oynatma, tam kapsamlı E2E altyapısı. Gerçek bir gereksinim doğmadıkça eklenmez.
+Sunucu tarafı oturum, `HttpOnly` çerez, CSRF koruması, BCrypt parola özeti. Aktör kimliği istekten değil oturumdan gelir; yayıncı sahipliği ve admin yetkisi sunucuda denetlenir. SYSTEM ve kapatılmış hesaplar giriş yapamaz. MySQL rolleri `database/security/roles_and_grants.sql` dosyasındadır.
