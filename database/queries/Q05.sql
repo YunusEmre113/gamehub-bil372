@@ -1,4 +1,4 @@
--- Q05 — Yayıncıların aylık satışları ve eğilim (TASK-016, R-13)
+-- Q05 — Yayıncıların aylık satışları ve eğilim
 -- Soru: Her yayıncının aylık lisans satışı ve net geliri önceki aya göre nasıl değişiyor; kümülatif
 --       gelir ve 3 aylık hareketli ortalama nedir? Yayıncının güncel cüzdan bakiyesi ile birlikte.
 -- Tablolar (4): publishers, games, game_purchases, wallets

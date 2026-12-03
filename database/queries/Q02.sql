@@ -1,4 +1,4 @@
--- Q02 — Tür bazında oynama süresi ve aktif oyuncu oranı (TASK-016, R-13)
+-- Q02 — Tür bazında oynama süresi ve aktif oyuncu oranı
 -- Soru: Her türde kaç kişi oyun sahibi, bunların yüzde kaçı oyunu gerçekten oynamış ve tür başına
 --       toplam/ortalama oynama süresi nedir?
 -- Tablolar (5): genres, game_genres, game_purchases, game_sessions, games

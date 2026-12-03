@@ -1,4 +1,4 @@
-# database/scripts — synthetic data (TASK-015)
+# database/scripts — synthetic data
 
 Standard-library Python only; rows are loaded with batch `INSERT`s through the `mysql` CLI.
 

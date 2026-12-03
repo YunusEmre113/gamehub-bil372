@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""TASK-017: Q01-Q05 icin EXPLAIN ANALYZE ile indeksli (varsayilan) / IGNORE INDEX'li karsilastirma.
+"""Q01-Q06 icin EXPLAIN ANALYZE ile indeksli (varsayilan) / IGNORE INDEX'li karsilastirma.
 
 Yalniz stdlib + mysql CLI. DDL yok: indeks silinmez/eklenmez, yalniz optimizer ipucu kullanilir.
-Kullanim: python database/benchmarks/run_benchmark.py --db-config database/scripts/synth.cnf [--runs 6]
+Kullanim: python database/benchmarks/run_benchmark.py --db-config database/scripts/synth.cnf [--runs 6] [--only Q06]
+--only: yalniz o sorguyu olcer ve sonucu mevcut dosyalarin sonuna ekler.
 Her varyant: 1 isinma + (runs-1) olcum; sure = EXPLAIN ANALYZE ust dugum 'actual time=..<son>' (ms).
 """
 import argparse, csv, re, statistics, subprocess, sys
@@ -25,7 +26,12 @@ VARIANTS = [
     ("Q04", "ignore_we_wallet_idx", [("JOIN wallet_entries we ON", "JOIN wallet_entries we IGNORE INDEX (idx_wallet_entries_wallet_date) ON")]),
     ("Q05", "default", []),
     ("Q05", "ignore_gp_game_idx", [("JOIN game_purchases gp ON", "JOIN game_purchases gp IGNORE INDEX (idx_game_purchases_game_date) ON")]),
+    ("Q06", "default", []),
+    ("Q06", "ignore_gp_user_idx", [("FROM game_purchases gp\n", "FROM game_purchases gp IGNORE INDEX (uq_game_purchases_user_game)\n"),
+                                   ("FROM game_purchases gp2\n", "FROM game_purchases gp2 IGNORE INDEX (uq_game_purchases_user_game)\n")]),
 ]
+# Alt sorgu her satici icin tabloyu bastan tarar; tamamlanmasi cok uzun surdugu icin bir kez ve sure siniriyla calisir.
+CAPPED = {("Q06", "ignore_gp_user_idx"): 100_000}
 
 def mysql(cnf, sql):
     r = subprocess.run(["mysql", f"--defaults-extra-file={cnf}", "--raw", "--batch", "gamehub_synth"],
@@ -54,12 +60,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db-config", required=True)
     ap.add_argument("--runs", type=int, default=6)
+    ap.add_argument("--only")
     a = ap.parse_args()
     ver = mysql(a.db_config, "SELECT VERSION();").split()[-1]
     rows = []
-    plans = [f"MySQL {ver}; her varyant {a.runs} calistirma (1. = isinma, olcume dahil degil)\n"]
+    plans = [] if a.only else [f"MySQL {ver}; her varyant {a.runs} calistirma (1. = isinma, olcume dahil degil)\n"]
     for q, name, reps in VARIANTS:
+        if a.only and q != a.only:
+            continue
         pre, main_sql = prepare(q, reps)
+        cap = CAPPED.get((q, name))
+        if cap:
+            out = mysql(a.db_config, f"SET SESSION max_execution_time={cap};\nEXPLAIN ANALYZE {main_sql};")
+            rows.append([q, name, 1, "capped", top_ms(out)])
+            print(f"{q} {name:26s} {cap} ms sinirinda durduruldu")
+            plans.append(f"\n===== {q} / {name} ({cap} ms sinirinda durduruldu) =====\n" + out)
+            continue
         times, last = [], ""
         for i in range(a.runs):
             out = mysql(a.db_config, ";\n".join(pre + ["EXPLAIN ANALYZE " + main_sql]) + ";")
@@ -68,9 +84,14 @@ def main():
         meas = times[1:]
         print(f"{q} {name:26s} warmup={times[0]:8.0f} ms  median={statistics.median(meas):8.0f}  min={min(meas):8.0f}  max={max(meas):8.0f}")
         plans.append(f"\n===== {q} / {name} =====\n" + last.replace("\n", "\n"))
-    with open(OUT / "task017_timings.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["query", "variant", "run", "kind", "actual_ms"]); w.writerows(rows)
-    (OUT / "task017_plans.txt").write_text("".join(plans), encoding="utf-8")
+    mode = "a" if a.only else "w"
+    with open(OUT / "timings.csv", mode, newline="") as f:
+        w = csv.writer(f)
+        if not a.only:
+            w.writerow(["query", "variant", "run", "kind", "actual_ms"])
+        w.writerows(rows)
+    with open(OUT / "plans.txt", mode, encoding="utf-8") as f:
+        f.write("".join(plans))
 
 if __name__ == "__main__":
     main()

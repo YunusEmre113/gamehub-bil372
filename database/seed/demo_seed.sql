@@ -1,4 +1,4 @@
--- TASK-005: GameHub idempotent, non-destructive demo seed.
+-- GameHub idempotent, non-destructive demo seed.
 --
 -- * Yalnizca INSERT ... WHERE NOT EXISTS / UPDATE kullanir; DDL, DELETE, TRUNCATE yok.
 -- * Veritabani secimi cagiran tarafa aittir (schema.sql gibi USE icermez):
@@ -6,7 +6,7 @@
 -- * Tekrar calistirmak satir sayilarini degistirmez ve mevcut bakiye/envanter/sahipligi ezmez.
 -- * Duz parola yoktur; tum demo hesaplar ayni BCrypt hash'ini paylasir
 --   (yerel demo parolasi README'de belirtilir). SYSTEM hesabinin hash'i hicbir
---   parolayla eslesmez ve login_enabled = FALSE'tur (D-20).
+--   parolayla eslesmez ve login_enabled = FALSE'tur.
 
 -- Uygulama DATETIME degerlerini UTC olarak okur; istemcinin yerel saat dilimiyle yazma.
 SET time_zone = '+00:00';
@@ -115,7 +115,7 @@ WHERE NOT EXISTS (
     SELECT 1 FROM item_types it WHERE it.game_id = g.game_id AND it.name = v.name
 );
 
--- 7. Tekil envanter kopyalari (D-14: loot yok, envanter seed ile gelir) ---------
+-- 7. Tekil envanter kopyalari (loot yok, envanter seed ile gelir) ---------
 -- Yalniz henuz hic kopyasi olmayan esya tipleri icin eklenir; sonraki pazar
 -- islemleriyle degisen sahiplik tekrar calistirmada yeniden uretilmez.
 INSERT INTO inventory_items (item_type_id, owner_user_id)

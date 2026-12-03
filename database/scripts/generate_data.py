@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GameHub reproducible synthetic data generator (TASK-015).
+"""GameHub reproducible synthetic data generator.
 
 Standard library only. Rows are produced by a deterministic in-memory economic
 model (fixed --seed) and loaded with multi-row batch INSERTs piped into the

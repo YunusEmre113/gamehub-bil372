@@ -1,5 +1,5 @@
--- TASK-015 integrity audit. Read-only; run against the synthetic database only.
--- Output sections: row counts, requirement flags (R-12), and violation counts (0 = pass).
+-- Integrity audit. Read-only; run against the synthetic database only.
+-- Output sections: row counts, requirement flags, and violation counts (0 = pass).
 
 SELECT 'table_name' AS table_name, 'row_count' AS row_count FROM DUAL WHERE FALSE;
 SELECT t.table_name, t.row_count FROM (

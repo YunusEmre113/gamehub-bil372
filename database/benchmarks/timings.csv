@@ -59,3 +59,10 @@ Q05,ignore_gp_game_idx,3,measured,2178.0
 Q05,ignore_gp_game_idx,4,measured,2124.0
 Q05,ignore_gp_game_idx,5,measured,2035.0
 Q05,ignore_gp_game_idx,6,measured,2161.0
+Q06,default,1,warmup,2575.0
+Q06,default,2,measured,3136.0
+Q06,default,3,measured,3207.0
+Q06,default,4,measured,2987.0
+Q06,default,5,measured,3506.0
+Q06,default,6,measured,3392.0
+Q06,ignore_gp_user_idx,1,capped,100005.0

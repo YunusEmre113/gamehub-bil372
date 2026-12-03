@@ -1,4 +1,4 @@
--- Q03 — Pazar eşya türlerine göre işlem hacmi, fiyat ve komisyon (TASK-016, R-13)
+-- Q03 — Pazar eşya türlerine göre işlem hacmi, fiyat ve komisyon
 -- Soru: Hangi eşya türleri pazarda en çok el değiştiriyor; ortalama fiyatları pazar ortalamasının
 --       ne kadar üstünde/altında, platform ne kadar komisyon alıyor ve ilanlar kaç günde satılıyor?
 -- Tablolar (5): market_trades, market_listings, inventory_items, item_types, games

@@ -1,4 +1,4 @@
--- TASK-016 çapraz doğrulama: Q01–Q05 toplamlarını, aynı iş gerçeğini başka bir yoldan (çoğunlukla ledger
+-- Çapraz doğrulama: Q01–Q06 toplamlarını, aynı iş gerçeğini başka bir yoldan (çoğunlukla ledger
 -- üzerinden) hesaplayan bağımsız SQL ile karşılaştırır. Her satır `check_name, expected, actual, result`
 -- döner; result = 'OK' beklenir. Salt okunur. Hedef şema: gamehub_synth.
 
@@ -92,5 +92,17 @@ SELECT 'V10 Q05 publishers whose balance <> total payout', 0,
                      FROM games g JOIN game_purchases gp ON gp.game_id = g.game_id GROUP BY g.publisher_id) s
             ON s.publisher_id = w.publisher_id
          WHERE w.publisher_id IS NOT NULL AND w.balance <> COALESCE(s.payout, 0))
+INTO @c, @e, @a;
+SELECT @c AS check_name, @e AS expected, @a AS actual, IF(@e = @a, 'OK', 'FAIL') AS result;
+
+-- V11 (Q06): tüm satıcıların pazar kazancı = SYSTEM dışındaki kullanıcı cüzdanlarına yazılan pozitif MARKET_TRADE kredileri
+SELECT 'V11 Q06 seller income = user MARKET_TRADE credits',
+       (SELECT SUM(we.amount_delta) FROM wallet_entries we JOIN wallets w ON w.wallet_id = we.wallet_id
+          JOIN users u ON u.user_id = w.user_id
+         WHERE we.entry_type = 'MARKET_TRADE' AND we.amount_delta > 0 AND u.username <> 'SYSTEM'),
+       (SELECT SUM(x.income) FROM (
+            SELECT SUM(t.seller_payout) AS income FROM market_trades t
+            JOIN market_listings l ON l.listing_id = t.listing_id
+            JOIN users u ON u.user_id = l.seller_id GROUP BY u.user_id) x)
 INTO @c, @e, @a;
 SELECT @c AS check_name, @e AS expected, @a AS actual, IF(@e = @a, 'OK', 'FAIL') AS result;

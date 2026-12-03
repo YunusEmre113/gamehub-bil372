@@ -1,4 +1,4 @@
--- Q01 — En yüksek net yayıncı gelirine sahip oyunlar (TASK-016, R-13)
+-- Q01 — En yüksek net yayıncı gelirine sahip oyunlar
 -- Soru: Hangi oyunlar yayıncısına en çok net gelir (komisyon sonrası pay) kazandırıyor ve platform
 --       bu oyunlardan ne kadar komisyon alıyor? Yalnız yeterli satış hacmi olan oyunlar listelenir.
 -- Tablolar (3): game_purchases, games, publishers

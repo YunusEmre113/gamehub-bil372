@@ -1,4 +1,4 @@
--- TASK-001 constraint checks. Run only after isolated setup succeeds.
+-- Constraint checks. Run only after isolated setup succeeds.
 -- Every data write below is fully qualified to gamehub_task001_test.
 -- Test rows are wrapped in a transaction with ROLLBACK at the end.
 -- DBeaver may auto-commit each statement; verify test_users_after_rollback = 0.
@@ -16,16 +16,16 @@ ORDER BY constraint_type;
 
 START TRANSACTION;
 INSERT INTO gamehub_task001_test.users (username, email, password_hash)
-VALUES ('task001_owner', 'task001_owner@example.invalid', 'test-only');
+VALUES ('constraint_test_owner', 'constraint_test_owner@example.invalid', 'test-only');
 SET @owner_id = LAST_INSERT_ID();
 INSERT INTO gamehub_task001_test.users (username, email, password_hash)
-VALUES ('task001_buyer', 'task001_buyer@example.invalid', 'test-only');
+VALUES ('constraint_test_buyer', 'constraint_test_buyer@example.invalid', 'test-only');
 SET @buyer_id = LAST_INSERT_ID();
 INSERT INTO gamehub_task001_test.publishers (owner_user_id, name)
-VALUES (@owner_id, 'TASK-001 publisher');
+VALUES (@owner_id, 'Constraint test publisher');
 SET @publisher_id = LAST_INSERT_ID();
 INSERT INTO gamehub_task001_test.games (publisher_id, title, price)
-VALUES (@publisher_id, 'TASK-001 game', 10.00);
+VALUES (@publisher_id, 'Constraint test game', 10.00);
 SET @game_id = LAST_INSERT_ID();
 INSERT INTO gamehub_task001_test.game_purchases
     (user_id, game_id, price_paid, commission_rate, commission_amount, publisher_payout)
@@ -34,7 +34,7 @@ SET @purchase_id = LAST_INSERT_ID();
 INSERT INTO gamehub_task001_test.game_sessions (purchase_id, started_at)
 VALUES (@purchase_id, NOW(6));
 INSERT INTO gamehub_task001_test.item_types (game_id, name)
-VALUES (@game_id, 'TASK-001 item');
+VALUES (@game_id, 'Constraint test item');
 SET @item_type_id = LAST_INSERT_ID();
 INSERT INTO gamehub_task001_test.inventory_items (item_type_id, owner_user_id)
 VALUES (@item_type_id, @owner_id);
@@ -51,7 +51,7 @@ VALUES (@listing_id, @buyer_id, 5.00, 30.00, 1.50, 3.50);
 -- Validate the resulting table state rather than ROW_COUNT(), which DBeaver
 -- can change between SQL statements while fetching warnings.
 INSERT IGNORE INTO gamehub_task001_test.games (publisher_id, title, price)
-VALUES (@publisher_id, 'TASK-001 negative price', -1.00);
+VALUES (@publisher_id, 'Constraint test negative price', -1.00);
 
 INSERT IGNORE INTO gamehub_task001_test.game_purchases
     (user_id, game_id, price_paid, commission_rate, commission_amount, publisher_payout)
@@ -75,7 +75,7 @@ INSERT IGNORE INTO gamehub_task001_test.wallets (user_id, balance)
 VALUES (@owner_id, -1.00);
 
 SELECT 'negative_game_price' AS test_name,
-    IF((SELECT COUNT(*) FROM gamehub_task001_test.games WHERE title = 'TASK-001 negative price') = 0, 'PASS', 'FAIL') AS result
+    IF((SELECT COUNT(*) FROM gamehub_task001_test.games WHERE title = 'Constraint test negative price') = 0, 'PASS', 'FAIL') AS result
 UNION ALL SELECT 'duplicate_purchase',
     IF((SELECT COUNT(*) FROM gamehub_task001_test.game_purchases WHERE user_id = @buyer_id AND game_id = @game_id) = 1, 'PASS', 'FAIL')
 UNION ALL SELECT 'duplicate_open_session',
