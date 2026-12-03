@@ -8,7 +8,9 @@
 Grup üyeleri<br>
 Yunus Emre Biçer — 241101009<br>
 Murat Can Işık — 241101013<br><br>
-Teslim tarihi: 3 Aralık 2026
+Teslim tarihi: 3 Aralık 2026<br><br>
+Kaynak kod (GitHub)<br>
+<a href="https://github.com/YunusEmre113/gamehub-bil372">github.com/YunusEmre113/gamehub-bil372</a>
 </div>
 </div>
 
@@ -631,6 +633,8 @@ GameHub'ın hedeflenen akışları çalışır durumdadır: kayıt ve giriş, ka
 <<pagebreak>>
 
 ## Ek B. Elektronik teslim içeriği ve görev dağılımı
+
+Kaynak kod ve belgeler: [https://github.com/YunusEmre113/gamehub-bil372](https://github.com/YunusEmre113/gamehub-bil372)
 
 | Klasör / dosya | İçerik |
 |---|---|
