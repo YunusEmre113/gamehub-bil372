@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Library and simulated play sessions. At most one open session per user: start and
- * stop lock the user's row first, then re-check. 8-hour recovery (docs/api.md §1): an open session
+ * stop lock the user's row first, then re-check. 8-hour recovery: an open session
  * older than 8 hours is closed at started_at + 8h when the user starts a new session or stops it.
  */
 @Service

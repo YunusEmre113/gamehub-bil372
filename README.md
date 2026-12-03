@@ -3,7 +3,7 @@
 Dijital oyun mağazası ve topluluk pazaryeri: oyun satın alma (sanal cüzdan), kütüphane ve oynama oturumu simülasyonu, tekil eşya envanteri, sabit fiyatlı pazar, yayıncı ve admin panelleri, veritabanı analitiği.
 
 - **Ekip:** Yunus Emre Biçer (241101009), Murat Can Işık (241101013)
-- **Son rapor:** [docs/report/final/GameHub_Son_Rapor.pdf](docs/report/final/GameHub_Son_Rapor.pdf)
+- **Son rapor:** [docs/Final_Rapor.pdf](docs/Final_Rapor.pdf)
 - **Teslim:** 3 Aralık 2026, 23:59 (Türkiye saati)
 - **Teknoloji:** MySQL 8.0 (InnoDB, 14 tablo) · Java 21 + Spring Boot 3.5.7 + JdbcTemplate · React 19 + Vite 7
 
@@ -21,7 +21,7 @@ Kapsam dışı: gerçek oyun çalıştırma/indirme, gerçek ödeme veya para ç
 | `database/views/`, `database/security/` | Görünümler; GRANT/REVOKE rolleri ve doğrulama scriptleri |
 | `database/queries/`, `database/benchmarks/` | 6 analitik sorgu ve sonuçları; indeks ölçümleri |
 | `database/tests/` | Kısıt ve rollback kontrol scriptleri |
-| `docs/` | Mimari, API, EER, normalizasyon, sorgu ve indeks belgeleri; son rapor |
+| `docs/` | Proje tanımı, ara rapor ve son rapor (PDF) |
 
 ## Gereksinimler
 
@@ -112,23 +112,3 @@ python database/benchmarks/run_benchmark.py --db-config database/scripts/synth.c
 Tam ölçek yaklaşık 1,09 milyon satırdır (ölçülen yükleme süresi 13 dakika). Roller: `database/security/roles_and_grants.sql` (root ile, önce `CHANGE_ME` değiştirilir), doğrulama `verify_app.sql` ve `verify_report.sql`.
 
 Parola içeren dosyaları (`.env`, `synth.cnf`) git'e eklemeyin; değiştirdiğiniz kurulum SQL'lerini commit'lemeyin.
-
-## 5. Raporu yeniden üretme
-
-```powershell
-python docs/report/final/diagrams/make_diagrams.py
-node docs/report/final/build.mjs
-```
-
-Brave, Chrome veya Edge gerekir (farklı konumdaysa `BROWSER_PATH`). Rapor metni `docs/report/final/rapor.md` dosyasındadır.
-
-## Belgeler
-
-| Yol | İçerik |
-|---|---|
-| [docs/architecture.md](docs/architecture.md) | Katmanlar, paketler, transaction'lar, güvenlik |
-| [docs/api.md](docs/api.md) | REST API ve DTO sözleşmesi |
-| [docs/eer.md](docs/eer.md) | Kavramsal model ve ilişkisel modele geçiş |
-| [docs/normalization.md](docs/normalization.md) | 14 tablonun normal form analizi |
-| [docs/analytic-queries.md](docs/analytic-queries.md) | Analitik sorgular ve doğrulamaları |
-| [docs/index-benchmark.md](docs/index-benchmark.md) | İndeks ve `EXPLAIN ANALYZE` karşılaştırması |

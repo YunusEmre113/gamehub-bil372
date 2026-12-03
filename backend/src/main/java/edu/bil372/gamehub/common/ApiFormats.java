@@ -5,7 +5,7 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
-/** JSON formatting rules from docs/api.md §2: money as 2-decimal strings, UTC instants. */
+/** JSON formatting rules: money as 2-decimal strings, UTC instants. */
 public final class ApiFormats {
     private ApiFormats() {}
 

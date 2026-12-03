@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-/** Public catalog: only ACTIVE games are visible (docs/api.md §4). */
+/** Public catalog: only ACTIVE games are visible. */
 @Service
 public class CatalogService {
     public record Genre(String genreId, String name) {}
@@ -76,7 +76,7 @@ public class CatalogService {
         return trimmed;
     }
 
-    /** Decimal-string BIGINT id from a path or query parameter (docs/api.md §2). */
+    /** Decimal-string BIGINT id from a path or query parameter. */
     public static long parseId(String raw, String field) {
         if (raw != null && ID.matcher(raw).matches()) {
             try {

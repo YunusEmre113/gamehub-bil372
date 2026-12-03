@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
 
 /**
- * Strict JSON body field parsing for docs/api.md §2: ids are decimal strings, money and rates are
+ * Strict JSON body field parsing: ids are decimal strings, money and rates are
  * two-decimal strings. JSON numbers are rejected instead of coerced. Every failure is a 400 VALIDATION_ERROR
  * whose details name the field.
  */

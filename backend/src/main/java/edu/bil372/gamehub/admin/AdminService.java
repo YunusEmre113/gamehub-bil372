@@ -52,8 +52,8 @@ public class AdminService {
     }
 
     /**
-     * Rules from docs/api.md §4: SYSTEM, the acting admin's own account and the last enabled admin cannot
-     * be disabled. SYSTEM is never changed at all (it must stay login-disabled, plan P-03).
+     * SYSTEM, the acting admin's own account and the last enabled admin cannot
+     * be disabled. SYSTEM is never changed at all (it must stay login-disabled).
      */
     @Transactional
     public AdminUser setLoginEnabled(long actingAdminId, long targetUserId, Map<String, Object> body) {
