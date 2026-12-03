@@ -16,7 +16,7 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public class LibraryRepository {
-    /** Recovery cap from docs/api.md §1: an unclosed session counts at most 8 hours. */
+    /** Recovery cap: an unclosed session counts at most 8 hours. */
     static final int MAX_SESSION_SECONDS = 8 * 60 * 60;
 
     public record LibraryRow(long gameId, String title, long purchaseId, LocalDateTime purchasedAt,

@@ -18,7 +18,7 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /**
- * Wallet primitive (docs/api.md §3). Joins the caller's transaction and never
+ * Wallet primitive. Joins the caller's transaction and never
  * commits on its own: callers {@link #lockWallets lock} the wallets in ascending id order, write
  * their purchase/trade record, then {@link #postLocked post} the signed legs.
  */

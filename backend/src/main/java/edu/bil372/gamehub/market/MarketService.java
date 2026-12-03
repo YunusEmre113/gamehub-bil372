@@ -76,7 +76,7 @@ public class MarketService {
         }
     }
 
-    /** Strict two-decimal money string, 0.01-9999999999.99 (docs/api.md section 2). */
+    /** Strict two-decimal money string, 0.01-9999999999.99. */
     public static BigDecimal parsePrice(Object raw) {
         if (!(raw instanceof String text) || !PRICE.matcher(text).matches()) {
             throw invalid("price", "Fiyat iki ondalıklı metin olmalı (ör. \"19.99\").");
