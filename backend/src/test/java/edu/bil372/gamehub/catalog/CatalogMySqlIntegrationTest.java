@@ -20,7 +20,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * TASK-007 catalog SQL on the isolated MySQL schema. Read-only feature, so every test runs in a
+ * Catalog SQL on the isolated MySQL schema. Read-only feature, so every test runs in a
  * transaction that Spring rolls back; fixture titles share a unique tag so other rows never interfere.
  */
 @SpringBootTest

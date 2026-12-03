@@ -40,8 +40,24 @@ database/generated/
 # Original planning archive remains local
 GameHub-Development-Plan.zip
 
-# Claude Code
-CLAUDE.md
+# Local working notes and source documents (not part of the delivered project)
+/CLAUDE.md
+/AGENTS.md
+/CODEX_START_TR.md
+/sources/
+/docs/plans/
+/docs/progress/
+/docs/tasks.md
+/docs/decisions.md
+/docs/delivery.md
+/docs/requirements.md
+/docs/risks-and-open-questions.md
+/docs/database-review.md
+/docs/data-and-performance.md
+/docs/testing-and-security.md
+/docs/report/TASK-019-murat-sections.md
+/Ara rapor.pdf
+/Proje_Tanımı.pdf
 
 # Synthetic DB credentials
 database/scripts/synth.cnf

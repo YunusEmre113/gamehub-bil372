@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { api, login } from './api.js'
 
-// Same limits as the backend (docs/interfaces.md §2), checked here first so the user gets a precise message.
+// Same limits as the backend (docs/api.md §2), checked here first so the user gets a precise message.
 const RULES = {
   username: { label: 'Kullanıcı adı', hint: '3–60 karakter' },
   email: { label: 'E-posta', hint: 'ör. ad@ornek.com' },

@@ -1,4 +1,4 @@
--- Q04 — Oyuncuların toplam harcaması ve kayıt dönemine göre sırası (TASK-016, R-13)
+-- Q04 — Oyuncuların toplam harcaması ve kayıt dönemine göre sırası
 -- Soru: Her kayıt ayı grubunda (cohort) en çok harcayan oyuncular kim, genel harcama çeyreğinde
 --       nerede duruyorlar ve ortalamanın üstündeler mi?
 -- Tablolar (3): users, wallets, wallet_entries

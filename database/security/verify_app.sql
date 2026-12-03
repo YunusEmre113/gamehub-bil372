@@ -1,4 +1,4 @@
--- TASK-014: run as gamehub_app_demo (cnf file). Each statement is labelled; negatives must fail with ERROR 1142/1044.
+-- Run as gamehub_app_demo (cnf file). Each statement is labelled; negatives must fail with ERROR 1142/1044.
 -- mysql --force --defaults-extra-file=<app.cnf> gamehub_synth < database/security/verify_app.sql
 SELECT 'POS app: SELECT users' AS check_name, COUNT(*) AS n FROM users;
 START TRANSACTION;

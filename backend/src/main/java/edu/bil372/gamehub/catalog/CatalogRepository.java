@@ -8,7 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-/** Read-only games / genres / game_genres / publishers SQL for the public catalog (TASK-007). */
+/** Read-only games / genres / game_genres / publishers SQL for the public catalog. */
 @Repository
 public class CatalogRepository {
     public record GameRow(long gameId, String title, BigDecimal price, String publisherName, String coverUrl,
@@ -70,7 +70,7 @@ public class CatalogRepository {
                 .stream().findFirst();
     }
 
-    /** Any status; for the owning publisher's views (TASK-012). */
+    /** Any status; for the owning publisher's views. */
     public Optional<GameRow> game(long gameId) {
         return jdbc.query(GAME_SELECT + "WHERE g.game_id = ?", GAME_MAPPER, gameId).stream().findFirst();
     }

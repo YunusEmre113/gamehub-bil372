@@ -26,7 +26,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * TASK-005: runs database/seed/demo_seed.sql twice against the isolated MySQL schema.
+ * Runs database/seed/demo_seed.sql twice against the isolated MySQL schema.
  * The whole test runs in one rolled-back transaction, so no seed rows remain.
  */
 @SpringBootTest

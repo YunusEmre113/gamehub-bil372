@@ -385,7 +385,7 @@ Birincil anahtar ve `UNIQUE` kısıtlarının indeksleri dışında sorgu desenl
 
 ### 5.9 Sorgu tasarımları
 
-Beş analitik sorgu `database/queries/Q01.sql`–`Q05.sql` dosyalarındadır. Her biri en az üç tabloyu birleştirir.
+Altı analitik sorgu `database/queries/Q01.sql`–`Q06.sql` dosyalarındadır. Her biri en az üç tabloyu birleştirir.
 
 | Sorgu | Soru | Tablo sayısı | GROUP BY | HAVING | Alt sorgu | CTE | Pencere |
 |---|---|---|---|---|---|---|---|
@@ -394,8 +394,9 @@ Beş analitik sorgu `database/queries/Q01.sql`–`Q05.sql` dosyalarındadır. He
 | Q03 | Eşya türüne göre pazar hacmi, fiyat, komisyon | 5 | ✓ | ✓ | ✓ | | |
 | Q04 | Kayıt ayı grubunda en çok harcayan oyuncular | 3 | ✓ | ✓ | ✓ | ✓ | `RANK`, `NTILE` |
 | Q05 | Yayıncıların aylık satış eğilimi | 4 | ✓ | | | ✓ | `LAG`, kümülatif ve hareketli ortalama |
+| Q06 | Pazarda ortalamanın üzerinde kazanan satıcılar, kazancın oyun harcamasını karşılama oranı | 4 | ✓ | ✓ | ✓ | | |
 
-**Çift sayım önlemi.** Bir satış `wallet_entries`'e üç satır yazar. Q04 harcamayı yalnız alıcının kendi cüzdanındaki negatif satırdan hesaplar; Q01 ve Q05 geliri ledger yerine satış tablosundan toplar.
+**Çift sayım önlemi.** Bir satış `wallet_entries`'e üç satır yazar. Q04 harcamayı yalnız alıcının kendi cüzdanındaki negatif satırdan hesaplar; Q01 ve Q05 geliri ledger yerine satış tablosundan toplar. Q06 oyun harcamasını `JOIN` yerine alt sorguda hesaplar; böylece harcama, satıcının satış sayısı kadar çoğalmaz.
 
 #### Q01 — Net yayıncı gelirine göre oyunlar
 
@@ -437,13 +438,21 @@ Her kayıt ayı için ilk üç oyuncu döner (21 satır).
 
 1.852 satır döner. `LAG` "bir önceki satışlı ayı" karşılaştırır; satışsız ay bulunan 5 satırda büyüme iki ay öncesine göredir.
 
+#### Q06 — Pazarda ortalamanın üzerinde kazanan satıcılar
+
+<<include:database/queries/Q06.sql|sql|SELECT u.user_id>>
+
+<<result:database/queries/results/Q06.txt|5|username,items_sold,market_income,game_spending,income_to_spending_pct>>
+
+20 satır döner. `HAVING` içindeki alt sorgu satıcı başına ortalama kazancı (76,09) bir kez hesaplar; satışı olan 4.894 oyuncunun 1.994'ü bu ortalamanın üzerindedir. `SELECT` içindeki alt sorgular ilişkilidir (correlated) ve her satıcı için çalışır.
+
 #### Sonuçların doğrulanması
 
-Her sorgunun toplamı başka bir yoldan (çoğunlukla ledger'dan) yeniden hesaplanıp karşılaştırılmıştır (`validate_queries.sql`): **10 kontrolün 10'u tutmuştur.** Örnekler: Q01 yayıncı net geliri = yayıncı cüzdanlarına yazılan tutar (1.237.731,65); komisyon = SYSTEM cüzdanındaki oyun kredileri (523.918,35); Q04 toplam harcama = oyun ve pazar ödemeleri toplamı (2.289.973,56).
+Her sorgunun toplamı başka bir yoldan (çoğunlukla ledger'dan) yeniden hesaplanıp karşılaştırılmıştır (`validate_queries.sql`): **11 kontrolün 11'i tutmuştur.** Örnekler: Q01 yayıncı net geliri = yayıncı cüzdanlarına yazılan tutar (1.237.731,65); komisyon = SYSTEM cüzdanındaki oyun kredileri (523.918,35); Q04 toplam harcama = oyun ve pazar ödemeleri toplamı (2.289.973,56); Q06 satıcı kazançları = kullanıcı cüzdanlarına yazılan pazar kredileri (372.391,54).
 
 ### 5.10 Sorgu maliyeti analizi ve indeks karşılaştırması
 
-**Yöntem.** Aynı veri (`gamehub_synth`) ve parametrelerle her sorgu iki erişim yoluyla `EXPLAIN ANALYZE` edildi: (A) optimizer'ın kendi planı, mevcut indeksler açık; (B) aynı SQL'e yalnız `IGNORE INDEX` ipucu eklenmiş. İndeks eklenmedi veya silinmedi. Her varyant 6 kez çalıştırıldı; ilki ısınma sayıldı, kalan 5 ölçümün medyanı alındı.
+**Yöntem.** Aynı veri (`gamehub_synth`) ve parametrelerle her sorgu iki erişim yoluyla `EXPLAIN ANALYZE` edildi: (A) optimizer'ın kendi planı, mevcut indeksler açık; (B) aynı SQL'e yalnız `IGNORE INDEX` ipucu eklenmiş. İndeks eklenmedi veya silinmedi. Her varyant 6 kez çalıştırıldı; ilki ısınma sayıldı, kalan 5 ölçümün medyanı alındı. Tek istisna Q06'nın B varyantıdır: çok uzun sürdüğü için bir kez ve 100 saniye sınırıyla çalıştırıldı.
 
 | Sorgu | Yok sayılan indeks (B) | A: medyan (ms) | B: medyan (ms) | Sonuç |
 |---|---|---|---|---|
@@ -452,6 +461,7 @@ Her sorgunun toplamı başka bir yoldan (çoğunlukla ledger'dan) yeniden hesapl
 | Q03 | idx_market_listings_item, uq_market_trades_listing | 2387 | 1721 | **indeksli plan daha yavaş** |
 | Q04 | idx_wallet_entries_wallet_date | 4785 | 4727 | fark yok (plan değişmedi) |
 | Q05 | idx_game_purchases_game_date | 1163 | 2161 | indeks ~1,9 kat hızlı |
+| Q06 | uq_game_purchases_user_game | 3207 | > 100.000 (tamamlanmadı) | **indeks en az 31 kat hızlı** |
 
 **Q01: indeksli plan.** Optimizer 500 oyundan başlar ve her oyun için satışları indeksle bulur:
 
@@ -475,8 +485,9 @@ Her sorgunun toplamı başka bir yoldan (çoğunlukla ledger'dan) yeniden hesapl
 - **Q03:** indeks kullanımı her zaman daha iyi plan demek değildir. Yavaşlığın kaynağı birleştirme sırasıdır: varsayılan plan, sonuçta satışı olmayan binlerce kopya ve ilanı da dolaşır. İpuçlu planın tahmini maliyeti de daha düşüktür (60.191 < 76.139), yani optimizer bu sırayı varsayılan durumda seçmemiştir. İpucu yalnız deney amaçlıdır; uygulamada kalıcı kullanılmamıştır.
 - **Q02:** süreyi 350.000 oturumun taranıp 662.728 satırlık ara sonucun gruplanması belirler; denenen indeks yalnız küçük bir bölümü etkiler.
 - **Q04:** sorgu `wallet_entries`'in tamamını süzdüğü için mevcut indeks varsayılan planda da kullanılmaz. Yeni bir indeks denenmemiştir.
+- **Q06:** ilişkili alt sorgu her satıcı için yeniden çalışır. `UNIQUE(user_id, game_id)` indeksiyle bir çalışma yaklaşık 0,1 ms sürer ve ortalama 20 satır okur; indeks yok sayılınca her çalışma 100.000 satırlık tabloyu baştan tarar ve yaklaşık 92 ms sürer. Sorgu 100 saniyede bitmemiş, 5.000 kullanıcının yalnız 361'ine ulaşabilmiştir. Tekillik için tanımlanan kısıtın indeksi burada sorgu performansını da belirler.
 
-Ham ölçümler `database/benchmarks/task017_timings.csv`, planların tamamı `task017_plans.txt` dosyasındadır. Ölçümler tek makinede, sıcak önbellekle alınmıştır; süreler `EXPLAIN ANALYZE`'ın kendi ölçüm yükünü içerir.
+Ham ölçümler `database/benchmarks/timings.csv`, planların tamamı `plans.txt` dosyasındadır. Ölçümler tek makinede, sıcak önbellekle alınmıştır; süreler `EXPLAIN ANALYZE`'ın kendi ölçüm yükünü içerir.
 
 ## 6. Uygulama Programının Tanıtımı ve Örnek Kullanımı
 
@@ -583,7 +594,7 @@ Ayrıca 27 Kasım 2026'da gerçek sunucu ve istemciyle tarayıcıda uçtan uca b
 
 ## 7. Sonuç
 
-GameHub'ın hedeflenen akışları çalışır durumdadır: kayıt ve giriş, katalog, oyun satın alma, kütüphane ve oyun oturumu, envanter ve pazaryeri, cüzdan geçmişi, yayıncı ve admin panelleri. Veritabanı tarafında 14 tabloluk şema, kısıtlar, transaction yönetimi, görünümler, rol tabanlı yetkiler, bir milyonu aşkın sentetik kayıt, beş analitik sorgu ve indeks karşılaştırmaları tamamlanmıştır.
+GameHub'ın hedeflenen akışları çalışır durumdadır: kayıt ve giriş, katalog, oyun satın alma, kütüphane ve oyun oturumu, envanter ve pazaryeri, cüzdan geçmişi, yayıncı ve admin panelleri. Veritabanı tarafında 14 tabloluk şema, kısıtlar, transaction yönetimi, görünümler, rol tabanlı yetkiler, bir milyonu aşkın sentetik kayıt, altı analitik sorgu ve indeks karşılaştırmaları tamamlanmıştır.
 
 **Projeden çıkan başlıca dersler**
 
@@ -626,10 +637,10 @@ GameHub'ın hedeflenen akışları çalışır durumdadır: kayıt ve giriş, ka
 | `database/schema.sql`, `seed/`, `scripts/` | Şema, demo verisi, sentetik veri üreticisi ve denetim |
 | `database/views/`, `security/`, `queries/`, `benchmarks/` | Görünümler, roller, analitik sorgular, ölçümler |
 | `backend/`, `frontend/` | Uygulama kaynak kodu ve testler |
-| `docs/` | Gereksinim, mimari, sözleşme, karar ve görev ilerleme kayıtları |
+| `docs/` | Mimari, API sözleşmesi, EER ve normalizasyon, sorgu ve indeks belgeleri |
 | `docs/report/final/` | Bu raporun kaynağı (`rapor.md`), diyagram üreticisi ve PDF derleme betiği |
 
-Uygulama görevlerinde sorumluluk paylaşımı (`docs/tasks.md`):
+Uygulama görevlerinde sorumluluk paylaşımı:
 
 | Üye | Sorumlu olduğu görevler |
 |---|---|

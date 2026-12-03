@@ -10,13 +10,13 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
 /**
- * game_purchases (read) and game_sessions SQL for TASK-009. Times come from the database clock
+ * game_purchases (read) and game_sessions SQL. Times come from the database clock
  * ({@code UTC_TIMESTAMP(6)}; the connection time zone is also +00:00), so the 8-hour rule never depends
  * on the application server's clock.
  */
 @Repository
 public class LibraryRepository {
-    /** Recovery cap from docs/interfaces.md §1: an unclosed session counts at most 8 hours. */
+    /** Recovery cap from docs/api.md §1: an unclosed session counts at most 8 hours. */
     static final int MAX_SESSION_SECONDS = 8 * 60 * 60;
 
     public record LibraryRow(long gameId, String title, long purchaseId, LocalDateTime purchasedAt,
@@ -57,7 +57,7 @@ public class LibraryRepository {
         return jdbc.queryForObject("SELECT COUNT(*) FROM game_purchases WHERE user_id = ?", Long.class, userId);
     }
 
-    /** Lock order step 1 (OPEN-01 / D-15): the user row serialises every start/stop of that user. */
+    /** Lock order step 1: the user row serialises every start/stop of that user. */
     public boolean lockUser(long userId) {
         return !jdbc.query("SELECT user_id FROM users WHERE user_id = ? FOR UPDATE",
                 (rs, rowNum) -> rs.getLong("user_id"), userId).isEmpty();

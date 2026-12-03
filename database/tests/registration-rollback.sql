@@ -1,4 +1,4 @@
--- TASK-004 DBeaver DB-side smoke check.
+-- Registration check: user and wallet are written and rolled back together.
 -- Run the WHOLE script once with Execute SQL Script (Alt+X).
 -- Every table reference is fully qualified to gamehub_task001_test.
 -- The active DBeaver database selector may point elsewhere; no DML targets it.
@@ -12,26 +12,26 @@ SELECT DATABASE() AS active_dbeaver_schema,
            AS isolated_table_count;
 
 START TRANSACTION;
-SET @task004_test_username = CONCAT('task004_', REPLACE(UUID(), '-', ''));
-SET @task004_test_email = CONCAT(@task004_test_username, '@example.test');
+SET @test_username = CONCAT('regtest_', REPLACE(UUID(), '-', ''));
+SET @test_email = CONCAT(@test_username, '@example.test');
 
 INSERT INTO gamehub_task001_test.users (username, email, password_hash)
-VALUES (@task004_test_username, @task004_test_email, 'TASK004_ROLLBACK_ONLY_NOT_A_PASSWORD');
-SET @task004_test_user_id = LAST_INSERT_ID();
+VALUES (@test_username, @test_email, 'ROLLBACK_ONLY_NOT_A_PASSWORD');
+SET @test_user_id = LAST_INSERT_ID();
 
 INSERT INTO gamehub_task001_test.wallets (user_id)
-VALUES (@task004_test_user_id);
+VALUES (@test_user_id);
 
 SELECT 'before_rollback' AS phase,
        (SELECT COUNT(*) FROM gamehub_task001_test.users
-        WHERE user_id = @task004_test_user_id) AS test_users,
+        WHERE user_id = @test_user_id) AS test_users,
        (SELECT COUNT(*) FROM gamehub_task001_test.wallets
-        WHERE user_id = @task004_test_user_id) AS test_wallets;
+        WHERE user_id = @test_user_id) AS test_wallets;
 
 ROLLBACK;
 
 SELECT 'after_rollback' AS phase,
        (SELECT COUNT(*) FROM gamehub_task001_test.users
-        WHERE user_id = @task004_test_user_id) AS test_users,
+        WHERE user_id = @test_user_id) AS test_users,
        (SELECT COUNT(*) FROM gamehub_task001_test.wallets
-        WHERE user_id = @task004_test_user_id) AS test_wallets;
+        WHERE user_id = @test_user_id) AS test_wallets;

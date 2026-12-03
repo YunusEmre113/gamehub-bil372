@@ -61,7 +61,7 @@ public class WalletRepository {
                 (rs, rowNum) -> rs.getLong("wallet_id"), publisherId).stream().findFirst();
     }
 
-    /** D-20: the SYSTEM account is the user named 'SYSTEM'; its wallet is the platform wallet. */
+    /** The SYSTEM account is the user named 'SYSTEM'; its wallet is the platform wallet. */
     Optional<Long> systemWalletId() {
         return jdbc.query("SELECT w.wallet_id FROM wallets w JOIN users u ON u.user_id = w.user_id "
                 + "WHERE u.username = 'SYSTEM'", (rs, rowNum) -> rs.getLong("wallet_id"))

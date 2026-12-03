@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Admin functions (TASK-012): account enable/disable, demo top-up and the two commission rates. The admin
+ * Admin functions: account enable/disable, demo top-up and the two commission rates. The admin
  * route itself is already restricted in SecurityConfig; each method also receives the acting admin's id.
  */
 @Service
@@ -52,7 +52,7 @@ public class AdminService {
     }
 
     /**
-     * Rules from docs/interfaces.md §4: SYSTEM, the acting admin's own account and the last enabled admin cannot
+     * Rules from docs/api.md §4: SYSTEM, the acting admin's own account and the last enabled admin cannot
      * be disabled. SYSTEM is never changed at all (it must stay login-disabled, plan P-03).
      */
     @Transactional

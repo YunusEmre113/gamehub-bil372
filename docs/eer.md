@@ -1,10 +1,10 @@
 # GameHub kavramsal EER ve ilişkisel modele geçiş
 
-**Kaynak ve kapsam:** Öğretim elemanının `sources/Proje_Tanımı (1).docx` içindeki kavramsal EER ve mantıksal tasarım şartı; ara rapor `sources/372ProjeGamehub (1).pdf`; uygulanan 14 tablolu `database/schema.sql`. Bu çizim mevcut tasarımı açıklar, yeni DDL önermez. Diyagram GitHub Markdown içinde dijital olarak görüntülenir; kağıt çizim veya tarama gerekmez.
+**Kaynak ve kapsam:** Uygulanan 14 tablolu `database/schema.sql`. Chen gösterimindeki EER diyagramları son raporda (Bölüm 3.4) ve `docs/report/final/diagrams/` altındadır.
 
 ## Miniworld ve kavramsal model
 
-Oyuncu (`users`) oyun satın alır; satın alma kalıcı lisans, her oynama ayrı `game_sessions` kaydıdır. Bir kullanıcı aynı oyunu bir kez satın alabilir ve onaylı iş kuralına göre aynı anda yalnız bir açık oyun oturumu olabilir. Yayıncı bir kullanıcıya aittir, oyunlarını yayımlar. Oyun birden çok türe, tür birden çok oyuna bağlanır. Oyun birden çok eşya türü tanımlar; `inventory_items` her biri tek sahibi olan **tekil kopya**dır. Sahibi kopyayı fiyat ve komisyon snapshot'ıyla ilan edebilir; ilan en fazla bir satışa dönüşür. Satışta kopyanın güncel sahibi değişir, tarihsel satıcı ve bedel kaydı korunur.
+Oyuncu (`users`) oyun satın alır; satın alma kalıcı lisans, her oynama ayrı `game_sessions` kaydıdır. Bir kullanıcı aynı oyunu bir kez satın alabilir ve iş kuralına göre aynı anda yalnız bir açık oyun oturumu olabilir. Yayıncı bir kullanıcıya aittir, oyunlarını yayımlar. Oyun birden çok türe, tür birden çok oyuna bağlanır. Oyun birden çok eşya türü tanımlar; `inventory_items` her biri tek sahibi olan **tekil kopya**dır. Sahibi kopyayı fiyat ve komisyon snapshot'ıyla ilan edebilir; ilan en fazla bir satışa dönüşür. Satışta kopyanın güncel sahibi değişir, tarihsel satıcı ve bedel kaydı korunur.
 
 Kullanıcı veya yayıncı tek bir cüzdanın sahibi olabilir; **bir cüzdanın sahibi ikisinden tam biri** olmalıdır (XOR). `SYSTEM`, `users` içindeki girişe kapalı teknik hesaptır ve platform komisyonu onun kullanıcı cüzdanına yazılır. Alım/satım ve demo yükleme hareketleri değişmez `wallet_entries` satırlarıdır. `platform_settings`, oyun ve pazar komisyon oranlarını anahtar/değer olarak tutar; satış kayıtlarında o andaki oran ve tutarlar ayrıca dondurulur.
 
@@ -129,13 +129,13 @@ erDiagram
 |---|---|---|
 | Kullanıcı–yayıncı–oyun | Kullanıcı 0..N yayıncı; yayıncı 0..N oyun. Her yayıncı ve oyun tam bir ebeveyne bağlı. | `publishers.owner_user_id`, `games.publisher_id` zorunlu FK. Bir kullanıcı birden çok yayıncıya sahip olabilir. |
 | Oyun–tür | M:N; iki tarafta 0..N. | `game_genres(game_id,genre_id)` ilişki tablosu; bileşik PK aynı eşleşmeyi tekrar ettirmez. |
-| Oyuncu–oyun lisansı–oturum | Kullanıcı/oyun 0..N satın alma; satın alma tam bir kullanıcı ve oyuna ait; satın alma 0..N oturum. | `game_purchases` ilişki varlığı, `UNIQUE(user_id,game_id)`; `game_sessions.purchase_id` zorunlu FK. `open_purchase_id` UNIQUE aynı lisans için ikinci açık oturumu DB'de engeller; kullanıcı genelindeki tek açık oturum uygulama kilidiyle sağlanır (D-15). |
+| Oyuncu–oyun lisansı–oturum | Kullanıcı/oyun 0..N satın alma; satın alma tam bir kullanıcı ve oyuna ait; satın alma 0..N oturum. | `game_purchases` ilişki varlığı, `UNIQUE(user_id,game_id)`; `game_sessions.purchase_id` zorunlu FK. `open_purchase_id` UNIQUE aynı lisans için ikinci açık oturumu DB'de engeller; kullanıcı genelindeki tek açık oturum uygulama kilidiyle sağlanır. |
 | Oyun–eşya türü–tekil kopya | Oyun 0..N tür; tür 0..N kopya; her kopya tam bir tür ve güncel kullanıcı sahibi. | `item_types`, `inventory_items` ayrı varlıklardır; aynı türden çok sayıda kopya olabilir. `inventory_items.owner_user_id` güncel sahibi gösterir. |
 | Kopya–ilan–satış | Kopya tarih içinde 0..N ilan, her ilan 0..1 satış; satış tam bir ilana bağlı. | `market_listings.active_item_id` koşullu UNIQUE aynı kopya için aynı anda tek ACTIVE ilanı, `market_trades.listing_id` UNIQUE tek satışı korur. `seller_id` tarihsel satıcıdır; güncel kopya sahibine her zaman eşit değildir. |
 | Cüzdan sahipliği | Bir cüzdanın tam bir kullanıcı **veya** tam bir yayıncı sahibi; her sahip en fazla bir cüzdan. | `wallets.user_id`/`publisher_id` nullable FK + XOR CHECK ve ayrı UNIQUE. Sahip için cüzdan bulunması seed/register transaction sorumluluğudur; FK tek başına her sahibin cüzdanı olduğunu garanti etmez. |
 | Cüzdan hareketi | Cüzdan 0..N hareket; her hareket bir cüzdana ait. | `wallet_entries.wallet_id` zorunlu; kaynak türü CHECK'i `GAME_PURCHASE`, `MARKET_TRADE`, `DEMO_TOPUP` ayrımını kısmen zorlar. Alım/satımda üç hareketin ve bakiye eşitliğinin atomik korunması servis sorumluluğudur. |
 
-`SYSTEM` özel bir kullanıcı **rolüdür**, ayrı tablo veya yeni ilişki değildir. Admin de `users.is_admin` özelliğidir; yayıncı yetkisi `publishers.owner_user_id` ile belirlenir. Bu tasarımda genelleme/özelleştirme ayrı alt tablolar gerektirmez. `platform_settings` satış anındaki değerlerin kaynağıdır; eski satışları güncel ayara bağlayan FK kurulmaz.
+`SYSTEM` özel bir kullanıcı **rolüdür**, ayrı tablo veya yeni ilişki değildir. Admin de `users.is_admin` özelliğidir; yayıncı yetkisi `publishers.owner_user_id` ile belirlenir. Kavramsal modeldeki kategori (cüzdan sahibi) ve özelleştirme (hareket türü) ayrı alt tablolar gerektirmez. `platform_settings` satış anındaki değerlerin kaynağıdır; eski satışları güncel ayara bağlayan FK kurulmaz.
 
 ## Mantıksal şemaya dönüşüm
 
@@ -160,4 +160,4 @@ erDiagram
 
 Tüm FK'lerde `ON UPDATE RESTRICT` vardır. `game_genres.genre_id` için `ON DELETE CASCADE`, diğer FK'lerde `ON DELETE RESTRICT` kullanılır. Oyun/yayıncı/ilan durumları fiziksel silme yerine `ACTIVE/INACTIVE`, `ACTIVE/SOLD/CANCELLED` ile tarihçeyi korur. `game_sessions.open_purchase_id` ve `market_listings.active_item_id` `VIRTUAL` hesaplanan sütunlardır; yalnız açık/aktif satırda değer taşırlar. `wallet_entries` kaynağı, ilan satıcısının güncel sahiplikle eşitliği ve cüzdan bakiyesi = ledger toplamı gibi ilişkiler tek FK ile tam ifade edilemez; servis transaction'ları ve testler gerekir.
 
-14 tablonun aday anahtar, işlevsel bağımlılık ve normal form analizi [TASK-013-normalization.md](TASK-013-normalization.md) içindedir.
+14 tablonun aday anahtar, işlevsel bağımlılık ve normal form analizi [normalization.md](normalization.md) içindedir.

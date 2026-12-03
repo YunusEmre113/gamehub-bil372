@@ -8,7 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
-/** games (locking read) and game_purchases SQL for TASK-008. Wallet SQL stays in the wallet module. */
+/** games (locking read) and game_purchases SQL. Wallet SQL stays in the wallet module. */
 @Repository
 public class GamePurchaseRepository {
     public record LockedGame(long gameId, long publisherId, BigDecimal price, String status) {}
@@ -20,7 +20,7 @@ public class GamePurchaseRepository {
 
     public GamePurchaseRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
-    /** Lock order step 1 (OPEN-03 / D-17): the game row. */
+    /** Lock order step 1: the game row. */
     public Optional<LockedGame> lockGame(long gameId) {
         return jdbc.query("SELECT game_id, publisher_id, price, status FROM games WHERE game_id = ? FOR UPDATE",
                 (rs, rowNum) -> new LockedGame(rs.getLong("game_id"), rs.getLong("publisher_id"),

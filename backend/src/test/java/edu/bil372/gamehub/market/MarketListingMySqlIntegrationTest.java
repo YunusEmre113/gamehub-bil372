@@ -25,7 +25,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.transaction.PlatformTransactionManager;
 
 /**
- * TASK-010 on the isolated MySQL schema. Rows are created by each test with unique names and removed in
+ * Runs on the isolated MySQL schema. Rows are created by each test with unique names and removed in
  * a finally block (the concurrency test needs committed data, so it cannot use a rolled-back transaction).
  */
 @SpringBootTest

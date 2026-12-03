@@ -19,9 +19,9 @@ Kapsam dışı: gerçek oyun çalıştırma/indirme, gerçek ödeme veya para ç
 | `database/seed/demo_seed.sql` | Tekrar çalıştırılabilir demo verisi |
 | `database/scripts/` | Sentetik veri üreticisi ve bütünlük denetimi |
 | `database/views/`, `database/security/` | Görünümler; GRANT/REVOKE rolleri ve doğrulama scriptleri |
-| `database/queries/`, `database/benchmarks/` | 5 analitik sorgu ve sonuçları; indeks ölçümleri |
-| `docs/` | Gereksinim, kararlar, API sözleşmesi, görev kayıtları, rapor |
-| `sources/` | Ders rehberi, ara rapor ve başlangıç SQL'i (değiştirilmez) |
+| `database/queries/`, `database/benchmarks/` | 6 analitik sorgu ve sonuçları; indeks ölçümleri |
+| `database/tests/` | Kısıt ve rollback kontrol scriptleri |
+| `docs/` | Mimari, API, EER, normalizasyon, sorgu ve indeks belgeleri; son rapor |
 
 ## Gereksinimler
 
@@ -104,7 +104,7 @@ Ayrıntı: [database/scripts/README.md](database/scripts/README.md). Üretici ya
 python database/scripts/generate_data.py --db-config database/scripts/synth.cnf --init-schema --scale 1.0
 $cnf = "--defaults-extra-file=database/scripts/synth.cnf"
 mysql $cnf gamehub_synth -e "source database/views/views.sql"
-mysql $cnf gamehub_synth -e "source database/queries/Q01.sql"            # Q01..Q05
+mysql $cnf gamehub_synth -e "source database/queries/Q01.sql"            # Q01..Q06
 mysql $cnf gamehub_synth -e "source database/queries/validate_queries.sql"
 python database/benchmarks/run_benchmark.py --db-config database/scripts/synth.cnf
 ```
@@ -122,15 +122,13 @@ node docs/report/final/build.mjs
 
 Brave, Chrome veya Edge gerekir (farklı konumdaysa `BROWSER_PATH`). Rapor metni `docs/report/final/rapor.md` dosyasındadır.
 
-## Proje kayıtları
+## Belgeler
 
-| Yol | İşlev |
+| Yol | İçerik |
 |---|---|
-| `docs/requirements.md` | Ders şartları ve kanıt eşlemesi |
-| `docs/decisions.md` | Teknik ve iş kararları |
-| `docs/interfaces.md` | REST API ve DTO sözleşmesi |
-| `docs/tasks.md`, `docs/progress/` | Görev durumları ve kanıtları |
-| `docs/delivery.md` | Teslim kontrol listesi |
-| `AGENTS.md`, `CODEX_START_TR.md` | Geliştirme sırasında kullanılan yardımcı araç talimatları |
-
-Geliştirme akışı: `main → feature/* → PR → main`.
+| [docs/architecture.md](docs/architecture.md) | Katmanlar, paketler, transaction'lar, güvenlik |
+| [docs/api.md](docs/api.md) | REST API ve DTO sözleşmesi |
+| [docs/eer.md](docs/eer.md) | Kavramsal model ve ilişkisel modele geçiş |
+| [docs/normalization.md](docs/normalization.md) | 14 tablonun normal form analizi |
+| [docs/analytic-queries.md](docs/analytic-queries.md) | Analitik sorgular ve doğrulamaları |
+| [docs/index-benchmark.md](docs/index-benchmark.md) | İndeks ve `EXPLAIN ANALYZE` karşılaştırması |

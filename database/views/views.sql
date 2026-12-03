@@ -1,4 +1,4 @@
--- TASK-014: reporting views. Apply to an ISOLATED schema only (never `gamehub` / test DB without approval):
+-- Reporting views. Apply to the database you want to report on, e.g. the synthetic one:
 --   mysql --defaults-extra-file=database/scripts/synth.cnf gamehub_synth < database/views/views.sql
 -- Uses CREATE OR REPLACE VIEW (re-runnable, creates no tables, changes no data).
 -- No view exposes users.email or users.password_hash.

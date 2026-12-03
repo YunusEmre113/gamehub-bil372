@@ -1,4 +1,4 @@
--- TASK-014: run as gamehub_report_demo. Positives: the three views. Negatives: base tables / writes must fail (ERROR 1142).
+-- Run as gamehub_report_demo. Positives: the three views. Negatives: base tables / writes must fail (ERROR 1142).
 -- mysql --force --defaults-extra-file=<report.cnf> gamehub_synth < database/security/verify_report.sql
 SELECT 'POS report: v_game_sales_summary' AS check_name, COUNT(*) AS n FROM v_game_sales_summary;
 SELECT 'POS report: v_market_trade_history' AS check_name, COUNT(*) AS n FROM v_market_trade_history;

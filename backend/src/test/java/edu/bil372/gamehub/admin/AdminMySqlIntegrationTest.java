@@ -23,7 +23,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * TASK-012 admin functions on the isolated MySQL schema. Every test runs in one transaction that is rolled back,
+ * Admin functions on the isolated MySQL schema. Every test runs in one transaction that is rolled back,
  * so platform_settings, balances and account flags are restored automatically.
  */
 @SpringBootTest

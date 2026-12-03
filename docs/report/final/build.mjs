@@ -9,7 +9,7 @@
 //   <<include:yol|dil>>                      dosyanin tamami
 //   <<include:yol|dil|ilk satir icerir|bu satirdan once dur>>
 //   <<result:yol|satir sayisi|sutun,sutun>>  mysql tablo ciktisindan secili sutunlar
-//   <<plan:blok adi|satir sayisi>>           task017_plans.txt icinden EXPLAIN ANALYZE satirlari
+//   <<plan:blok adi|satir sayisi>>           plans.txt icinden EXPLAIN ANALYZE satirlari
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -68,7 +68,7 @@ function resultTable(argument) {
 
 function planBlock(argument) {
   const [name, count] = argument.split('|')
-  const block = read('database/benchmarks/task017_plans.txt').split('===== ')
+  const block = read('database/benchmarks/plans.txt').split('===== ')
     .find((part) => part.startsWith(`${name} =====`))
   if (!block) throw new Error(`plan: blok yok: ${name}`)
   const lines = block.split('\n').filter((line) => line.trim().startsWith('->'))

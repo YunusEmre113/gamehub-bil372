@@ -1,4 +1,4 @@
--- TASK-014: least-privilege roles for GameHub. Run as a MySQL ADMIN (root) in YOUR OWN session, ISOLATED schema only:
+-- Least-privilege roles for GameHub. Run as a MySQL ADMIN (root) in YOUR OWN session, ISOLATED schema only:
 --   mysql -u root -p < database/security/roles_and_grants.sql
 -- Before running: replace both CHANGE_ME passwords (never commit real passwords).
 -- Schema name below is the isolated synthetic DB; the views must already exist (database/views/views.sql).

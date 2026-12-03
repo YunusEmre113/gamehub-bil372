@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Publisher owner functions (TASK-012). Ownership is checked by the controller via PublisherOwnership before
+ * Publisher owner functions. Ownership is checked by the controller via PublisherOwnership before
  * any call here; a game of another publisher is reported as 404 so ids of foreign games are not confirmed.
  * Price changes never touch past purchases (their price/rate are snapshots in game_purchases).
  */

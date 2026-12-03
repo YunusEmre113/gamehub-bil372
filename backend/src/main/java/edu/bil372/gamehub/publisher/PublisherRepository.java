@@ -10,7 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
-/** publishers / games / game_genres writes and publisher statistics (TASK-012). */
+/** publishers / games / game_genres writes and publisher statistics. */
 @Repository
 public class PublisherRepository {
     public record PublisherRow(long publisherId, String name, String status) {}
@@ -55,7 +55,7 @@ public class PublisherRepository {
         return keys.getKey().longValue();
     }
 
-    /** Lock order: the game row first, as in game purchase (D-17). Returns its publisher. */
+    /** Lock order: the game row first, as in game purchase. Returns its publisher. */
     public Optional<Long> lockGamePublisher(long gameId) {
         return jdbc.query("SELECT publisher_id FROM games WHERE game_id = ? FOR UPDATE",
                 (rs, rowNum) -> rs.getLong("publisher_id"), gameId).stream().findFirst();

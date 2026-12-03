@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Fixed-price marketplace purchase. One transaction; lock order (D-17): inventory item, listing,
+ * Fixed-price marketplace purchase. One transaction; lock order: inventory item, listing,
  * then buyer/seller/SYSTEM wallets in ascending id. Every rule is re-checked after the locks.
  */
 @Service
